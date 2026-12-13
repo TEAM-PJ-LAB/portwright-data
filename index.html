@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portwright data: measured results</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <h1>Portwright data</h1>
+  <p class="sub">Measured results of Portwright, a tool that ports upstream Linux CVE fixes onto vendor kernels, against other tools on held-out tasks.
+  Every number on this page is computed from the files in <a href="https://github.com/Bugeon151/portwright-data/tree/main/data"><code>data/</code></a>.</p>
+  <p class="meta" id="meta"></p>
+</header>
+
+<section id="headline" class="tiles" aria-label="Headline numbers"></section>
+
+<section>
+  <h2>Porting a fix (E-A)</h2>
+  <p class="note">Each task gives a tool an upstream fix and an older kernel; the tool either <b>claims</b> a finished port or says it could not.
+  A claim is <b>correct</b> when it matches the real backport (registered judge), <b>wrong</b> otherwise.
+  A wrong claim is the expensive failure: someone ships a "fixed" kernel that is not fixed. Score = (correct &minus; wrong) / tasks.</p>
+  <div class="controls" role="radiogroup" aria-label="Task set" id="setpick"></div>
+  <div class="charts">
+    <figure class="chart"><figcaption>Correct claims per tool</figcaption><div id="c-correct"></div></figure>
+    <figure class="chart"><figcaption>Wrong claims per tool</figcaption><div id="c-wrong"></div></figure>
+  </div>
+  <div class="legend" id="legend"></div>
+  <table class="summary" id="sumtable"></table>
+  <p class="note" id="setnote"></p>
+</section>
+
+<section>
+  <h2>Portwright's wrong claims, read by hand</h2>
+  <p class="note">The registered judge numbers above stand. After scoring, each Portwright wrong claim was read by hand.
+  A real one is fixed in a later engine version on separate development data only; the sets above are never re-run with the fixed engine.</p>
+  <table class="list" id="wrongtable"></table>
+</section>
+
+<section>
+  <h2>Every task</h2>
+  <div class="controls">
+    <label>Set <select id="f-set"></select></label>
+    <label>Portwright <select id="f-out">
+      <option value="">any outcome</option><option value="correct">correct claim</option>
+      <option value="wrong">wrong claim</option><option value="no_claim">no claim</option></select></label>
+    <label>Search <input id="f-q" type="search" placeholder="CVE or task id"></label>
+    <span id="f-count" class="muted"></span>
+  </div>
+  <div class="scroll"><table class="list" id="tasktable"></table></div>
+</section>
+
+<section>
+  <h2>Finding which CVEs affect a vendor kernel (E-B)</h2>
+  <p class="note" id="ebnote"></p>
+</section>
+
+<footer>
+  <p>Copyright &copy; 2026 Bugeon Park. See <a href="https://github.com/Bugeon151/portwright-data/blob/main/LICENSE">LICENSE</a>.</p>
+</footer>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

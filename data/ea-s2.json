@@ -1,0 +1,2519 @@
+[
+{
+"id": "fixmorph/CVE-2015-7513",
+"cve": "CVE-2015-7513",
+"x": "0185604c2d82c560dab2f2933a18f797e74ab5a8",
+"b": "ccf8b3948a05d0ac28fecfefde3ec9e75d43a1bd",
+"stratum": "fixmorph/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 9.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "not_built",
+"seconds": 97.9
+}
+},
+{
+"id": "fixmorph/CVE-2016-0728",
+"cve": "CVE-2016-0728",
+"x": "23567fd052a9abb6d67fe8e7a9ccdd9800a540f2",
+"b": "afd8f582ae388b0d1c7d0532dc31f4f85c1098dc",
+"stratum": "fixmorph/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 9.0
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 38.1
+}
+},
+{
+"id": "fixmorph/CVE-2016-9191",
+"cve": "CVE-2016-9191",
+"x": "93362fa47fe98b62e4a34ab408c4a418432e7939",
+"b": "7ba4dcddd51c419828a2477e9dc2dff9d32550fe",
+"stratum": "fixmorph/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.3
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 9.8
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 40.1
+}
+},
+{
+"id": "fixmorph/CVE-2017-7184",
+"cve": "CVE-2017-7184",
+"x": "677e806da4d916052585301785d847c3b3e6186a",
+"b": "352651a0a07649e4ee03e294da069b5c3e42aae4",
+"stratum": "fixmorph/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 1.5
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 8.6
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 48.5
+}
+},
+{
+"id": "linux/CVE-2022-1011",
+"cve": "CVE-2022-1011",
+"x": "0c4bcfdecb1ac0967619ee7ff44871d93c08c909",
+"b": "693fe8af9a2625139de07bd1ae212a7d89c37795",
+"stratum": "linux/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 19.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 89.7
+}
+},
+{
+"id": "linux/CVE-2022-34918",
+"cve": "CVE-2022-34918",
+"x": "7e6bc1f6cabcd30aba0b11219d8e01b952eacbb6",
+"b": "e832e4bae556bfc7ed5ecbb87683bdca2cd5ce9c",
+"stratum": "linux/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.3
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 20.7
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 91.4
+}
+},
+{
+"id": "linux/CVE-2024-22705",
+"cve": "CVE-2024-22705",
+"x": "d10c77873ba1e9e6b91905018e29e196fd5f863d",
+"b": "53bed9b9f43100e5e98af3cd21fcbb9a7f9b2d2a",
+"stratum": "linux/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 4.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 24.8
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 42.7
+}
+},
+{
+"id": "tsbport/CVE-2012-6547",
+"cve": "CVE-2012-6547",
+"x": "a117dacde0288f3ec60b6e5bcedae8fa37ee0dfc",
+"b": "9deaafcd3ee894ef714c44e0414e85db36e62641^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 5.9,
+"review": {
+"real": false,
+"note": "equivalent to the ground truth; the token judge did not match it"
+}
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 45.1
+}
+},
+{
+"id": "tsbport/CVE-2013-0217",
+"cve": "CVE-2013-0217",
+"x": "7d5145d8eb2b9791533ffe4dc003b129b9696c48",
+"b": "dd4d2748d11f601975b78c88130bd274d3e90eb5^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 5.6
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 150.6
+}
+},
+{
+"id": "tsbport/CVE-2014-0069",
+"cve": "CVE-2014-0069",
+"x": "5d81de8e8667da7135d3a32a964087c0faf5483f",
+"b": "b1a292f3ccbbfe864cb4931e8fed4baea6b17eb8^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.0
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 6.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 55.8
+}
+},
+{
+"id": "tsbport/CVE-2014-3917",
+"cve": "CVE-2014-3917",
+"x": "a3c54931199565930d6d84f4c3456f6440aefd41",
+"b": "38831a0a5984c10d6763aba7e3fffe7fe04a1741^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 9.2
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 85.0
+}
+},
+{
+"id": "tsbport/CVE-2014-3940",
+"cve": "CVE-2014-3940",
+"x": "d4c54919ed86302094c0ca7d48a8cbd4ee753e92",
+"b": "7032d5fbbf1b08586e1463684d6c8f456889c293^",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 2.6
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 18.2
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 78.2
+}
+},
+{
+"id": "tsbport/CVE-2014-9419",
+"cve": "CVE-2014-9419",
+"x": "f647d7c155f069c1a068030255c300663516420e",
+"b": "cca3e6170e186ad88c11ee91cfd37d400dcaa9b0^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "wrong",
+"exact": false,
+"build": "not_built",
+"seconds": 1.6
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 6.9
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 39.3
+}
+},
+{
+"id": "tsbport/CVE-2014-9729",
+"cve": "CVE-2014-9729",
+"x": "e159332b9af4b04d882dbcfe1bb0117f0a6d4b58",
+"b": "24282850119ea4dc29afeb3b2e670f85a9755955^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 6.9
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 55.4
+}
+},
+{
+"id": "tsbport/CVE-2015-5697",
+"cve": "CVE-2015-5697",
+"x": "b6878d9e03043695dbf3fa1caa6dfc09db225b16",
+"b": "06f0f9d843af52573c7dad0d81ee9df984e0b6be^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 7.9,
+"review": {
+"real": true,
+"fixed_in": "0.101.2",
+"note": "if/else had the statement twice; only one branch was patched"
+}
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 64.2
+}
+},
+{
+"id": "tsbport/CVE-2015-8551",
+"cve": "CVE-2015-8551",
+"x": "56441f3c8e5bd45aab10dd9f8c505dd4bec03b0d",
+"b": "9bb38c41353fa56c8d5c0a18becab89a503a514e^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 7.8
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 36.4
+}
+},
+{
+"id": "tsbport/CVE-2015-8767",
+"cve": "CVE-2015-8767",
+"x": "635682a14427d241bab7bbdeebb48a7d7b91638e",
+"b": "a655ba1a8c185ef3d8ecc2709df568c1a7840b74^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 16.5
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 7.9
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 149.8
+}
+},
+{
+"id": "tsbport/CVE-2015-9004",
+"cve": "CVE-2015-9004",
+"x": "c3c87e770458aa004bd7ed3f29945ff436fd6511",
+"b": "5f542f7740bc8db862b8078e6a621ee7a13427b8^",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 2.3
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 12.4
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 53.0
+}
+},
+{
+"id": "tsbport/CVE-2016-2847",
+"cve": "CVE-2016-2847",
+"x": "759c01142a5d0f364a462346168a56de28a80f52",
+"b": "92375b85b70395c8180991084c05e8d78e55d066^",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 5.8
+},
+"b2n": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 43.4,
+"review": {
+"real": false,
+"note": "equivalent to the ground truth; the token judge did not match it"
+}
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 153.0
+}
+},
+{
+"id": "tsbport/CVE-2016-8405",
+"cve": "CVE-2016-8405",
+"x": "2dc705a9930b4806250fbf5a76e55266e59389f2",
+"b": "00a188b0e63feb83d7e78a91dee6f621a0dcbdda^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 8.9
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 72.3
+}
+},
+{
+"id": "tsbport/CVE-2017-0786",
+"cve": "CVE-2017-0786",
+"x": "17df6453d4be17910456e99c5a85025aa1b7a246",
+"b": "7df83adfc5d38bf960ef7ff0e4cb1c2c92715f63^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 4.0
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 10.2
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.8
+}
+},
+{
+"id": "tsbport/CVE-2017-12134",
+"cve": "CVE-2017-12134",
+"x": "462cdace790ac2ed6aad1b19c9c0af0143b6aab0",
+"b": "33bab9221e22bab4ddc167f6c49b6ca9c35c2ccf^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 11.4
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 39.2
+}
+},
+{
+"id": "tsbport/CVE-2017-13167",
+"cve": "CVE-2017-13167",
+"x": "4dff5c7b7093b19c19d3a100f8a3ad87cb7cd9e7",
+"b": "c65409e6175adaaf9430a8b12111afcda58c7dce^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 7.8
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 43.5
+}
+},
+{
+"id": "tsbport/CVE-2017-15115",
+"cve": "CVE-2017-15115",
+"x": "df80cd9b28b9ebaa284a41df611dbf3a2d05ca74",
+"b": "16585babafe54375f23f73a8fc323bd51e7955d7^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 9.4
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 48.4
+}
+},
+{
+"id": "tsbport/CVE-2017-16531",
+"cve": "CVE-2017-16531",
+"x": "bd7a3fe770ebd8391d1c7d072ff88e9e76d063eb",
+"b": "a0e0a5850211dd09725c819a8915c2cbe9067317^",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 1.1
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 17.0
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 45.8
+}
+},
+{
+"id": "tsbport/CVE-2017-16914",
+"cve": "CVE-2017-16914",
+"x": "be6123df1ea8f01ee2f896a16c2b7be3e4557a5a",
+"b": "41ffa4f1c1480fe4392c6e1c48346a49d048ff4a^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 9.5,
+"review": {
+"real": false,
+"note": "equivalent to the ground truth; the token judge did not match it"
+}
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 42.8
+}
+},
+{
+"id": "tsbport/CVE-2017-17741",
+"cve": "CVE-2017-17741",
+"x": "e39d200fa5bf5b94a0948db0dae44c1b73b84a56",
+"b": "26a8a3c531ae847048ee9126f07cb07424bd4724^",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.3
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "no_objects",
+"seconds": 13.2
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "not_verified",
+"seconds": 173.4
+}
+},
+{
+"id": "tsbport/CVE-2017-17807",
+"cve": "CVE-2017-17807",
+"x": "4dca6ea1d9432052afb06baf2e3ae78188a4410b",
+"b": "5d8207e99e9baadab32d815772da60bff3a07eb5^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 20.7
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 74.8
+}
+},
+{
+"id": "tsbport/CVE-2017-17854",
+"cve": "CVE-2017-17854",
+"x": "bb7f0f989ca7de1153bd128a40a71709e339fa03",
+"b": "de31796c052e47c99b1bb342bc70aa826733e862^",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 0.3
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 21.3
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 101.0
+}
+},
+{
+"id": "tsbport/CVE-2017-18208",
+"cve": "CVE-2017-18208",
+"x": "6ea8d958a2c95a1d514015d4e29ba21a8c0a1a91",
+"b": "3d886ff142e713000aec6bf6f82944eb03dab28c^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 9.7
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 35.9
+}
+},
+{
+"id": "tsbport/CVE-2017-18241",
+"cve": "CVE-2017-18241",
+"x": "d4fdf8ba0e5808ba9ad6b44337783bd9935e0982",
+"b": "1f0db424c8770c7b31296d5c66a52fffdec1d24c^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.9
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 10.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 83.0
+}
+},
+{
+"id": "tsbport/CVE-2017-18509",
+"cve": "CVE-2017-18509",
+"x": "99253eb750fda6a644d5188fb26c43bad8d5a745",
+"b": "2b8d63b97d78835d3cd75b0ee344d21489df4edc^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.3
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 11.4
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 83.3
+}
+},
+{
+"id": "tsbport/CVE-2017-5669",
+"cve": "CVE-2017-5669",
+"x": "95e91b831f87ac8e1f8ed50c14d709089b4e01b8",
+"b": "c14d51ebac238f5bb6148c6999a54b02821445c6^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 11.2
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 48.4
+}
+},
+{
+"id": "tsbport/CVE-2017-5970",
+"cve": "CVE-2017-5970",
+"x": "34b2cef20f19c87999fff3da4071e66937db9644",
+"b": "6892986c7db05c281322f1f8870f5a46d4080e99^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.3
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 16.2
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 40.6
+}
+},
+{
+"id": "tsbport/CVE-2017-6001",
+"cve": "CVE-2017-6001",
+"x": "321027c1fe77f892f4ea07846aeae08cefbbb290",
+"b": "9eb0e01be831d0f37ea6278a92c32424141f55fb^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 19.6
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 13.1
+}
+},
+{
+"id": "tsbport/CVE-2017-6347",
+"cve": "CVE-2017-6347",
+"x": "ca4ef4574f1ee5252e2cd365f8f5d5bafd048f32",
+"b": "ce9ecb8d7f3c698c48b0885936d0b7275dacde9c^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 15.2
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 43.5
+}
+},
+{
+"id": "tsbport/CVE-2017-7261",
+"cve": "CVE-2017-7261",
+"x": "36274ab8c596f1240c606bb514da329add2a1bcd",
+"b": "20996e6d81c907b10a5ab57c4172be97cb1a7de1^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.1
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 19.2
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+}
+},
+{
+"id": "tsbport/CVE-2017-7308",
+"cve": "CVE-2017-7308",
+"x": "2b6867c2ce76c596676bec7d2d525af525fdc6e2",
+"b": "091a6de006536c50f8a30db60d994a5b083b1c7b^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 8.9
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 53.8
+}
+},
+{
+"id": "tsbport/CVE-2017-8071",
+"cve": "CVE-2017-8071",
+"x": "7a7b5df84b6b4e5d599c7289526eed96541a0654",
+"b": "a18c4584a48931e8048508469bcdb53c6082221a^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 2.5
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 14.9
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 196.5
+}
+},
+{
+"id": "tsbport/CVE-2017-8831",
+"cve": "CVE-2017-8831",
+"x": "6fb05e0dd32e566facb96ea61a48c7488daa5ac3",
+"b": "10c59d27363eba9fece1965293f83d865ba532be^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 2.7
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 9.2
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 39.6
+}
+},
+{
+"id": "tsbport/CVE-2017-9605",
+"cve": "CVE-2017-9605",
+"x": "07678eca2cf9c9a18584e546c2b2a0d0c9a3150c",
+"b": "26823129d84c6ca3e12b17af7a8e78c579b3bca5^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 10.9
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 45.4
+}
+},
+{
+"id": "tsbport/CVE-2018-1000200",
+"cve": "CVE-2018-1000200",
+"x": "27ae357fa82be5ab73b2ef8d39dcb8ca2563483a",
+"b": "8ee7dabb311d6d723fc707a405bacec945a61a58",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 3.3
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 52.7
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 117.6
+}
+},
+{
+"id": "tsbport/CVE-2018-10882",
+"cve": "CVE-2018-10882",
+"x": "c37e9e013469521d9adb932d17a1795c139b36db",
+"b": "e2e3ff3ad042fba28c0b49e9534f3b281b105c48",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.0
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 38.3
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 108.5
+}
+},
+{
+"id": "tsbport/CVE-2018-1129",
+"cve": "CVE-2018-1129",
+"x": "cc255c76c70f7a87d97939621eae04b600d9f4a1",
+"b": "06e925920d4de3da2114876bc607447e929604af",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 15.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 37.8
+}
+},
+{
+"id": "tsbport/CVE-2018-1130",
+"cve": "CVE-2018-1130",
+"x": "67f93df79aeefc3add4e4b31a752600f834236e2",
+"b": "02a37ffd681be59775c9f13686e20621f7097f7e",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 9.7
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 38.7
+}
+},
+{
+"id": "tsbport/CVE-2018-11506",
+"cve": "CVE-2018-11506",
+"x": "f7068114d45ec55996b9040e98111afa56e010fe",
+"b": "a59bd819576d9dc0ca279f2c1a4b3903ca786d12",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 14.1
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 38.9
+}
+},
+{
+"id": "tsbport/CVE-2018-13098",
+"cve": "CVE-2018-13098",
+"x": "76d56d4ab4f2a9e4f085c7d77172194ddaccf7d2",
+"b": "2598fc56ed65f69e303ccee6d5fe756a56f87779",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 2.7
+},
+"b2n": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 14.3
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 114.0
+}
+},
+{
+"id": "tsbport/CVE-2018-14617",
+"cve": "CVE-2018-14617",
+"x": "a7ec7a4193a2eb3b5341243fc0b621c1ac9e4ec4",
+"b": "7cd49306b9e47333e097ea586feef596ba708771",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 11.9
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 41.5
+}
+},
+{
+"id": "tsbport/CVE-2018-14634",
+"cve": "CVE-2018-14634",
+"x": "da029c11e6b12f321f36dac8771e833b65cec962",
+"b": "aba97ce870f92835fa3385861f850e3e992dc42a",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.9
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 10.9
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 38.2
+}
+},
+{
+"id": "tsbport/CVE-2018-18281",
+"cve": "CVE-2018-18281",
+"x": "eb66ae030829605d61fbef1909ce310e29f78821",
+"b": "56a7ebd4a3adc001b18a8feeb5cdf0b9fb2684fa",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 12.4
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 121.8
+}
+},
+{
+"id": "tsbport/CVE-2018-19824",
+"cve": "CVE-2018-19824",
+"x": "5f8cf712582617d523120df67d392059eaf2fc4b",
+"b": "6e0f19aeccf3ec88c2c5208044232f1fa7e6fdd1",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.3
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 12.0
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 37.6
+}
+},
+{
+"id": "tsbport/CVE-2018-19854",
+"cve": "CVE-2018-19854",
+"x": "f43f39958beb206b53292801e216d9b8a660f087",
+"b": "6c75d139608a603642cd731ce75e4222754fff0e",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 2.4
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 23.4
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 214.1
+}
+},
+{
+"id": "tsbport/CVE-2018-20510",
+"cve": "CVE-2018-20510",
+"x": "8ca86f1639ec5890d400fff9211aca22d0a392eb",
+"b": "24e54ffd435c59aa91f932bbfcf19494c3f50f4c",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.0
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 13.9
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.5
+}
+},
+{
+"id": "tsbport/CVE-2018-5750",
+"cve": "CVE-2018-5750",
+"x": "43cdd1b716b26f6af16da4e145b6578f98798bf6",
+"b": "8466609ff96439973d04466ccc9d909c16d16977",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 9.6
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 36.8
+}
+},
+{
+"id": "tsbport/CVE-2018-5814",
+"cve": "CVE-2018-5814",
+"x": "22076557b07c12086eeb16b8ce2b0b735f7a27e7",
+"b": "9e45017ecab89b6dd4bd1d6bf05ce4d7b0e604fa",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.1
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 32.2
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 357.9
+}
+},
+{
+"id": "tsbport/CVE-2018-5873",
+"cve": "CVE-2018-5873",
+"x": "073c516ff73557a8f7315066856c04b50383ac34",
+"b": "ee3e3013bda6fdf2b88fb98068c812fffb36d0ad",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.0
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": true,
+"build": "pass",
+"seconds": 17.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 37.6
+}
+},
+{
+"id": "tsbport/CVE-2018-7191",
+"cve": "CVE-2018-7191",
+"x": "0ad646c81b2182f7fa67ec0c8c825e0ee165696d",
+"b": "c311b1f7ed1cc9226929cf8e70e97ff1b32bd28e",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.8
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 42.6
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 109.3
+}
+},
+{
+"id": "tsbport/CVE-2018-8822",
+"cve": "CVE-2018-8822",
+"x": "4c41aa24baa4ed338241d05494f2c595c885af8f",
+"b": "65e38566ae2600cebb885af0b58dc8732e25ee52",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 10.0
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 37.8
+}
+},
+{
+"id": "tsbport/CVE-2018-9415",
+"cve": "CVE-2018-9415",
+"x": "6b614a87f3f477571e319281e84dba11e0ea0a76",
+"b": "f854c3b36d3f4a3917bee5caa2bb5d7afe839e1d",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 13.4
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "not_built",
+"seconds": 71.3
+}
+},
+{
+"id": "tsbport/CVE-2019-10126",
+"cve": "CVE-2019-10126",
+"x": "69ae4f6aac1578575126319d3f55550e7e440449",
+"b": "f287d868569a8aac1207986025061bf5ae6fb1fb",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.4
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 15.3
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 41.0
+}
+},
+{
+"id": "tsbport/CVE-2019-15215",
+"cve": "CVE-2019-15215",
+"x": "eff73de2b1600ad8230692f00bc0ab49b166512a",
+"b": "365d2bc245d2b1b2628f80463bdf284544d69c36",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 12.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 36.3
+}
+},
+{
+"id": "tsbport/CVE-2019-15666",
+"cve": "CVE-2019-15666",
+"x": "b805d78d300bcf2c83d6df7da0c818b0fee41427",
+"b": "2b8d63b97d78835d3cd75b0ee344d21489df4edc",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 12.3
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 44.5
+}
+},
+{
+"id": "tsbport/CVE-2019-15918",
+"cve": "CVE-2019-15918",
+"x": "b57a55e2200ede754e4dc9cce4ba9402544b9365",
+"b": "ffe76c896fbc91af8859aaea15b75b0b887960f3",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 4.7
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 19.3
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 51.7
+}
+},
+{
+"id": "tsbport/CVE-2019-16232",
+"cve": "CVE-2019-16232",
+"x": "7da413a18583baaf35dd4a8eb414fa410367d7f2",
+"b": "1ebf0857f8fb8a7db9f8aa66e38217d6d74982e6",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.8
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 14.7
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 40.5
+}
+},
+{
+"id": "tsbport/CVE-2019-17351",
+"cve": "CVE-2019-17351",
+"x": "a1078e821b605813b63bf6bca414a85f804d5c66",
+"b": "30416b602f90b87f2a93b842b959b6186554ec6e",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 14.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 108.7
+}
+},
+{
+"id": "tsbport/CVE-2019-18660",
+"cve": "CVE-2019-18660",
+"x": "39e72bf96f5847ba87cc5bd7a3ce0fed813dc9ad",
+"b": "1efaf619f4220ab9f223063f485739607b468984",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 13.6
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "not_built",
+"seconds": 106.3
+}
+},
+{
+"id": "tsbport/CVE-2019-19050",
+"cve": "CVE-2019-19050",
+"x": "c03b04dcdba1da39903e23cc4d072abf8f68f2dd",
+"b": "ceddd48c8407c4d1c70a815ae229f34c9af44273",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 16.8
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 39.5
+}
+},
+{
+"id": "tsbport/CVE-2019-19063",
+"cve": "CVE-2019-19063",
+"x": "3f93616951138a598d930dcaec40f2bfd9ce43bb",
+"b": "15a99cbc09f1e6764aec1d22f68ef2d122dbad22",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 13.9
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 39.6
+}
+},
+{
+"id": "tsbport/CVE-2019-19081",
+"cve": "CVE-2019-19081",
+"x": "8ce39eb5a67aee25d9f05b40b673c95b23502e3e",
+"b": "587df35cbf654a063372fb1b523a0b56a5f789ab^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 1.0
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 15.6
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 40.5
+}
+},
+{
+"id": "tsbport/CVE-2019-19227",
+"cve": "CVE-2019-19227",
+"x": "9804501fa1228048857910a6bf23e085aade37cc",
+"b": "0669f62b66de87c6628edc6b5e7e7b317a4b8876",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 31.3
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 76.6
+}
+},
+{
+"id": "tsbport/CVE-2019-2213",
+"cve": "CVE-2019-2213",
+"x": "a370003cc301d4361bae20c9ef615f89bf8d1e8a",
+"b": "6932a1265022e9b1c18a5dea366839dfbf40212a",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.1
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": true,
+"build": "pass",
+"seconds": 14.2
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 135.7
+}
+},
+{
+"id": "tsbport/CVE-2019-9162",
+"cve": "CVE-2019-9162",
+"x": "c4c07b4d6fa1f11880eab8e076d3d060ef3f55fc",
+"b": "a7e0b9680aecee238ab50c3781131c40df68a63b",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.3
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 14.9
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 76.2
+}
+},
+{
+"id": "tsbport/CVE-2019-9245",
+"cve": "CVE-2019-9245",
+"x": "64beba0558fce7b59e9a8a7afd77290e82a22163",
+"b": "88266a5413a892399272183ad29f9d228e9435d6",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 15.1
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 74.8
+}
+},
+{
+"id": "tsbport/CVE-2019-9458",
+"cve": "CVE-2019-9458",
+"x": "ad608fbcf166fec809e402d548761768f602702c",
+"b": "318e55a2b683f213e87b36689e6e362284373168",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 12.6
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 178.8
+}
+},
+{
+"id": "tsbport/CVE-2019-9500",
+"cve": "CVE-2019-9500",
+"x": "1b5e2423164b3670e8bc9174e4762d297990deff",
+"b": "0c7d97d45d62fb638b93ba1f00bd75611125f2a5",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 13.7
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 71.8
+}
+},
+{
+"id": "tsbport/CVE-2020-0255",
+"cve": "CVE-2020-0255",
+"x": "fb73974172ffaaf57a7c42f35424d9aece1a5af6",
+"b": "976dc007c4fde824b46cd40d001a17734ce9e333",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 14.4
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 58.7
+}
+},
+{
+"id": "tsbport/CVE-2020-0305",
+"cve": "CVE-2020-0305",
+"x": "68faa679b8be1a74e6663c21c3a9d25d32f1c079",
+"b": "f0ad2031d82fe550c4b34aed5dbc84e2febd021b",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 12.6
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 35.6
+}
+},
+{
+"id": "tsbport/CVE-2020-0430",
+"cve": "CVE-2020-0430",
+"x": "58990d1ff3f7896ee341030e9a7c2e4002570683",
+"b": "1051a28b7255e6624d379f2bd45713352f9470cf",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 17.1
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 875.4
+}
+},
+{
+"id": "tsbport/CVE-2020-12653",
+"cve": "CVE-2020-12653",
+"x": "b70261a288ea4d2f4ac7cd04be08a9f0f2de4f4d",
+"b": "a226f907bd999713e9349bc35aa133cf519a864e",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 1.1
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 12.7
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 39.5
+}
+},
+{
+"id": "tsbport/CVE-2020-15780",
+"cve": "CVE-2020-15780",
+"x": "75b0cea7bf307f362057cc778efe89af4c615354",
+"b": "3c4f9a5541bb481b11904fc4c9b1c755fc3cd8f9",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.3
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 18.4
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 37.2
+}
+},
+{
+"id": "tsbport/CVE-2020-24394",
+"cve": "CVE-2020-24394",
+"x": "22cf8419f1319ff87ec759d0ebdff4cbafaee832",
+"b": "97071dcd17c14081979a4482b62ba3264149d88d",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 15.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 82.7
+}
+},
+{
+"id": "tsbport/CVE-2020-27067",
+"cve": "CVE-2020-27067",
+"x": "9f775ead5e570e7e19015b9e4e2f3dd6e71a5935",
+"b": "d10c7e4c08f6ce862142655aac31ff301860f68f",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 9.4
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 190.9
+}
+},
+{
+"id": "tsbport/CVE-2020-29369",
+"cve": "CVE-2020-29369",
+"x": "246c320a8cfe0b11d81a4af38fa9985ef0cc9a4c",
+"b": "5835e6d5988ff86bc1a184c35837c64c6acc3fa4",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 17.3
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 81.9
+}
+},
+{
+"id": "tsbport/CVE-2020-35508",
+"cve": "CVE-2020-35508",
+"x": "b4e00444cab4c3f3fec876dc0cccc8cbb0d1a948",
+"b": "81f26642406c16bf52015683511c814ecbe2abc3",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 14.9
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 72.4
+}
+},
+{
+"id": "tsbport/CVE-2021-0448",
+"cve": "CVE-2021-0448",
+"x": "1cc5ef91d2ff94d2bf2de3b3585423e8a1051cb6",
+"b": "97f8be925b061241196e78c68455914e04dc2a4b",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 27.3
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 57.2
+}
+},
+{
+"id": "tsbport/CVE-2021-20265",
+"cve": "CVE-2021-20265",
+"x": "fa0dc04df259ba2df3ce1920e9690c7842f8fa4b",
+"b": "60bfb26f95813ca8c779fbc16ade031dc85f5394^",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 0.8
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 10.7
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 43.7
+}
+},
+{
+"id": "tsbport/CVE-2021-20320",
+"cve": "CVE-2021-20320",
+"x": "db7bee653859ef7179be933e7d1384644f795f26",
+"b": "aa268ff278643818abaabc08a467f8119480f914",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.9
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 15.3
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "not_built",
+"seconds": 103.9
+}
+},
+{
+"id": "tsbport/CVE-2021-20321",
+"cve": "CVE-2021-20321",
+"x": "a295aef603e109a47af355477326bd41151765b6",
+"b": "c4078a9c958d90b9a89c1a19309ea4904632dd4a",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.8
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 20.5
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 38.3
+}
+},
+{
+"id": "tsbport/CVE-2021-27363",
+"cve": "CVE-2021-27363",
+"x": "688e8128b7a92df982709a4137ea4588d16f24aa",
+"b": "9bf5da0d0fcca080b2254a30fa4b8ed47a96a0d0",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 15.2
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 92.5
+}
+},
+{
+"id": "tsbport/CVE-2021-28713",
+"cve": "CVE-2021-28713",
+"x": "fe415186b43df0db1f17fa3a46275fd92107fe71",
+"b": "81900aa7d7a130dec4c55b68875e30fb8c9effec",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 16.4
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 114.8
+}
+},
+{
+"id": "tsbport/CVE-2021-3656",
+"cve": "CVE-2021-3656",
+"x": "c7dfa4009965a9b2d7b329ee970eb8da0d32f0bc",
+"b": "60986d1097ade1eaea48f6ad87b3a01857bf9014",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.9
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 23.8
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.3
+}
+},
+{
+"id": "tsbport/CVE-2021-3659",
+"cve": "CVE-2021-3659",
+"x": "1165affd484889d4986cf3b724318935a0b120d8",
+"b": "256c8ecf5eab775f5146a82c6f07f146d8b6ac35",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.2
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 15.8
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 40.3
+}
+},
+{
+"id": "tsbport/CVE-2021-3753",
+"cve": "CVE-2021-3753",
+"x": "2287a51ba822384834dafc1c798453375d1107c7",
+"b": "89f0f1e34c494eee945a182b71d0ac6a63078189",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 16.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 96.0
+}
+},
+{
+"id": "tsbport/CVE-2021-38199",
+"cve": "CVE-2021-38199",
+"x": "dd99e9f98fbf423ff6d365b37a98e8879170f17c",
+"b": "1795af6435fa5f17ced2d34854fd4871e0780092",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 16.3
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 79.8
+}
+},
+{
+"id": "tsbport/CVE-2021-39686",
+"cve": "CVE-2021-39686",
+"x": "29bc22ac5e5bc63275e850f0c8fc549e3d0e306b",
+"b": "18dc3b942ce31a243fb8ca212b42cccb2711f980",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.4
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 47.0
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 254.3
+}
+},
+{
+"id": "tsbport/CVE-2021-4197",
+"cve": "CVE-2021-4197",
+"x": "1756d7994ad85c2479af6ae5a9750b92324685af",
+"b": "45ac758ee0eec41bed41434dc800d698ac912fbf",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 24.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 106.2
+}
+},
+{
+"id": "tsbport/CVE-2021-43057",
+"cve": "CVE-2021-43057",
+"x": "a3727a8bac0a9e77c70820655fd8715523ba3db7",
+"b": "dcd45a08b9a62ce8f52e14d441b0327582e6c366",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.3
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 20.9
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 184.5
+}
+},
+{
+"id": "tsbport/CVE-2022-0854",
+"cve": "CVE-2022-0854",
+"x": "aa6f8dcbab473f3a3c7454b74caa46d36cdc5d13",
+"b": "2c1f97af38be151527380796d31d3c9adb054bf9^",
+"stratum": "tsbport/multi",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.3
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 28.3
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 76.8
+}
+},
+{
+"id": "tsbport/CVE-2022-1016",
+"cve": "CVE-2022-1016",
+"x": "4c905f6740a365464e91467aa50916555b28213d",
+"b": "f990a920152ef5c13d5310322a86cabe52bfd968",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 0.4
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 16.4
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 44.2
+}
+},
+{
+"id": "tsbport/CVE-2022-23042",
+"cve": "CVE-2022-23042",
+"x": "66e3531b33ee51dad17c463b4d9c9f52e341503d",
+"b": "ae6f8a67b98144827e78874c8dba41cccb02be5b",
+"stratum": "tsbport/single",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.5
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 18.0
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 124.4
+}
+}
+]
