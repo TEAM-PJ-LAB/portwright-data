@@ -18,7 +18,8 @@
 "review": {
 "real": true,
 "fixed_in": "0.102.1",
-"note": "kref_init placed after goto in a braced block: never runs"
+"note": "kref_init placed after goto in a braced block: never runs",
+"note_ko": "kref_init\uc774 \uc911\uad04\ud638 \ube14\ub85d \uc548 goto \ub4a4\uc5d0 \ub193\uc5ec \uc2e4\ud589\ub418\uc9c0 \uc54a\uc74c"
 }
 },
 "b7": {
@@ -647,7 +648,8 @@
 "review": {
 "real": true,
 "fixed_in": "0.102.1",
-"note": "unguarded kfree_rcu: not NULL-safe on 4.19"
+"note": "unguarded kfree_rcu: not NULL-safe on 4.19",
+"note_ko": "\uac80\uc0ac \uc5c6\ub294 kfree_rcu: 4.19\uc5d0\uc11c\ub294 NULL\uc744 \uacac\ub514\uc9c0 \ubabb\ud568"
 }
 },
 "b7": {
@@ -987,7 +989,9 @@
 "seconds": 29.2,
 "review": {
 "real": false,
-"note": "ground truth decrements qlen twice; CIP fixed it later (5a0dab4a1caa), matching Portwright"
+"kind": "gt_wrong",
+"note": "ground truth decrements qlen twice; CIP fixed it later (5a0dab4a1caa), matching Portwright",
+"note_ko": "\uc815\ub2f5 \uc790\uccb4\uac00 qlen\uc744 \ub450 \ubc88 \uc904\uc784; CIP\uac00 \ub098\uc911\uc5d0 \uace0\uce5c \uacb0\uacfc(5a0dab4a1caa)\uac00 Portwright\uc640 \uac19\uc74c"
 }
 },
 "b7": {
@@ -1448,7 +1452,8 @@
 "review": {
 "real": true,
 "fixed_in": "0.102.1",
-"note": "unguarded kfree_rcu: not NULL-safe on 4.4"
+"note": "unguarded kfree_rcu: not NULL-safe on 4.4",
+"note_ko": "\uac80\uc0ac \uc5c6\ub294 kfree_rcu: 4.4\uc5d0\uc11c\ub294 NULL\uc744 \uacac\ub514\uc9c0 \ubabb\ud568"
 }
 },
 "b7": {
@@ -2220,7 +2225,9 @@
 "seconds": 25.5,
 "review": {
 "real": false,
-"note": "equivalent to the ground truth; the token judge did not match it"
+"kind": "equivalent",
+"note": "equivalent to the ground truth; the token judge did not match it",
+"note_ko": "\uc815\ub2f5\uacfc \uc758\ubbf8\uac00 \uac19\uc9c0\ub9cc \ud1a0\ud070 \ud310\uc815\uae30\uac00 \uc77c\uce58\ub85c \ubcf4\uc9c0 \ubabb\ud568"
 }
 },
 "b7": {
@@ -2248,7 +2255,9 @@
 "seconds": 25.2,
 "review": {
 "real": false,
-"note": "equivalent to the ground truth; the token judge did not match it"
+"kind": "equivalent",
+"note": "equivalent to the ground truth; the token judge did not match it",
+"note_ko": "\uc815\ub2f5\uacfc \uc758\ubbf8\uac00 \uac19\uc9c0\ub9cc \ud1a0\ud070 \ud310\uc815\uae30\uac00 \uc77c\uce58\ub85c \ubcf4\uc9c0 \ubabb\ud568"
 }
 },
 "b7": {
@@ -3093,7 +3102,8 @@
 "review": {
 "real": true,
 "fixed_in": "0.102.1",
-"note": "unguarded kfree_rcu: not NULL-safe on 4.19"
+"note": "unguarded kfree_rcu: not NULL-safe on 4.19",
+"note_ko": "\uac80\uc0ac \uc5c6\ub294 kfree_rcu: 4.19\uc5d0\uc11c\ub294 NULL\uc744 \uacac\ub514\uc9c0 \ubabb\ud568"
 }
 },
 "b7": {
@@ -3241,7 +3251,9 @@
 "seconds": 23.2,
 "review": {
 "real": false,
-"note": "equivalent to the ground truth; the token judge did not match it"
+"kind": "equivalent",
+"note": "equivalent to the ground truth; the token judge did not match it",
+"note_ko": "\uc815\ub2f5\uacfc \uc758\ubbf8\uac00 \uac19\uc9c0\ub9cc \ud1a0\ud070 \ud310\uc815\uae30\uac00 \uc77c\uce58\ub85c \ubcf4\uc9c0 \ubabb\ud568"
 }
 },
 "b7": {

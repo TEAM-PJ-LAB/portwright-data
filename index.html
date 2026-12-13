@@ -3,62 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portwright data: measured results</title>
+<title>Portwright data</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="viz-root">
+<nav class="top">
+  <a href="#overview" data-i18n="nav_overview"></a>
+  <span id="nav-cmp"></span>
+  <a href="#wrong" data-i18n="nav_wrong"></a>
+  <a href="#tasks" data-i18n="nav_tasks"></a>
+  <a href="#eb" data-i18n="nav_eb"></a>
+  <span class="lang" role="radiogroup" aria-label="Language">
+    <button type="button" data-lang="ko" role="radio">한국어</button>
+    <button type="button" data-lang="en" role="radio">English</button>
+  </span>
+</nav>
+
 <header>
   <h1>Portwright data</h1>
-  <p class="sub">Measured results of Portwright, a tool that ports upstream Linux CVE fixes onto vendor kernels, against other tools on held-out tasks.
-  Every number on this page is computed from the files in <a href="https://github.com/Bugeon151/portwright-data/tree/main/data"><code>data/</code></a>.</p>
+  <p class="sub" data-i18n-html="intro"></p>
   <p class="meta" id="meta"></p>
 </header>
 
-<section id="headline" class="tiles" aria-label="Headline numbers"></section>
-
-<section>
-  <h2>Porting a fix (E-A)</h2>
-  <p class="note">Each task gives a tool an upstream fix and an older kernel; the tool either <b>claims</b> a finished port or says it could not.
-  A claim is <b>correct</b> when it matches the real backport (registered judge), <b>wrong</b> otherwise.
-  A wrong claim is the expensive failure: someone ships a "fixed" kernel that is not fixed. Score = (correct &minus; wrong) / tasks.</p>
-  <div class="controls" role="radiogroup" aria-label="Task set" id="setpick"></div>
+<section id="overview">
+  <h2 data-i18n="ov_title"></h2>
+  <div id="headline" class="tiles"></div>
+  <p class="note" data-i18n-html="ov_note"></p>
+  <div class="controls" role="radiogroup" id="setpick"></div>
   <div class="charts">
-    <figure class="chart"><figcaption>Correct claims per tool</figcaption><div id="c-correct"></div></figure>
-    <figure class="chart"><figcaption>Wrong claims per tool</figcaption><div id="c-wrong"></div></figure>
+    <figure class="chart"><figcaption data-i18n="cap_correct"></figcaption><div id="c-correct"></div></figure>
+    <figure class="chart"><figcaption data-i18n="cap_wrong"></figcaption><div id="c-wrong"></div></figure>
   </div>
   <div class="legend" id="legend"></div>
-  <table class="summary" id="sumtable"></table>
-  <p class="note" id="setnote"></p>
+  <div class="scroll-x"><table class="summary" id="sumtable"></table></div>
 </section>
 
-<section>
-  <h2>Portwright's wrong claims, read by hand</h2>
-  <p class="note">The registered judge numbers above stand. After scoring, each Portwright wrong claim was read by hand.
-  A real one is fixed in a later engine version on separate development data only; the sets above are never re-run with the fixed engine.</p>
-  <table class="list" id="wrongtable"></table>
+<div id="cmp-sections"></div>
+
+<section id="notyet">
+  <h2 data-i18n="ny_title"></h2>
+  <ul class="note" id="nylist"></ul>
 </section>
 
-<section>
-  <h2>Every task</h2>
+<section id="wrong">
+  <h2 data-i18n="wr_title"></h2>
+  <p class="note" data-i18n="wr_note"></p>
+  <div class="scroll-x"><table class="list" id="wrongtable"></table></div>
+</section>
+
+<section id="tasks">
+  <h2 data-i18n="tk_title"></h2>
   <div class="controls">
-    <label>Set <select id="f-set"></select></label>
-    <label>Portwright <select id="f-out">
-      <option value="">any outcome</option><option value="correct">correct claim</option>
-      <option value="wrong">wrong claim</option><option value="no_claim">no claim</option></select></label>
-    <label>Search <input id="f-q" type="search" placeholder="CVE or task id"></label>
+    <label><span data-i18n="tk_set"></span> <select id="f-set"></select></label>
+    <label>Portwright <select id="f-out"></select></label>
+    <label><span data-i18n="tk_search"></span> <input id="f-q" type="search" placeholder="CVE / id"></label>
     <span id="f-count" class="muted"></span>
   </div>
   <div class="scroll"><table class="list" id="tasktable"></table></div>
 </section>
 
-<section>
-  <h2>Finding which CVEs affect a vendor kernel (E-B)</h2>
+<section id="eb">
+  <h2 data-i18n="eb_title"></h2>
   <p class="note" id="ebnote"></p>
 </section>
 
 <footer>
-  <p>Copyright &copy; 2026 Bugeon Park. See <a href="https://github.com/Bugeon151/portwright-data/blob/main/LICENSE">LICENSE</a>.</p>
+  <p>Copyright &copy; 2026 Bugeon Park. <a href="https://github.com/TEAM-PJ-LAB/portwright-data">GitHub</a> · <a href="https://github.com/TEAM-PJ-LAB/portwright-data/blob/main/LICENSE">LICENSE</a></p>
 </footer>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 </div>

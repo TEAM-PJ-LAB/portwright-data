@@ -1,15 +1,101 @@
 "use strict";
 const SYS = [ // fixed order = fixed colour slot
-  { key: "b2n", name: "Portwright (no LLM)", color: "var(--series-1)" },
-  { key: "b0", name: "git am -3", color: "var(--series-2)" },
-  { key: "b7", name: "TSBPort", color: "var(--series-3)" },
+  { key: "b2n", color: "var(--series-1)" },
+  { key: "b0", color: "var(--series-2)" },
+  { key: "b7", color: "var(--series-3)" },
 ];
 const SETS = ["s2", "s5", "s3"];
-const OUT = { correct: "✓ correct", wrong: "✗ wrong", no_claim: "– no claim", error: "error" };
+const PICK = ["s2", "s5", "s3", "s3paid"];
+
+const T = {
+  en: {
+    nav_overview: "Overall", nav_wrong: "Wrong claims", nav_tasks: "All tasks", nav_eb: "Detection (E-B)", nav_vs: "vs {x}",
+    intro: "Measured results of <b>Portwright</b>, a tool that ports upstream Linux CVE fixes onto vendor kernels, against open-source tools on held-out tasks. Every number here is computed from the files in <a href=\"https://github.com/TEAM-PJ-LAB/portwright-data/tree/main/data\"><code>data/</code></a>.",
+    meta: "Updated {d}. The runs used engine {a}; the current engine is {n}.",
+    sys_b2n: "Portwright (no LLM)", sys_b0: "git am -3", sys_b7: "TSBPort",
+    set_s2: "S2 · FixMorph/TSBPort mix (100)", set_s5: "S5 · CIP backports 4.4/4.19 (150)", set_s3: "S3 · FixMorph (350)", set_s3paid: "S3 paid sample (100)",
+    set_short_s2: "S2", set_short_s5: "S5", set_short_s3: "S3", set_short_s3paid: "S3 (100)",
+    ov_title: "Overall performance: porting a fix (E-A)",
+    ov_note: "Each task gives a tool an upstream fix and an older kernel; the tool either <b>claims</b> a finished port or says it could not. A claim is <b>correct</b> when it matches the real backport (registered judge), <b>wrong</b> otherwise. A wrong claim is the expensive failure: someone ships a \"fixed\" kernel that is not fixed. Score = (correct − wrong) / tasks.",
+    tile_tasks: "held-out porting tasks (S2 + S5 + S3)",
+    tile_wrong: "of Portwright's claims are wrong (judge), vs {a} git am -3 and {b} TSBPort",
+    tile_real: "really wrong after reading each by hand ({r} of {c} claims)",
+    tile_fixed: "real wrong claims fixed in later engine versions",
+    cap_correct: "Correct claims per tool", cap_wrong: "Wrong claims per tool",
+    th_tool: "Tool", th_tasks: "Tasks", th_claims: "Claims", th_correct: "Correct", th_wrong: "Wrong", th_wrate: "Wrong / claims",
+    th_exact: "Exact match", th_fail: "Claimed, build fails", th_med: "Median s", th_score: "Score", th_set: "Set",
+    tip_tool: "{c} claims of {t} tasks<br>{ok} correct, {w} wrong<br>score {s}",
+    cmp_title: "Portwright vs {x}",
+    cmp_about_b0: "<b>git am -3</b> is what most teams do by hand: apply the upstream commit with a three-way merge and call it done if it applies. It costs nothing and is instant, so it is the baseline every tool has to beat.",
+    cmp_about_b7: "<b>TSBPort</b> is an open-source research tool for porting Linux security patches to older kernels (ASE 2023 dataset). It runs without an LLM, like Portwright here.",
+    cmp_head: "Pooled over S2 + S5 + S3: Portwright's wrong-claim rate is {pw} vs {x} for {name}; per-task score better on {b} tasks, worse on {w} (sign test p = {p}).",
+    cmp_cap_rate: "Wrong claims / claims, per set", cmp_cap_correct: "Correct claims, per set",
+    th_pw_cw: "Portwright correct / wrong", th_x_cw: "{x} correct / wrong",
+    th_dwrong: "Wrong claims only by (PW / {x}), p", th_dcorrect: "Correct only by (PW / {x}), p", th_sign: "Score better / worse for PW, p",
+    cmp_test: "Paired on the same tasks. Discordant pairs: tasks where only one of the two tools has the outcome; exact McNemar / sign test, two-sided.",
+    ny_title: "Not compared yet",
+    ny_fixmorph: "<b>FixMorph</b> (B6): not run yet. Our rule is to run it only with ≥ 14 GB of free memory on the test machine, and that has not been met.",
+    ny_llm: "<b>Portwright with an LLM</b> and the LLM-based baselines: the paid runs are prepared and start once the account token is set.",
+    ny_eb: "<b>Detection tools</b> (E-B, which CVEs affect a vendor kernel): their scans are done; Portwright's scan is running, then all are scored together.",
+    wr_title: "Portwright's wrong claims, read by hand",
+    wr_note: "The registered judge numbers above stand. After scoring, each Portwright wrong claim was read by hand. A real one is fixed in a later engine version on separate development data only; the sets above are never re-run with the fixed engine.",
+    th_task: "Task", th_real: "Real?", th_what: "What", th_fixed: "Fixed in",
+    real_yes: "✗ real", real_eq: "no, equivalent", real_gt: "no, ground truth wrong", open: "open",
+    tk_title: "All tasks", tk_set: "Set", tk_search: "Search", tk_all: "all sets", tk_any: "any outcome", tk_count: "{n} tasks",
+    out_correct: "✓ correct", out_wrong: "✗ wrong", out_no_claim: "– no claim", out_error: "error",
+    eb_title: "Finding which CVEs affect a vendor kernel (E-B)",
+    eb_running: "Running: 7 vendor kernel trees × 1000 CVEs. The other tools are scanned; Portwright's scan runs next. Results appear here when scoring finishes.",
+    load_err: "Could not load data: ",
+  },
+  ko: {
+    nav_overview: "전체 성능", nav_wrong: "오답 분석", nav_tasks: "전체 과제", nav_eb: "탐지 실험 (E-B)", nav_vs: "vs {x}",
+    intro: "<b>Portwright</b>는 리눅스 업스트림의 CVE 수정을 벤더 커널로 옮겨 주는 도구예요. 이 페이지는 엔진이 한 번도 본 적 없는 과제에서 Portwright와 오픈소스 도구들을 비교한 측정 결과예요. 모든 숫자는 <a href=\"https://github.com/TEAM-PJ-LAB/portwright-data/tree/main/data\"><code>data/</code></a> 폴더의 파일로 계산돼요.",
+    meta: "갱신 {d}. 실험에 쓴 엔진 {a}, 현재 엔진 {n}.",
+    sys_b2n: "Portwright (LLM 없음)", sys_b0: "git am -3", sys_b7: "TSBPort",
+    set_s2: "S2 · FixMorph/TSBPort 혼합 (100)", set_s5: "S5 · CIP 백포트 4.4/4.19 (150)", set_s3: "S3 · FixMorph (350)", set_s3paid: "S3 유료 표본 (100)",
+    set_short_s2: "S2", set_short_s5: "S5", set_short_s3: "S3", set_short_s3paid: "S3 (100)",
+    ov_title: "전체 성능: 수정 옮기기 (E-A)",
+    ov_note: "각 과제는 도구에 업스트림 수정과 오래된 커널을 줘요. 도구는 \"옮기기 성공\"이라고 <b>주장</b>하거나, 못 했다고 답해요. 주장이 실제 백포트와 일치하면(사전 등록한 판정기 기준) <b>정답</b>, 아니면 <b>오답</b>이에요. 오답이 가장 비싼 실패예요: 고쳐지지 않은 커널이 \"고쳐졌다\"며 출시되니까요. 점수 = (정답 − 오답) / 과제 수.",
+    tile_tasks: "본 적 없는 이식 과제 (S2 + S5 + S3)",
+    tile_wrong: "Portwright 성공 주장 중 오답 비율 (판정기 기준). git am -3은 {a}, TSBPort는 {b}",
+    tile_real: "하나씩 직접 읽어 본 진짜 오답 비율 (주장 {c}건 중 {r}건)",
+    tile_fixed: "진짜 오답 중 이후 엔진 버전에서 고친 것",
+    cap_correct: "도구별 정답 주장 수", cap_wrong: "도구별 오답 주장 수",
+    th_tool: "도구", th_tasks: "과제", th_claims: "주장", th_correct: "정답", th_wrong: "오답", th_wrate: "오답 / 주장",
+    th_exact: "완전 일치", th_fail: "주장했지만 빌드 실패", th_med: "중앙값 초", th_score: "점수", th_set: "세트",
+    tip_tool: "과제 {t}개 중 {c}건 주장<br>정답 {ok}, 오답 {w}<br>점수 {s}",
+    cmp_title: "Portwright vs {x}",
+    cmp_about_b0: "<b>git am -3</b>는 대부분의 팀이 손으로 하는 방법이에요. 업스트림 커밋을 3-way 병합으로 적용하고, 적용되면 끝이라고 봐요. 비용이 없고 즉시 끝나서, 모든 도구가 넘어야 하는 기준선이에요.",
+    cmp_about_b7: "<b>TSBPort</b>는 리눅스 보안 패치를 오래된 커널로 옮기는 오픈소스 연구 도구예요(ASE 2023 데이터셋). 여기서의 Portwright처럼 LLM 없이 돌아가요.",
+    cmp_head: "S2 + S5 + S3 합계: 성공 주장 중 오답 비율이 Portwright {pw}, {name} {x}. 과제별 점수는 Portwright가 {b}개 과제에서 더 좋고 {w}개에서 더 나빠요(부호 검정 p = {p}).",
+    cmp_cap_rate: "세트별 오답 / 주장 비율", cmp_cap_correct: "세트별 정답 주장 수",
+    th_pw_cw: "Portwright 정답 / 오답", th_x_cw: "{x} 정답 / 오답",
+    th_dwrong: "한쪽만 오답 (PW / {x}), p", th_dcorrect: "한쪽만 정답 (PW / {x}), p", th_sign: "PW 점수 우세 / 열세, p",
+    cmp_test: "같은 과제끼리 짝지어 비교해요. 한쪽 도구에만 그 결과가 나온 과제 수를 세고, 정확 McNemar 검정과 부호 검정(양측)으로 p값을 구해요.",
+    ny_title: "아직 비교하지 않은 것",
+    ny_fixmorph: "<b>FixMorph</b> (B6): 아직 돌리지 않았어요. 시험 장비에 빈 메모리가 14 GB 이상일 때만 돌린다는 규칙이 있는데, 아직 그 조건을 채우지 못했어요.",
+    ny_llm: "<b>LLM을 켠 Portwright</b>와 LLM 기반 비교 도구: 유료 실험은 준비돼 있고, 계정 토큰을 설정하면 시작해요.",
+    ny_eb: "<b>탐지 도구</b> (E-B, 벤더 커널에 어떤 CVE가 해당되는지): 다른 도구들의 스캔은 끝났어요. Portwright 스캔이 진행 중이고, 끝나면 함께 채점해요.",
+    wr_title: "Portwright 오답, 하나씩 직접 읽은 결과",
+    wr_note: "위의 판정기 수치는 그대로 둬요. 채점이 끝난 뒤 Portwright의 오답을 하나씩 사람이 읽었어요. 진짜 오답은 별도의 개발 데이터에서만 고쳐 이후 엔진 버전에 반영했고, 위의 시험 세트는 고친 엔진으로 다시 돌리지 않아요.",
+    th_task: "과제", th_real: "진짜 오답?", th_what: "내용", th_fixed: "수정 버전",
+    real_yes: "✗ 진짜", real_eq: "아님, 의미상 같음", real_gt: "아님, 정답 쪽이 틀림", open: "미해결",
+    tk_title: "전체 과제", tk_set: "세트", tk_search: "검색", tk_all: "전체 세트", tk_any: "모든 결과", tk_count: "과제 {n}개",
+    out_correct: "✓ 정답", out_wrong: "✗ 오답", out_no_claim: "– 주장 안 함", out_error: "오류",
+    eb_title: "벤더 커널에 해당되는 CVE 찾기 (E-B)",
+    eb_running: "진행 중: 벤더 커널 7개 × CVE 1000개. 다른 도구들의 스캔은 끝났고, 다음은 Portwright 스캔이에요. 채점이 끝나면 여기에 결과가 나와요.",
+    load_err: "데이터를 불러오지 못했어요: ",
+  },
+};
+
+let lang = localStorage.getItem("pw-lang") || ((navigator.language || "").startsWith("ko") ? "ko" : "en");
+const t = (k, v = {}) => (T[lang][k] ?? T.en[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = (a, b) => (b ? (100 * a / b).toFixed(1) + " %" : "–");
 const pval = (p) => (p < 0.001 ? p.toExponential(0) : p.toFixed(3));
+const sysName = (k) => t("sys_" + k);
+const sysColor = (k) => SYS.find((s) => s.key === k).color;
 
 async function load(name) {
   const r = await fetch("data/" + name, { cache: "no-store" });
@@ -18,18 +104,21 @@ async function load(name) {
 }
 
 function tip(el, html) {
-  const t = $("tip");
+  const tp = $("tip");
   el.addEventListener("pointermove", (e) => {
-    t.innerHTML = html; t.hidden = false;
-    t.style.left = Math.min(e.clientX + 12, innerWidth - 240) + "px"; t.style.top = e.clientY + 12 + "px";
+    tp.innerHTML = html; tp.hidden = false;
+    tp.style.left = Math.min(e.clientX + 12, innerWidth - 240) + "px"; tp.style.top = e.clientY + 12 + "px";
   });
-  el.addEventListener("pointerleave", () => { t.hidden = true; });
+  el.addEventListener("pointerleave", () => { tp.hidden = true; });
 }
 
-function bars(host, rows, max) { // rows: [{sys, v, tipHtml}]
-  const W = 420, rowH = 30, left = 140, right = 44, H = rows.length * rowH + 8;
-  const x = (v) => left + (W - left - right) * v / max;
+// Horizontal bars. groups: [{label, bars: [{sys, v, text, tipHtml}]}]; one bar per group = simple chart.
+function hbars(host, groups, max) {
   const ns = "http://www.w3.org/2000/svg";
+  const W = 420, barH = 18, gap = 2, groupGap = 14, left = 150, right = 56;
+  const nb = groups[0].bars.length;
+  const gh = nb * barH + (nb - 1) * gap;
+  const H = groups.length * gh + (groups.length - 1) * groupGap + 8;
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img");
   const mk = (tag, attrs, text) => {
@@ -38,103 +127,156 @@ function bars(host, rows, max) { // rows: [{sys, v, tipHtml}]
     if (text != null) e.textContent = text;
     svg.appendChild(e); return e;
   };
-  mk("line", { x1: left, x2: left, y1: 0, y2: H, stroke: "var(--axis)", "stroke-width": 1 });
-  rows.forEach((r, i) => {
-    const y = i * rowH + 6, h = rowH - 12;
-    mk("text", { x: left - 8, y: y + h / 2 + 4, "text-anchor": "end" }, r.sys.name);
-    const w = Math.max(0, x(r.v) - left);
-    if (w > 0) mk("path", { d: `M${left},${y} h${Math.max(0, w - 4)} a4,4 0 0 1 4,4 v${h - 8} a4,4 0 0 1 -4,4 h${-Math.max(0, w - 4)} z`, fill: r.sys.color });
-    mk("text", { x: left + w + 6, y: y + h / 2 + 4, class: "val" }, r.v);
-    const hit = mk("rect", { x: 0, y: i * rowH, width: W, height: rowH, fill: "transparent" });
-    tip(hit, r.tipHtml);
+  const x = (v) => (W - left - right) * v / (max || 1);
+  const aria = [];
+  groups.forEach((g, gi) => {
+    const y0 = 4 + gi * (gh + groupGap);
+    mk("text", { x: left - 8, y: y0 + gh / 2 + 4, "text-anchor": "end" }, g.label);
+    g.bars.forEach((b, bi) => {
+      const y = y0 + bi * (barH + gap), w = x(b.v);
+      if (w > 0) {
+        const r = Math.min(4, w);
+        mk("path", { d: `M${left},${y} h${w - r} a${r},${r} 0 0 1 ${r},${r} v${barH - 2 * r} a${r},${r} 0 0 1 ${-r},${r} h${-(w - r)} z`, fill: sysColor(b.sys) });
+      }
+      mk("text", { x: left + w + 6, y: y + barH / 2 + 4, class: "val" }, b.text ?? b.v);
+      const hit = mk("rect", { x: left, y: y - 1, width: W - left, height: barH + 2, fill: "transparent" });
+      tip(hit, b.tipHtml);
+      aria.push(`${g.label} ${sysName(b.sys)}: ${b.text ?? b.v}`);
+    });
   });
-  svg.setAttribute("aria-label", rows.map((r) => `${r.sys.name}: ${r.v}`).join(", "));
+  mk("line", { x1: left, x2: left, y1: 0, y2: H, stroke: "var(--axis)", "stroke-width": 1 });
+  svg.setAttribute("aria-label", aria.join(", "));
   host.replaceChildren(svg);
 }
 
-function main(summary, tasks, meta) {
-  $("meta").textContent = `Updated ${meta.updated}. Runs used engine ${meta.engine_at_run}; current engine ${meta.engine_now}.`;
-  // headline: E-A pooled over S2 + S5 + S3 (all 350)
+let D = null, curSet = "s2";
+
+function render() {
+  const { summary, tasks, meta } = D;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((e) => { e.textContent = t(e.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach((e) => { e.innerHTML = t(e.dataset.i18nHtml); });
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-checked", b.dataset.lang === lang));
+  $("meta").textContent = t("meta", { d: meta.updated, a: meta.engine_at_run, n: meta.engine_now });
+
+  // pooled numbers
   const pool = {};
   for (const s of SYS) {
     pool[s.key] = { tasks: 0, claims: 0, W: 0, C: 0 };
     for (const k of SETS) for (const f of ["tasks", "claims", "W", "C"]) pool[s.key][f] += summary[k].systems[s.key][f];
   }
   let real = 0, fixed = 0;
-  for (const k of SETS) for (const t of tasks[k]) {
-    const rv = t.b2n && t.b2n.review;
+  for (const k of SETS) for (const x of tasks[k]) {
+    const rv = x.b2n && x.b2n.review;
     if (rv && rv.real) { real++; if (rv.fixed_in) fixed++; }
   }
   const pw = pool.b2n;
   const tiles = [
-    [pw.tasks, "held-out porting tasks (S2 + S5 + S3)"],
-    [pct(pw.W, pw.claims), `of Portwright's claims are wrong (judge), vs ${pct(pool.b0.W, pool.b0.claims)} git am -3, ${pct(pool.b7.W, pool.b7.claims)} TSBPort`],
-    [pct(real, pw.claims), `really wrong after reading each by hand (${real} of ${pw.claims} claims)`],
-    [`${fixed} / ${real}`, "real wrong claims fixed in later engine versions"],
+    [pw.tasks, t("tile_tasks")],
+    [pct(pw.W, pw.claims), t("tile_wrong", { a: pct(pool.b0.W, pool.b0.claims), b: pct(pool.b7.W, pool.b7.claims) })],
+    [pct(real, pw.claims), t("tile_real", { r: real, c: pw.claims })],
+    [`${fixed} / ${real}`, t("tile_fixed")],
   ];
   $("headline").innerHTML = tiles.map(([v, k]) => `<div class="tile"><div class="v">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join("");
-  $("legend").innerHTML = SYS.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("");
+  $("legend").innerHTML = SYS.map((s) => `<span><i style="background:${s.color}"></i>${esc(sysName(s.key))}</span>`).join("");
 
-  const pick = $("setpick");
-  const keys = ["s2", "s5", "s3", "s3paid"];
-  keys.forEach((k, i) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.setAttribute("role", "radio"); b.textContent = summary[k].label;
-    b.setAttribute("aria-checked", i === 0); b.onclick = () => showSet(k);
-    pick.appendChild(b);
-  });
-  function showSet(k) {
-    [...pick.children].forEach((b, i) => b.setAttribute("aria-checked", keys[i] === k));
-    const sys = summary[k].systems;
-    const max = Math.max(...SYS.map((s) => Math.max(sys[s.key].C, sys[s.key].W)));
-    const tipFor = (s) => { const x = sys[s.key];
-      return `<b>${esc(s.name)}</b><br>${x.claims} claims of ${x.tasks} tasks<br>${x.C} correct, ${x.W} wrong<br>score ${x.score}`; };
-    bars($("c-correct"), SYS.map((s) => ({ sys: s, v: sys[s.key].C, tipHtml: tipFor(s) })), max);
-    bars($("c-wrong"), SYS.map((s) => ({ sys: s, v: sys[s.key].W, tipHtml: tipFor(s) })), max);
-    $("sumtable").innerHTML = `<tr><th>Tool</th><th class="n">Tasks</th><th class="n">Claims</th><th class="n">Correct</th><th class="n">Wrong</th>
-      <th class="n">Wrong / claims</th><th class="n">Exact match</th><th class="n">Claimed, build fails</th><th class="n">Median s</th><th class="n">Score</th></tr>` +
-      SYS.map((s) => { const x = sys[s.key];
-        return `<tr><td>${esc(s.name)}</td><td class="n">${x.tasks}</td><td class="n">${x.claims}</td><td class="n">${x.C}</td><td class="n">${x.W}</td>
-        <td class="n">${pct(x.W, x.claims)}</td><td class="n">${x.E}</td><td class="n">${x.F}</td><td class="n">${x.wall_median}</td><td class="n">${x.score > 0 ? "+" : ""}${x.score}</td></tr>`; }).join("");
-    const b0 = sys.b0.vs_portwright;
-    $("setnote").textContent = b0 ? `Paired on the same ${b0.paired} tasks, Portwright vs git am -3 (exact McNemar, discordant pairs): ` +
-      `wrong claims ${b0.wrong_only_pw_only_other_p[0]} vs ${b0.wrong_only_pw_only_other_p[1]} (p = ${pval(b0.wrong_only_pw_only_other_p[2])}), ` +
-      `correct claims ${b0.correct_only_pw_only_other_p[0]} vs ${b0.correct_only_pw_only_other_p[1]} (p = ${pval(b0.correct_only_pw_only_other_p[2])}).` : "";
+  // overview set picker
+  $("setpick").innerHTML = PICK.map((k) => `<button type="button" role="radio" data-set="${k}" aria-checked="${k === curSet}">${esc(t("set_" + k))}</button>`).join("");
+  $("setpick").querySelectorAll("button").forEach((b) => (b.onclick = () => { curSet = b.dataset.set; render(); }));
+  const sys = summary[curSet].systems;
+  const tipFor = (k) => { const x = sys[k]; return `<b>${esc(sysName(k))}</b><br>` + t("tip_tool", { c: x.claims, t: x.tasks, ok: x.C, w: x.W, s: x.score }); };
+  const max = Math.max(...SYS.map((s) => Math.max(sys[s.key].C, sys[s.key].W)));
+  hbars($("c-correct"), SYS.map((s) => ({ label: sysName(s.key), bars: [{ sys: s.key, v: sys[s.key].C, tipHtml: tipFor(s.key) }] })), max);
+  hbars($("c-wrong"), SYS.map((s) => ({ label: sysName(s.key), bars: [{ sys: s.key, v: sys[s.key].W, tipHtml: tipFor(s.key) }] })), max);
+  const H = ["tool", "tasks", "claims", "correct", "wrong", "wrate", "exact", "fail", "med", "score"];
+  $("sumtable").innerHTML = `<tr>${H.map((h, i) => `<th${i ? ' class="n"' : ""}>${esc(t("th_" + h))}</th>`).join("")}</tr>` +
+    SYS.map((s) => { const x = sys[s.key];
+      return `<tr><td>${esc(sysName(s.key))}</td><td class="n">${x.tasks}</td><td class="n">${x.claims}</td><td class="n">${x.C}</td><td class="n">${x.W}</td>
+      <td class="n">${pct(x.W, x.claims)}</td><td class="n">${x.E}</td><td class="n">${x.F}</td><td class="n">${x.wall_median}</td><td class="n">${x.score > 0 ? "+" : ""}${x.score}</td></tr>`; }).join("");
+
+  // one section per compared tool
+  const others = SYS.filter((s) => s.key !== "b2n");
+  $("nav-cmp").innerHTML = others.map((s) => `<a href="#vs-${s.key}">${esc(t("nav_vs", { x: sysName(s.key) }))}</a>`).join("");
+  $("cmp-sections").innerHTML = others.map((s) => `<section id="vs-${s.key}">
+    <h2>${esc(t("cmp_title", { x: sysName(s.key) }))}</h2>
+    <p class="note">${t("cmp_about_" + s.key)}</p>
+    <p class="lead" id="lead-${s.key}"></p>
+    <div class="charts">
+      <figure class="chart"><figcaption>${esc(t("cmp_cap_rate"))}</figcaption><div id="r-${s.key}"></div></figure>
+      <figure class="chart"><figcaption>${esc(t("cmp_cap_correct"))}</figcaption><div id="k-${s.key}"></div></figure>
+    </div>
+    <div class="legend">${["b2n", s.key].map((k) => `<span><i style="background:${sysColor(k)}"></i>${esc(sysName(k))}</span>`).join("")}</div>
+    <div class="scroll-x"><table class="summary" id="t-${s.key}"></table></div>
+    <p class="note">${esc(t("cmp_test"))}</p></section>`).join("");
+  for (const s of others) {
+    let b = 0, w = 0;
+    for (const k of SETS) { const v = summary[k].systems[s.key].vs_portwright.score_pw_better_worse_p; b += v[0]; w += v[1]; }
+    $("lead-" + s.key).textContent = t("cmp_head", { pw: pct(pool.b2n.W, pool.b2n.claims), x: pct(pool[s.key].W, pool[s.key].claims), name: sysName(s.key), b, w, p: pval(binom2(Math.min(b, w), b + w)) });
+    const both = ["b2n", s.key];
+    const rateMax = Math.max(...PICK.flatMap((k) => both.map((q) => summary[k].systems[q].W / Math.max(1, summary[k].systems[q].claims))));
+    hbars($("r-" + s.key), PICK.map((k) => ({ label: t("set_short_" + k), bars: both.map((q) => { const x = summary[k].systems[q];
+      return { sys: q, v: x.W / Math.max(1, x.claims), text: pct(x.W, x.claims), tipHtml: `<b>${esc(sysName(q))}</b> · ${esc(t("set_" + k))}<br>` + t("tip_tool", { c: x.claims, t: x.tasks, ok: x.C, w: x.W, s: x.score }) }; }) })), rateMax);
+    const cMax = Math.max(...PICK.flatMap((k) => both.map((q) => summary[k].systems[q].C)));
+    hbars($("k-" + s.key), PICK.map((k) => ({ label: t("set_short_" + k), bars: both.map((q) => { const x = summary[k].systems[q];
+      return { sys: q, v: x.C, tipHtml: `<b>${esc(sysName(q))}</b> · ${esc(t("set_" + k))}<br>` + t("tip_tool", { c: x.claims, t: x.tasks, ok: x.C, w: x.W, s: x.score }) }; }) })), cMax);
+    const nm = sysName(s.key);
+    $("t-" + s.key).innerHTML = `<tr><th>${esc(t("th_set"))}</th><th class="n">${esc(t("th_tasks"))}</th><th class="n">${esc(t("th_pw_cw"))}</th><th class="n">${esc(t("th_x_cw", { x: nm }))}</th>
+      <th class="n">${esc(t("th_dwrong", { x: nm }))}</th><th class="n">${esc(t("th_dcorrect", { x: nm }))}</th><th class="n">${esc(t("th_sign"))}</th></tr>` +
+      PICK.map((k) => { const p = summary[k].systems.b2n, x = summary[k].systems[s.key], v = x.vs_portwright;
+        const f = (a) => `${a[0]} / ${a[1]}, ${pval(a[2])}`;
+        return `<tr><td>${esc(t("set_" + k))}</td><td class="n">${v.paired}</td><td class="n">${p.C} / ${p.W}</td><td class="n">${x.C} / ${x.W}</td>
+          <td class="n">${f(v.wrong_only_pw_only_other_p)}</td><td class="n">${f(v.correct_only_pw_only_other_p)}</td><td class="n">${f(v.score_pw_better_worse_p)}</td></tr>`; }).join("");
   }
-  showSet("s2");
 
-  // wrong claims list
+  $("nylist").innerHTML = ["ny_fixmorph", "ny_llm", "ny_eb"].map((k) => `<li>${t(k)}</li>`).join("");
+
+  // wrong claims
   const wrong = [];
-  for (const k of SETS) for (const t of tasks[k]) if (t.b2n && t.b2n.outcome === "wrong") wrong.push([k, t]);
-  $("wrongtable").innerHTML = `<tr><th>Set</th><th>Task</th><th>Real?</th><th>What</th><th>Fixed in</th></tr>` +
-    wrong.map(([k, t]) => { const r = t.b2n.review || {};
-      return `<tr><td>${k.toUpperCase()}</td><td><code>${esc(t.id)}</code></td><td>${r.real ? '<span class="bad">✗ real</span>' : /^ground truth/.test(r.note || "") ? "no, ground truth wrong" : "no, equivalent"}</td>
-      <td>${esc(r.note)}</td><td>${r.real ? (r.fixed_in ? '<span class="ok">✓ ' + esc(r.fixed_in) + "</span>" : '<span class="bad">open</span>') : ""}</td></tr>`; }).join("");
+  for (const k of SETS) for (const x of tasks[k]) if (x.b2n && x.b2n.outcome === "wrong") wrong.push([k, x]);
+  $("wrongtable").innerHTML = `<tr><th>${esc(t("th_set"))}</th><th>${esc(t("th_task"))}</th><th>${esc(t("th_real"))}</th><th>${esc(t("th_what"))}</th><th>${esc(t("th_fixed"))}</th></tr>` +
+    wrong.map(([k, x]) => { const r = x.b2n.review || {};
+      const realTxt = r.real ? `<span class="bad">${esc(t("real_yes"))}</span>` : esc(t(r.kind === "gt_wrong" ? "real_gt" : "real_eq"));
+      const fx = r.real ? (r.fixed_in ? `<span class="ok">✓ ${esc(r.fixed_in)}</span>` : `<span class="bad">${esc(t("open"))}</span>`) : "";
+      return `<tr><td>${k.toUpperCase()}</td><td><code>${esc(x.id)}</code></td><td>${realTxt}</td><td>${esc(lang === "ko" ? r.note_ko || r.note : r.note)}</td><td>${fx}</td></tr>`; }).join("");
 
-  // task explorer
-  const fset = $("f-set");
-  fset.innerHTML = `<option value="">all sets</option>` + SETS.map((k) => `<option value="${k}">${esc(summary[k].label)}</option>`).join("");
-  const cell = (o) => (o ? `<span class="${o.outcome === "correct" ? "ok" : o.outcome === "wrong" ? "bad" : "muted"}">${OUT[o.outcome] || esc(o.outcome)}</span>` : "–");
-  function render() {
-    const s = fset.value, o = $("f-out").value, q = $("f-q").value.trim().toLowerCase();
-    const rows = [];
-    for (const k of SETS) if (!s || s === k) for (const t of tasks[k]) {
-      if (o && (!t.b2n || t.b2n.outcome !== o)) continue;
-      if (q && !(t.id.toLowerCase().includes(q) || (t.cve || "").toLowerCase().includes(q))) continue;
-      rows.push([k, t]);
-    }
-    $("f-count").textContent = `${rows.length} tasks`;
-    $("tasktable").innerHTML = `<tr><th>Set</th><th>Task</th><th>CVE</th>` + SYS.map((x) => `<th>${esc(x.name)}</th>`).join("") + `</tr>` +
-      rows.map(([k, t]) => `<tr><td>${k.toUpperCase()}</td><td><code>${esc(t.id)}</code></td><td>${esc(t.cve || "")}</td>` +
-        SYS.map((x) => `<td>${cell(t[x.key])}</td>`).join("") + `</tr>`).join("");
-  }
-  for (const id of ["f-set", "f-out", "f-q"]) $(id).addEventListener("input", render);
-  render();
+  // task explorer (keep filter values across language switches)
+  const fset = $("f-set"), fout = $("f-out"), sv = fset.value, ov = fout.value;
+  fset.innerHTML = `<option value="">${esc(t("tk_all"))}</option>` + SETS.map((k) => `<option value="${k}">${esc(t("set_" + k))}</option>`).join("");
+  fout.innerHTML = `<option value="">${esc(t("tk_any"))}</option>` + ["correct", "wrong", "no_claim"].map((o) => `<option value="${o}">${esc(t("out_" + o))}</option>`).join("");
+  fset.value = sv; fout.value = ov;
+  renderTasks();
 
   const eb = meta.experiments.eb;
-  $("ebnote").textContent = eb.status === "done" ? eb.note : `Running: ${eb.note}. Results appear here when scoring finishes.`;
+  $("ebnote").textContent = eb.status === "done" ? (lang === "ko" ? eb.note_ko || eb.note : eb.note) : t("eb_running");
 }
 
+function renderTasks() {
+  const { tasks } = D;
+  const s = $("f-set").value, o = $("f-out").value, q = $("f-q").value.trim().toLowerCase();
+  const rows = [];
+  for (const k of SETS) if (!s || s === k) for (const x of tasks[k]) {
+    if (o && (!x.b2n || x.b2n.outcome !== o)) continue;
+    if (q && !(x.id.toLowerCase().includes(q) || (x.cve || "").toLowerCase().includes(q))) continue;
+    rows.push([k, x]);
+  }
+  const cell = (r) => (r ? `<span class="${r.outcome === "correct" ? "ok" : r.outcome === "wrong" ? "bad" : "muted"}">${esc(t("out_" + r.outcome))}</span>` : "–");
+  $("f-count").textContent = t("tk_count", { n: rows.length });
+  $("tasktable").innerHTML = `<tr><th>${esc(t("th_set"))}</th><th>${esc(t("th_task"))}</th><th>CVE</th>` + SYS.map((x) => `<th>${esc(sysName(x.key))}</th>`).join("") + `</tr>` +
+    rows.map(([k, x]) => `<tr><td>${k.toUpperCase()}</td><td><code>${esc(x.id)}</code></td><td>${esc(x.cve || "")}</td>` +
+      SYS.map((y) => `<td>${cell(x[y.key])}</td>`).join("") + `</tr>`).join("");
+}
+
+// exact two-sided binomial test at p = 1/2: 2 * P(X <= min(k, n - k)), as compare_systems.binom_two_sided
+function binom2(k, n) {
+  if (n === 0) return 1;
+  let c = 0, tail = 0; // c = log C(n, i)
+  for (let i = 0; i <= Math.min(k, n - k); i++) { if (i > 0) c += Math.log(n - i + 1) - Math.log(i); tail += Math.exp(c - n * Math.LN2); }
+  return Math.min(1, 2 * tail);
+}
+
+document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("pw-lang", lang); render(); }));
+for (const id of ["f-set", "f-out", "f-q"]) document.getElementById(id).addEventListener("input", () => D && renderTasks());
+
 Promise.all([load("ea-summary.json"), ...SETS.map((k) => load(`ea-${k}.json`)), load("meta.json")])
-  .then(([summary, s2, s5, s3, meta]) => main(summary, { s2, s5, s3 }, meta))
-  .catch((e) => { document.querySelector("header").insertAdjacentHTML("beforeend", `<p class="bad">Could not load data: ${esc(e.message)}</p>`); });
+  .then(([summary, s2, s5, s3, meta]) => { D = { summary, tasks: { s2, s5, s3 }, meta }; render(); })
+  .catch((e) => { document.querySelector("header").insertAdjacentHTML("beforeend", `<p class="bad">${esc(t("load_err") + e.message)}</p>`); });

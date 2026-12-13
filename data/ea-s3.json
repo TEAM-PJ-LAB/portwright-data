@@ -6093,7 +6093,9 @@
 "seconds": 5.3,
 "review": {
 "real": false,
-"note": "equivalent to the ground truth; the token judge did not match it"
+"kind": "equivalent",
+"note": "equivalent to the ground truth; the token judge did not match it",
+"note_ko": "\uc815\ub2f5\uacfc \uc758\ubbf8\uac00 \uac19\uc9c0\ub9cc \ud1a0\ud070 \ud310\uc815\uae30\uac00 \uc77c\uce58\ub85c \ubcf4\uc9c0 \ubabb\ud568"
 }
 },
 "b7": {
@@ -6947,7 +6949,9 @@
 "seconds": 4.9,
 "review": {
 "real": false,
-"note": "equivalent to the ground truth; the token judge did not match it"
+"kind": "equivalent",
+"note": "equivalent to the ground truth; the token judge did not match it",
+"note_ko": "\uc815\ub2f5\uacfc \uc758\ubbf8\uac00 \uac19\uc9c0\ub9cc \ud1a0\ud070 \ud310\uc815\uae30\uac00 \uc77c\uce58\ub85c \ubcf4\uc9c0 \ubabb\ud568"
 }
 },
 "b7": {
@@ -7252,7 +7256,8 @@
 "review": {
 "real": true,
 "fixed_in": "0.102.2",
-"note": "base still has an extra call site that needs the fix"
+"note": "base still has an extra call site that needs the fix",
+"note_ko": "\ub300\uc0c1 \ucee4\ub110\uc5d0\ub9cc \uc788\ub294 \ud638\ucd9c \uc9c0\uc810\ub3c4 \uace0\uccd0\uc57c \ud588\uc74c"
 }
 },
 "b7": {
@@ -7682,7 +7687,8 @@
 "review": {
 "real": true,
 "fixed_in": "0.102.2",
-"note": "base does not initialise the list on one path"
+"note": "base does not initialise the list on one path",
+"note_ko": "\ub300\uc0c1 \ucee4\ub110\uc774 \ud55c \uacbd\ub85c\uc5d0\uc11c \ub9ac\uc2a4\ud2b8\ub97c \ucd08\uae30\ud654\ud558\uc9c0 \uc54a\uc74c"
 }
 },
 "b7": {
@@ -7912,7 +7918,8 @@
 "review": {
 "real": true,
 "fixed_in": "0.102.1",
-"note": "input_available_p(tty, 1): argument is a byte count at the base"
+"note": "input_available_p(tty, 1): argument is a byte count at the base",
+"note_ko": "input_available_p(tty, 1): \ub300\uc0c1 \ucee4\ub110\uc5d0\uc11c \ub450 \ubc88\uc9f8 \uc778\uc790\ub294 \ubc14\uc774\ud2b8 \uc218"
 }
 },
 "b7": {
@@ -8092,7 +8099,8 @@
 "review": {
 "real": true,
 "fixed_in": "0.102.2",
-"note": "base lookup takes a reference upstream's does not (leak)"
+"note": "base lookup takes a reference upstream's does not (leak)",
+"note_ko": "\ub300\uc0c1 \ucee4\ub110\uc758 \uc870\ud68c \ud568\uc218\uac00 \ucc38\uc870\ub97c \uc7a1\uc74c(\ub204\uc218)"
 }
 },
 "b7": {
@@ -8597,7 +8605,8 @@
 "review": {
 "real": true,
 "fixed_in": null,
-"note": "moved unlock opens an RCU use-after-free window at the base (open)"
+"note": "moved unlock opens an RCU use-after-free window at the base (open)",
+"note_ko": "\uc62e\uae34 unlock \ub54c\ubb38\uc5d0 \ub300\uc0c1 \ucee4\ub110\uc5d0\uc11c RCU use-after-free \ud2c8\uc774 \uc0dd\uae40(\ubbf8\ud574\uacb0)"
 }
 },
 "b7": {

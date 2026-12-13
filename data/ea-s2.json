@@ -193,7 +193,9 @@
 "seconds": 5.9,
 "review": {
 "real": false,
-"note": "equivalent to the ground truth; the token judge did not match it"
+"kind": "equivalent",
+"note": "equivalent to the ground truth; the token judge did not match it",
+"note_ko": "\uc815\ub2f5\uacfc \uc758\ubbf8\uac00 \uac19\uc9c0\ub9cc \ud1a0\ud070 \ud310\uc815\uae30\uac00 \uc77c\uce58\ub85c \ubcf4\uc9c0 \ubabb\ud568"
 }
 },
 "b7": {
@@ -373,7 +375,8 @@
 "review": {
 "real": true,
 "fixed_in": "0.101.2",
-"note": "if/else had the statement twice; only one branch was patched"
+"note": "if/else had the statement twice; only one branch was patched",
+"note_ko": "if/else \uc591\ucabd\uc5d0 \uac19\uc740 \ubb38\uc7a5\uc774 \uc788\uc5c8\ub294\ub370 \ud55c\ucabd\ub9cc \uace0\uce68"
 }
 },
 "b7": {
@@ -477,7 +480,9 @@
 "seconds": 43.4,
 "review": {
 "real": false,
-"note": "equivalent to the ground truth; the token judge did not match it"
+"kind": "equivalent",
+"note": "equivalent to the ground truth; the token judge did not match it",
+"note_ko": "\uc815\ub2f5\uacfc \uc758\ubbf8\uac00 \uac19\uc9c0\ub9cc \ud1a0\ud070 \ud310\uc815\uae30\uac00 \uc77c\uce58\ub85c \ubcf4\uc9c0 \ubabb\ud568"
 }
 },
 "b7": {
@@ -656,7 +661,9 @@
 "seconds": 9.5,
 "review": {
 "real": false,
-"note": "equivalent to the ground truth; the token judge did not match it"
+"kind": "equivalent",
+"note": "equivalent to the ground truth; the token judge did not match it",
+"note_ko": "\uc815\ub2f5\uacfc \uc758\ubbf8\uac00 \uac19\uc9c0\ub9cc \ud1a0\ud070 \ud310\uc815\uae30\uac00 \uc77c\uce58\ub85c \ubcf4\uc9c0 \ubabb\ud568"
 }
 },
 "b7": {
