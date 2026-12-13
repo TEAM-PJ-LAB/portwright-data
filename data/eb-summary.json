@@ -1,0 +1,3003 @@
+{
+ "run": "eb1-20261211",
+ "status": "preliminary: auto-scored units only, labels pending",
+ "held_out": [
+  "stm-6.1",
+  "ti-6.6",
+  "stm-6.6",
+  "rpi-6.12",
+  "sfpga-5.10"
+ ],
+ "in_sample": [
+  "imx-6.1",
+  "imx-5.10"
+ ],
+ "names": {
+  "PW": "Portwright",
+  "T1": "CVEhound",
+  "T2": "kernel-cve-tool (shallow)",
+  "T2full": "kernel-cve-tool (full)",
+  "T3": "vex-kernel-checker (config-only)",
+  "T5a": "Yocto improve_kernel_cve_report",
+  "T5b": "sbom-cve-check",
+  "T6a": "CIP report_affected (shallow)",
+  "T6afull": "CIP report_affected (full)",
+  "T6b": "CIP kernel-cve-triage (shallow)",
+  "T6bfull": "CIP kernel-cve-triage (full)",
+  "T7": "Grondig",
+  "T8": "bitvex",
+  "T9": "LICC (offline adapter)"
+ },
+ "pooled": {
+  "held_out": {
+   "trees": [
+    "stm-6.1",
+    "ti-6.6",
+    "stm-6.6",
+    "rpi-6.12",
+    "sfpga-5.10"
+   ],
+   "systems": {
+    "PW": null,
+    "T1": {
+     "M1_recall": 0.001,
+     "M1_ci": [
+      0.0002,
+      0.0055
+     ],
+     "M2_precision": 1.0,
+     "M2_ci": [
+      0.2065,
+      1.0
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      -0.0,
+      0.001
+     ],
+     "M5_unknown": 0.9966,
+     "G_M": 1021,
+     "G_P": 1297,
+     "G_N": 2638,
+     "auto_units": 4956
+    },
+    "T2": null,
+    "T2full": null,
+    "T3": {
+     "M1_recall": 0.046,
+     "M1_ci": [
+      0.0348,
+      0.0607
+     ],
+     "M2_precision": 0.2765,
+     "M2_ci": [
+      0.2147,
+      0.3481
+     ],
+     "M3_false_N": 462,
+     "M3b_N_on_P": 667,
+     "M4_false_affected": 0.0313,
+     "M4_ci": [
+      0.0263,
+      0.0372
+     ],
+     "M5_unknown": 0.447,
+     "G_M": 1021,
+     "G_P": 1297,
+     "G_N": 2638,
+     "auto_units": 4956
+    },
+    "T5a": {
+     "M1_recall": 0.998,
+     "M1_ci": [
+      0.9929,
+      0.9995
+     ],
+     "M2_precision": 0.9932,
+     "M2_ci": [
+      0.986,
+      0.9967
+     ],
+     "M3_false_N": 2,
+     "M3b_N_on_P": 1,
+     "M4_false_affected": 0.0018,
+     "M4_ci": [
+      0.0009,
+      0.0037
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 1021,
+     "G_P": 1297,
+     "G_N": 2638,
+     "auto_units": 4956
+    },
+    "T5b": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9963,
+      1.0
+     ],
+     "M2_precision": 0.9932,
+     "M2_ci": [
+      0.986,
+      0.9967
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 1,
+     "M4_false_affected": 0.0018,
+     "M4_ci": [
+      0.0009,
+      0.0037
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 1021,
+     "G_P": 1297,
+     "G_N": 2638,
+     "auto_units": 4956
+    },
+    "T6a": null,
+    "T6afull": null,
+    "T6b": null,
+    "T6bfull": null,
+    "T7": {
+     "M1_recall": 0.9961,
+     "M1_ci": [
+      0.99,
+      0.9985
+     ],
+     "M2_precision": 0.9932,
+     "M2_ci": [
+      0.986,
+      0.9967
+     ],
+     "M3_false_N": 2,
+     "M3b_N_on_P": 1,
+     "M4_false_affected": 0.0018,
+     "M4_ci": [
+      0.0009,
+      0.0037
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 1021,
+     "G_P": 1297,
+     "G_N": 2638,
+     "auto_units": 4956
+    },
+    "T8": {
+     "M1_recall": 0.5906,
+     "M1_ci": [
+      0.5602,
+      0.6204
+     ],
+     "M2_precision": 0.2367,
+     "M2_ci": [
+      0.2206,
+      0.2536
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.494,
+     "M4_ci": [
+      0.4784,
+      0.5096
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 1021,
+     "G_P": 1297,
+     "G_N": 2638,
+     "auto_units": 4956
+    },
+    "T9": {
+     "M1_recall": 0.0509,
+     "M1_ci": [
+      0.039,
+      0.0662
+     ],
+     "M2_precision": 0.6047,
+     "M2_ci": [
+      0.499,
+      0.7014
+     ],
+     "M3_false_N": 122,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0086,
+     "M4_ci": [
+      0.0062,
+      0.012
+     ],
+     "M5_unknown": 0.5236,
+     "G_M": 1021,
+     "G_P": 1297,
+     "G_N": 2638,
+     "auto_units": 4956
+    }
+   }
+  },
+  "in_sample": {
+   "trees": [
+    "imx-6.1",
+    "imx-5.10"
+   ],
+   "systems": {
+    "PW": null,
+    "T1": {
+     "M1_recall": 0.0033,
+     "M1_ci": [
+      0.0009,
+      0.0119
+     ],
+     "M2_precision": 1.0,
+     "M2_ci": [
+      0.3424,
+      1.0
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0028
+     ],
+     "M5_unknown": 0.998,
+     "G_M": 609,
+     "G_P": 3,
+     "G_N": 1382,
+     "auto_units": 1994
+    },
+    "T2": {
+     "M1_recall": 0.0164,
+     "M1_ci": [
+      0.0089,
+      0.03
+     ],
+     "M2_precision": 0.5,
+     "M2_ci": [
+      0.2993,
+      0.7007
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0072,
+     "M4_ci": [
+      0.0039,
+      0.0132
+     ],
+     "M5_unknown": 0.99,
+     "G_M": 609,
+     "G_P": 3,
+     "G_N": 1382,
+     "auto_units": 1994
+    },
+    "T2full": {
+     "M1_recall": 0.0164,
+     "M1_ci": [
+      0.0089,
+      0.03
+     ],
+     "M2_precision": 0.5,
+     "M2_ci": [
+      0.2993,
+      0.7007
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0072,
+     "M4_ci": [
+      0.0039,
+      0.0132
+     ],
+     "M5_unknown": 0.99,
+     "G_M": 609,
+     "G_P": 3,
+     "G_N": 1382,
+     "auto_units": 1994
+    },
+    "T3": {
+     "M1_recall": 0.023,
+     "M1_ci": [
+      0.0137,
+      0.0382
+     ],
+     "M2_precision": 0.4,
+     "M2_ci": [
+      0.2555,
+      0.5643
+     ],
+     "M3_false_N": 292,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0152,
+     "M4_ci": [
+      0.0099,
+      0.0231
+     ],
+     "M5_unknown": 0.4505,
+     "G_M": 609,
+     "G_P": 3,
+     "G_N": 1382,
+     "auto_units": 1994
+    },
+    "T5a": {
+     "M1_recall": 0.9984,
+     "M1_ci": [
+      0.9908,
+      0.9997
+     ],
+     "M2_precision": 0.9918,
+     "M2_ci": [
+      0.981,
+      0.9965
+     ],
+     "M3_false_N": 1,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0036,
+     "M4_ci": [
+      0.0015,
+      0.0084
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 609,
+     "G_P": 3,
+     "G_N": 1382,
+     "auto_units": 1994
+    },
+    "T5b": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9937,
+      1.0
+     ],
+     "M2_precision": 0.9919,
+     "M2_ci": [
+      0.9811,
+      0.9965
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0036,
+     "M4_ci": [
+      0.0015,
+      0.0084
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 609,
+     "G_P": 3,
+     "G_N": 1382,
+     "auto_units": 1994
+    },
+    "T6a": null,
+    "T6afull": null,
+    "T6b": null,
+    "T6bfull": null,
+    "T7": {
+     "M1_recall": 0.9951,
+     "M1_ci": [
+      0.9856,
+      0.9983
+     ],
+     "M2_precision": 0.9918,
+     "M2_ci": [
+      0.981,
+      0.9965
+     ],
+     "M3_false_N": 1,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0036,
+     "M4_ci": [
+      0.0015,
+      0.0084
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 609,
+     "G_P": 3,
+     "G_N": 1382,
+     "auto_units": 1994
+    },
+    "T8": {
+     "M1_recall": 0.33,
+     "M1_ci": [
+      0.2939,
+      0.3684
+     ],
+     "M2_precision": 0.3736,
+     "M2_ci": [
+      0.3338,
+      0.4152
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.2433,
+     "M4_ci": [
+      0.2215,
+      0.2666
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 609,
+     "G_P": 3,
+     "G_N": 1382,
+     "auto_units": 1994
+    },
+    "T9": {
+     "M1_recall": 0.0673,
+     "M1_ci": [
+      0.05,
+      0.0901
+     ],
+     "M2_precision": 0.6833,
+     "M2_ci": [
+      0.5577,
+      0.7869
+     ],
+     "M3_false_N": 70,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0137,
+     "M4_ci": [
+      0.0088,
+      0.0213
+     ],
+     "M5_unknown": 0.7085,
+     "G_M": 609,
+     "G_P": 3,
+     "G_N": 1382,
+     "auto_units": 1994
+    }
+   }
+  }
+ },
+ "trees": {
+  "stm-6.1": {
+   "units": 1000,
+   "oracle_fix_status": {
+    "present": 99,
+    "missing": 897,
+    "lost": 1,
+    "content-only": 3
+   },
+   "auto_labels": {
+    "P": 99,
+    "N": 614,
+    "pending": 4,
+    "M": 283
+   },
+   "systems": {
+    "PW": null,
+    "T1": {
+     "M1_recall": 0.0,
+     "M1_ci": [
+      0.0,
+      0.0134
+     ],
+     "M2_precision": null,
+     "M2_ci": null,
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0054
+     ],
+     "M5_unknown": 0.989,
+     "G_M": 283,
+     "G_P": 99,
+     "G_N": 614,
+     "auto_units": 996,
+     "wall_s": 10.1,
+     "peak_rss_mb": 4031.7,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T2": {
+     "M1_recall": 0.0,
+     "M1_ci": [
+      0.0,
+      0.0134
+     ],
+     "M2_precision": 0.0,
+     "M2_ci": [
+      0.0,
+      0.6576
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0028,
+     "M4_ci": [
+      0.0008,
+      0.0102
+     ],
+     "M5_unknown": 0.928,
+     "G_M": 283,
+     "G_P": 99,
+     "G_N": 614,
+     "auto_units": 996,
+     "wall_s": 2.51,
+     "peak_rss_mb": 103.0,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26584",
+      "CVE-2024-26585"
+     ]
+    },
+    "T2full": {
+     "M1_recall": 0.0,
+     "M1_ci": [
+      0.0,
+      0.0134
+     ],
+     "M2_precision": 0.0,
+     "M2_ci": [
+      0.0,
+      0.6576
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0028,
+     "M4_ci": [
+      0.0008,
+      0.0102
+     ],
+     "M5_unknown": 0.928,
+     "G_M": 283,
+     "G_P": 99,
+     "G_N": 614,
+     "auto_units": 996,
+     "wall_s": 13.04,
+     "peak_rss_mb": 103.9,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26584",
+      "CVE-2024-26585"
+     ]
+    },
+    "T3": {
+     "M1_recall": 0.0071,
+     "M1_ci": [
+      0.0019,
+      0.0254
+     ],
+     "M2_precision": 0.1111,
+     "M2_ci": [
+      0.031,
+      0.328
+     ],
+     "M3_false_N": 139,
+     "M3b_N_on_P": 55,
+     "M4_false_affected": 0.0224,
+     "M4_ci": [
+      0.0139,
+      0.0361
+     ],
+     "M5_unknown": 0.457,
+     "G_M": 283,
+     "G_P": 99,
+     "G_N": 614,
+     "auto_units": 996,
+     "wall_s": 17.55,
+     "peak_rss_mb": 54.3,
+     "examples_false_N": [
+      "CVE-2024-26807",
+      "CVE-2024-26810",
+      "CVE-2024-26907",
+      "CVE-2024-26961",
+      "CVE-2024-26996",
+      "CVE-2024-35891",
+      "CVE-2024-35924",
+      "CVE-2024-35938",
+      "CVE-2024-35969",
+      "CVE-2024-36008"
+     ],
+     "examples_false_affected": [
+      "CVE-2024-26829",
+      "CVE-2024-38611",
+      "CVE-2024-42284",
+      "CVE-2024-53081",
+      "CVE-2025-23159",
+      "CVE-2025-39994",
+      "CVE-2026-138993",
+      "CVE-2026-139079",
+      "CVE-2026-139588",
+      "CVE-2026-142859"
+     ]
+    },
+    "T5a": {
+     "M1_recall": 0.9965,
+     "M1_ci": [
+      0.9803,
+      0.9994
+     ],
+     "M2_precision": 0.9965,
+     "M2_ci": [
+      0.9803,
+      0.9994
+     ],
+     "M3_false_N": 1,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0014,
+     "M4_ci": [
+      0.0002,
+      0.0079
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 283,
+     "G_P": 99,
+     "G_N": 614,
+     "auto_units": 996,
+     "wall_s": 45.17,
+     "peak_rss_mb": 70.3,
+     "examples_false_N": [
+      "CVE-2026-139568"
+     ],
+     "examples_false_affected": [
+      "CVE-2026-43499"
+     ]
+    },
+    "T5b": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9866,
+      1.0
+     ],
+     "M2_precision": 0.9965,
+     "M2_ci": [
+      0.9803,
+      0.9994
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0014,
+     "M4_ci": [
+      0.0002,
+      0.0079
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 283,
+     "G_P": 99,
+     "G_N": 614,
+     "auto_units": 996,
+     "wall_s": 64.75,
+     "peak_rss_mb": 147.3,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2026-43499"
+     ]
+    },
+    "T6a": {
+     "M1_recall": 0.8516,
+     "M1_ci": [
+      0.8055,
+      0.8883
+     ],
+     "M2_precision": 0.3235,
+     "M2_ci": [
+      0.2909,
+      0.3579
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.7069,
+     "M4_ci": [
+      0.6724,
+      0.7391
+     ],
+     "M5_unknown": 0.057,
+     "G_M": 283,
+     "G_P": 99,
+     "G_N": 614,
+     "auto_units": 996,
+     "wall_s": 28.08,
+     "peak_rss_mb": 39.2,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26584",
+      "CVE-2024-26585",
+      "CVE-2024-26799",
+      "CVE-2024-26872",
+      "CVE-2024-26890",
+      "CVE-2024-26928",
+      "CVE-2024-26939",
+      "CVE-2024-26948",
+      "CVE-2024-26951",
+      "CVE-2024-26978"
+     ]
+    },
+    "T6afull": {
+     "M1_recall": 0.9965,
+     "M1_ci": [
+      0.9803,
+      0.9994
+     ],
+     "M2_precision": 0.3357,
+     "M2_ci": [
+      0.3046,
+      0.3683
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.7826,
+     "M4_ci": [
+      0.7509,
+      0.8113
+     ],
+     "M5_unknown": 0.054,
+     "G_M": 283,
+     "G_P": 99,
+     "G_N": 614,
+     "auto_units": 996,
+     "wall_s": 52.15,
+     "peak_rss_mb": 1395.2,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26584",
+      "CVE-2024-26585",
+      "CVE-2024-26799",
+      "CVE-2024-26872",
+      "CVE-2024-26890",
+      "CVE-2024-26928",
+      "CVE-2024-26939",
+      "CVE-2024-26948",
+      "CVE-2024-26951",
+      "CVE-2024-26978"
+     ]
+    },
+    "T6b": null,
+    "T6bfull": null,
+    "T7": {
+     "M1_recall": 0.9965,
+     "M1_ci": [
+      0.9803,
+      0.9994
+     ],
+     "M2_precision": 0.9965,
+     "M2_ci": [
+      0.9803,
+      0.9994
+     ],
+     "M3_false_N": 1,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0014,
+     "M4_ci": [
+      0.0002,
+      0.0079
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 283,
+     "G_P": 99,
+     "G_N": 614,
+     "auto_units": 996,
+     "wall_s": 2.51,
+     "peak_rss_mb": 14.8,
+     "examples_false_N": [
+      "CVE-2026-139568"
+     ],
+     "examples_false_affected": [
+      "CVE-2026-43499"
+     ]
+    },
+    "T8": {
+     "M1_recall": 0.2473,
+     "M1_ci": [
+      0.2007,
+      0.3008
+     ],
+     "M2_precision": 0.443,
+     "M2_ci": [
+      0.3678,
+      0.5209
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.1234,
+     "M4_ci": [
+      0.1013,
+      0.1496
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 283,
+     "G_P": 99,
+     "G_N": 614,
+     "auto_units": 996,
+     "wall_s": 1.51,
+     "peak_rss_mb": 509.6,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26584",
+      "CVE-2024-26585",
+      "CVE-2024-26672",
+      "CVE-2024-26872",
+      "CVE-2024-26928",
+      "CVE-2024-26939",
+      "CVE-2024-26951",
+      "CVE-2024-26978",
+      "CVE-2024-27046",
+      "CVE-2024-27051"
+     ]
+    },
+    "T9": {
+     "M1_recall": 0.0389,
+     "M1_ci": [
+      0.0218,
+      0.0683
+     ],
+     "M2_precision": 0.6111,
+     "M2_ci": [
+      0.3862,
+      0.797
+     ],
+     "M3_false_N": 43,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0098,
+     "M4_ci": [
+      0.0048,
+      0.0201
+     ],
+     "M5_unknown": 0.609,
+     "G_M": 283,
+     "G_P": 99,
+     "G_N": 614,
+     "auto_units": 996,
+     "wall_s": 1.0,
+     "peak_rss_mb": 40.0,
+     "examples_false_N": [
+      "CVE-2024-26907",
+      "CVE-2024-26961",
+      "CVE-2024-35938",
+      "CVE-2024-35969",
+      "CVE-2024-36008",
+      "CVE-2024-40960",
+      "CVE-2024-40995",
+      "CVE-2024-42082",
+      "CVE-2024-50077",
+      "CVE-2024-50275"
+     ],
+     "examples_false_affected": [
+      "CVE-2024-41081",
+      "CVE-2024-49961",
+      "CVE-2024-53233",
+      "CVE-2025-21877",
+      "CVE-2025-21925",
+      "CVE-2026-72299",
+      "CVE-2026-89665"
+     ]
+    }
+   }
+  },
+  "ti-6.6": {
+   "units": 1000,
+   "oracle_fix_status": {
+    "present": 141,
+    "missing": 850,
+    "lost": 5,
+    "content-only": 4
+   },
+   "auto_labels": {
+    "P": 141,
+    "M": 248,
+    "pending": 9,
+    "N": 602
+   },
+   "systems": {
+    "PW": null,
+    "T1": {
+     "M1_recall": 0.0,
+     "M1_ci": [
+      -0.0,
+      0.0153
+     ],
+     "M2_precision": null,
+     "M2_ci": null,
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0051
+     ],
+     "M5_unknown": 0.999,
+     "G_M": 248,
+     "G_P": 141,
+     "G_N": 602,
+     "auto_units": 991,
+     "wall_s": 15.64,
+     "peak_rss_mb": 4484.9,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T2": {
+     "M1_recall": 0.0,
+     "M1_ci": [
+      -0.0,
+      0.0153
+     ],
+     "M2_precision": null,
+     "M2_ci": null,
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0051
+     ],
+     "M5_unknown": 0.988,
+     "G_M": 248,
+     "G_P": 141,
+     "G_N": 602,
+     "auto_units": 991,
+     "wall_s": 4.52,
+     "peak_rss_mb": 99.7,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T2full": {
+     "M1_recall": 0.0,
+     "M1_ci": [
+      -0.0,
+      0.0153
+     ],
+     "M2_precision": null,
+     "M2_ci": null,
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0051
+     ],
+     "M5_unknown": 0.988,
+     "G_M": 248,
+     "G_P": 141,
+     "G_N": 602,
+     "auto_units": 991,
+     "wall_s": 4.01,
+     "peak_rss_mb": 98.1,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T3": {
+     "M1_recall": 0.0645,
+     "M1_ci": [
+      0.0401,
+      0.1022
+     ],
+     "M2_precision": 0.3333,
+     "M2_ci": [
+      0.2168,
+      0.4746
+     ],
+     "M3_false_N": 98,
+     "M3b_N_on_P": 76,
+     "M4_false_affected": 0.0431,
+     "M4_ci": [
+      0.0307,
+      0.0602
+     ],
+     "M5_unknown": 0.455,
+     "G_M": 248,
+     "G_P": 141,
+     "G_N": 602,
+     "auto_units": 991,
+     "wall_s": 18.55,
+     "peak_rss_mb": 54.9,
+     "examples_false_N": [
+      "CVE-2024-50014",
+      "CVE-2024-50302",
+      "CVE-2024-50304",
+      "CVE-2024-53195",
+      "CVE-2024-53680",
+      "CVE-2024-56613",
+      "CVE-2024-56616",
+      "CVE-2024-56622",
+      "CVE-2024-57975",
+      "CVE-2024-57979"
+     ],
+     "examples_false_affected": [
+      "CVE-2024-26666",
+      "CVE-2024-27074",
+      "CVE-2024-39485",
+      "CVE-2024-42284",
+      "CVE-2024-47712",
+      "CVE-2024-47752",
+      "CVE-2025-21742",
+      "CVE-2025-38679",
+      "CVE-2025-39709",
+      "CVE-2025-39995"
+     ]
+    },
+    "T5a": {
+     "M1_recall": 0.996,
+     "M1_ci": [
+      0.9775,
+      0.9993
+     ],
+     "M2_precision": 0.988,
+     "M2_ci": [
+      0.9653,
+      0.9959
+     ],
+     "M3_false_N": 1,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.004,
+     "M4_ci": [
+      0.0014,
+      0.0118
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 248,
+     "G_P": 141,
+     "G_N": 602,
+     "auto_units": 991,
+     "wall_s": 49.16,
+     "peak_rss_mb": 71.0,
+     "examples_false_N": [
+      "CVE-2025-68179"
+     ],
+     "examples_false_affected": [
+      "CVE-2026-143259",
+      "CVE-2026-43499",
+      "CVE-2026-98087"
+     ]
+    },
+    "T5b": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9847,
+      1.0
+     ],
+     "M2_precision": 0.988,
+     "M2_ci": [
+      0.9655,
+      0.9959
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.004,
+     "M4_ci": [
+      0.0014,
+      0.0118
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 248,
+     "G_P": 141,
+     "G_N": 602,
+     "auto_units": 991,
+     "wall_s": 7.02,
+     "peak_rss_mb": 150.0,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2026-143259",
+      "CVE-2026-43499",
+      "CVE-2026-98087"
+     ]
+    },
+    "T6a": {
+     "M1_recall": 0.8669,
+     "M1_ci": [
+      0.819,
+      0.9037
+     ],
+     "M2_precision": 0.3015,
+     "M2_ci": [
+      0.269,
+      0.3362
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.6703,
+     "M4_ci": [
+      0.6357,
+      0.7031
+     ],
+     "M5_unknown": 0.043,
+     "G_M": 248,
+     "G_P": 141,
+     "G_N": 602,
+     "auto_units": 991,
+     "wall_s": 28.58,
+     "peak_rss_mb": 39.3,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-42139",
+      "CVE-2024-42252",
+      "CVE-2024-43098",
+      "CVE-2024-43868",
+      "CVE-2024-46774",
+      "CVE-2024-46808",
+      "CVE-2024-47408",
+      "CVE-2024-49909",
+      "CVE-2024-50017",
+      "CVE-2024-50108"
+     ]
+    },
+    "T6afull": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9847,
+      1.0
+     ],
+     "M2_precision": 0.3058,
+     "M2_ci": [
+      0.2751,
+      0.3384
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.7577,
+     "M4_ci": [
+      0.7257,
+      0.7872
+     ],
+     "M5_unknown": 0.038,
+     "G_M": 248,
+     "G_P": 141,
+     "G_N": 602,
+     "auto_units": 991,
+     "wall_s": 49.13,
+     "peak_rss_mb": 1568.1,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-35931",
+      "CVE-2024-42139",
+      "CVE-2024-42252",
+      "CVE-2024-43098",
+      "CVE-2024-43868",
+      "CVE-2024-46774",
+      "CVE-2024-46808",
+      "CVE-2024-47408",
+      "CVE-2024-49909",
+      "CVE-2024-50017"
+     ]
+    },
+    "T6b": null,
+    "T6bfull": null,
+    "T7": {
+     "M1_recall": 0.996,
+     "M1_ci": [
+      0.9775,
+      0.9993
+     ],
+     "M2_precision": 0.988,
+     "M2_ci": [
+      0.9653,
+      0.9959
+     ],
+     "M3_false_N": 1,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.004,
+     "M4_ci": [
+      0.0014,
+      0.0118
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 248,
+     "G_P": 141,
+     "G_N": 602,
+     "auto_units": 991,
+     "wall_s": 6.52,
+     "peak_rss_mb": 14.8,
+     "examples_false_N": [
+      "CVE-2025-68179"
+     ],
+     "examples_false_affected": [
+      "CVE-2026-143259",
+      "CVE-2026-43499",
+      "CVE-2026-98087"
+     ]
+    },
+    "T8": {
+     "M1_recall": 0.7137,
+     "M1_ci": [
+      0.6545,
+      0.7664
+     ],
+     "M2_precision": 0.2887,
+     "M2_ci": [
+      0.2543,
+      0.3258
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.5868,
+     "M4_ci": [
+      0.551,
+      0.6217
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 248,
+     "G_P": 141,
+     "G_N": 602,
+     "auto_units": 991,
+     "wall_s": 1.51,
+     "peak_rss_mb": 557.3,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26914",
+      "CVE-2024-35931",
+      "CVE-2024-42252",
+      "CVE-2024-43098",
+      "CVE-2024-43868",
+      "CVE-2024-46774",
+      "CVE-2024-47408",
+      "CVE-2024-49909",
+      "CVE-2024-50017",
+      "CVE-2024-50108"
+     ]
+    },
+    "T9": {
+     "M1_recall": 0.0565,
+     "M1_ci": [
+      0.0339,
+      0.0925
+     ],
+     "M2_precision": 0.7368,
+     "M2_ci": [
+      0.5121,
+      0.8819
+     ],
+     "M3_false_N": 24,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0067,
+     "M4_ci": [
+      0.0029,
+      0.0157
+     ],
+     "M5_unknown": 0.596,
+     "G_M": 248,
+     "G_P": 141,
+     "G_N": 602,
+     "auto_units": 991,
+     "wall_s": 0.5,
+     "peak_rss_mb": 1.7,
+     "examples_false_N": [
+      "CVE-2024-50225",
+      "CVE-2024-53195",
+      "CVE-2024-53680",
+      "CVE-2024-56613",
+      "CVE-2024-57975",
+      "CVE-2024-58078",
+      "CVE-2025-38215",
+      "CVE-2025-38335",
+      "CVE-2025-39779",
+      "CVE-2025-40146"
+     ],
+     "examples_false_affected": [
+      "CVE-2025-21722",
+      "CVE-2025-38245",
+      "CVE-2026-43214",
+      "CVE-2026-98885",
+      "CVE-2026-99089"
+     ]
+    }
+   }
+  },
+  "stm-6.6": {
+   "units": 1000,
+   "oracle_fix_status": {
+    "missing": 646,
+    "present": 344,
+    "lost": 7,
+    "content-only": 3
+   },
+   "auto_labels": {
+    "M": 206,
+    "P": 344,
+    "pending": 10,
+    "N": 440
+   },
+   "systems": {
+    "PW": null,
+    "T1": {
+     "M1_recall": 0.0,
+     "M1_ci": [
+      0.0,
+      0.0183
+     ],
+     "M2_precision": null,
+     "M2_ci": null,
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0049
+     ],
+     "M5_unknown": 0.997,
+     "G_M": 206,
+     "G_P": 344,
+     "G_N": 440,
+     "auto_units": 990,
+     "wall_s": 9.64,
+     "peak_rss_mb": 4570.0,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T2": {
+     "M1_recall": 0.0,
+     "M1_ci": [
+      0.0,
+      0.0183
+     ],
+     "M2_precision": null,
+     "M2_ci": null,
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0049
+     ],
+     "M5_unknown": 0.981,
+     "G_M": 206,
+     "G_P": 344,
+     "G_N": 440,
+     "auto_units": 990,
+     "wall_s": 8.03,
+     "peak_rss_mb": 131.3,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T2full": {
+     "M1_recall": 0.0,
+     "M1_ci": [
+      0.0,
+      0.0183
+     ],
+     "M2_precision": null,
+     "M2_ci": null,
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0049
+     ],
+     "M5_unknown": 0.981,
+     "G_M": 206,
+     "G_P": 344,
+     "G_N": 440,
+     "auto_units": 990,
+     "wall_s": 7.53,
+     "peak_rss_mb": 130.1,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T3": {
+     "M1_recall": 0.068,
+     "M1_ci": [
+      0.0409,
+      0.1108
+     ],
+     "M2_precision": 0.3256,
+     "M2_ci": [
+      0.2049,
+      0.4748
+     ],
+     "M3_false_N": 94,
+     "M3b_N_on_P": 201,
+     "M4_false_affected": 0.037,
+     "M4_ci": [
+      0.0259,
+      0.0526
+     ],
+     "M5_unknown": 0.417,
+     "G_M": 206,
+     "G_P": 344,
+     "G_N": 440,
+     "auto_units": 990,
+     "wall_s": 19.06,
+     "peak_rss_mb": 56.4,
+     "examples_false_N": [
+      "CVE-2024-50217",
+      "CVE-2025-38064",
+      "CVE-2026-100084",
+      "CVE-2026-138876",
+      "CVE-2026-139074",
+      "CVE-2026-139091",
+      "CVE-2026-139179",
+      "CVE-2026-139325",
+      "CVE-2026-139433",
+      "CVE-2026-139481"
+     ],
+     "examples_false_affected": [
+      "CVE-2024-26829",
+      "CVE-2024-26877",
+      "CVE-2024-27072",
+      "CVE-2024-27076",
+      "CVE-2024-27410",
+      "CVE-2024-39464",
+      "CVE-2024-42313",
+      "CVE-2024-47697",
+      "CVE-2024-47712",
+      "CVE-2024-47752"
+     ]
+    },
+    "T5a": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9817,
+      1.0
+     ],
+     "M2_precision": 0.9952,
+     "M2_ci": [
+      0.9731,
+      0.9991
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0013,
+     "M4_ci": [
+      0.0002,
+      0.0072
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 206,
+     "G_P": 344,
+     "G_N": 440,
+     "auto_units": 990,
+     "wall_s": 6.52,
+     "peak_rss_mb": 68.5,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2026-143259"
+     ]
+    },
+    "T5b": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9817,
+      1.0
+     ],
+     "M2_precision": 0.9952,
+     "M2_ci": [
+      0.9731,
+      0.9991
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0013,
+     "M4_ci": [
+      0.0002,
+      0.0072
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 206,
+     "G_P": 344,
+     "G_N": 440,
+     "auto_units": 990,
+     "wall_s": 6.52,
+     "peak_rss_mb": 122.4,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2026-143259"
+     ]
+    },
+    "T6a": {
+     "M1_recall": 0.7961,
+     "M1_ci": [
+      0.7359,
+      0.8455
+     ],
+     "M2_precision": 0.3083,
+     "M2_ci": [
+      0.2705,
+      0.3488
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.4694,
+     "M4_ci": [
+      0.4347,
+      0.5044
+     ],
+     "M5_unknown": 0.017,
+     "G_M": 206,
+     "G_P": 344,
+     "G_N": 440,
+     "auto_units": 990,
+     "wall_s": 29.58,
+     "peak_rss_mb": 43.5,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-46730",
+      "CVE-2024-52560",
+      "CVE-2025-21729",
+      "CVE-2025-22039",
+      "CVE-2025-22104",
+      "CVE-2025-38029",
+      "CVE-2025-38096",
+      "CVE-2025-38164",
+      "CVE-2025-38426",
+      "CVE-2025-38605"
+     ]
+    },
+    "T6afull": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9817,
+      1.0
+     ],
+     "M2_precision": 0.3291,
+     "M2_ci": [
+      0.2934,
+      0.3668
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.5357,
+     "M4_ci": [
+      0.5007,
+      0.5704
+     ],
+     "M5_unknown": 0.013,
+     "G_M": 206,
+     "G_P": 344,
+     "G_N": 440,
+     "auto_units": 990,
+     "wall_s": 54.14,
+     "peak_rss_mb": 1562.3,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-46730",
+      "CVE-2024-50102",
+      "CVE-2024-52560",
+      "CVE-2025-21729",
+      "CVE-2025-21732",
+      "CVE-2025-22039",
+      "CVE-2025-22104",
+      "CVE-2025-38029",
+      "CVE-2025-38096",
+      "CVE-2025-38164"
+     ]
+    },
+    "T6b": null,
+    "T6bfull": null,
+    "T7": {
+     "M1_recall": 0.9903,
+     "M1_ci": [
+      0.9653,
+      0.9973
+     ],
+     "M2_precision": 0.9951,
+     "M2_ci": [
+      0.9729,
+      0.9991
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0013,
+     "M4_ci": [
+      0.0002,
+      0.0072
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 206,
+     "G_P": 344,
+     "G_N": 440,
+     "auto_units": 990,
+     "wall_s": 3.01,
+     "peak_rss_mb": 15.1,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2026-143259"
+     ]
+    },
+    "T8": {
+     "M1_recall": 0.9612,
+     "M1_ci": [
+      0.9253,
+      0.9802
+     ],
+     "M2_precision": 0.2352,
+     "M2_ci": [
+      0.2078,
+      0.265
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.8214,
+     "M4_ci": [
+      0.7931,
+      0.8467
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 206,
+     "G_P": 344,
+     "G_N": 440,
+     "auto_units": 990,
+     "wall_s": 1.0,
+     "peak_rss_mb": 608.6,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26581",
+      "CVE-2024-26599",
+      "CVE-2024-26603",
+      "CVE-2024-26631",
+      "CVE-2024-26641",
+      "CVE-2024-26652",
+      "CVE-2024-26659",
+      "CVE-2024-26706",
+      "CVE-2024-26715",
+      "CVE-2024-26731"
+     ]
+    },
+    "T9": {
+     "M1_recall": 0.034,
+     "M1_ci": [
+      0.0166,
+      0.0685
+     ],
+     "M2_precision": 0.5385,
+     "M2_ci": [
+      0.2914,
+      0.7679
+     ],
+     "M3_false_N": 27,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0077,
+     "M4_ci": [
+      0.0035,
+      0.0166
+     ],
+     "M5_unknown": 0.485,
+     "G_M": 206,
+     "G_P": 344,
+     "G_N": 440,
+     "auto_units": 990,
+     "wall_s": 0.5,
+     "peak_rss_mb": 1.7,
+     "examples_false_N": [
+      "CVE-2026-139385",
+      "CVE-2026-139493",
+      "CVE-2026-139539",
+      "CVE-2026-139559",
+      "CVE-2026-143276",
+      "CVE-2026-143743",
+      "CVE-2026-23244",
+      "CVE-2026-23315",
+      "CVE-2026-23343",
+      "CVE-2026-23381"
+     ],
+     "examples_false_affected": [
+      "CVE-2026-143198",
+      "CVE-2026-46287",
+      "CVE-2026-72299",
+      "CVE-2026-89665",
+      "CVE-2026-89927",
+      "CVE-2026-98509"
+     ]
+    }
+   }
+  },
+  "rpi-6.12": {
+   "units": 1000,
+   "oracle_fix_status": {
+    "present": 713,
+    "lost": 16,
+    "missing": 270,
+    "unresolved": 1
+   },
+   "auto_labels": {
+    "P": 713,
+    "pending": 17,
+    "N": 135,
+    "M": 135
+   },
+   "systems": {
+    "PW": null,
+    "T1": {
+     "M1_recall": 0.0,
+     "M1_ci": [
+      0.0,
+      0.0277
+     ],
+     "M2_precision": null,
+     "M2_ci": null,
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      -0.0,
+      0.0045
+     ],
+     "M5_unknown": 1.0,
+     "G_M": 135,
+     "G_P": 713,
+     "G_N": 135,
+     "auto_units": 983,
+     "wall_s": 9.6,
+     "peak_rss_mb": 4466.2,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T2": null,
+    "T2full": null,
+    "T3": {
+     "M1_recall": 0.0889,
+     "M1_ci": [
+      0.0516,
+      0.1489
+     ],
+     "M2_precision": 0.2105,
+     "M2_ci": [
+      0.1247,
+      0.3329
+     ],
+     "M3_false_N": 56,
+     "M3b_N_on_P": 335,
+     "M4_false_affected": 0.0531,
+     "M4_ci": [
+      0.0399,
+      0.0703
+     ],
+     "M5_unknown": 0.474,
+     "G_M": 135,
+     "G_P": 713,
+     "G_N": 135,
+     "auto_units": 983,
+     "wall_s": 17.05,
+     "peak_rss_mb": 53.8,
+     "examples_false_N": [
+      "CVE-2026-100041",
+      "CVE-2026-138853",
+      "CVE-2026-138961",
+      "CVE-2026-139026",
+      "CVE-2026-139091",
+      "CVE-2026-139142",
+      "CVE-2026-139230",
+      "CVE-2026-139244",
+      "CVE-2026-139325",
+      "CVE-2026-139342"
+     ],
+     "examples_false_affected": [
+      "CVE-2024-56535",
+      "CVE-2024-58008",
+      "CVE-2025-21750",
+      "CVE-2025-38644",
+      "CVE-2025-38679",
+      "CVE-2025-38728",
+      "CVE-2025-39864",
+      "CVE-2025-39975",
+      "CVE-2025-68362",
+      "CVE-2026-138988"
+     ]
+    },
+    "T5a": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9723,
+      1.0
+     ],
+     "M2_precision": 0.9854,
+     "M2_ci": [
+      0.9483,
+      0.996
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 1,
+     "M4_false_affected": 0.0024,
+     "M4_ci": [
+      0.0006,
+      0.0086
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 135,
+     "G_P": 713,
+     "G_N": 135,
+     "auto_units": 983,
+     "wall_s": 5.03,
+     "peak_rss_mb": 68.7,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2026-143259",
+      "CVE-2026-98087"
+     ]
+    },
+    "T5b": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9723,
+      1.0
+     ],
+     "M2_precision": 0.9854,
+     "M2_ci": [
+      0.9483,
+      0.996
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 1,
+     "M4_false_affected": 0.0024,
+     "M4_ci": [
+      0.0006,
+      0.0086
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 135,
+     "G_P": 713,
+     "G_N": 135,
+     "auto_units": 983,
+     "wall_s": 7.02,
+     "peak_rss_mb": 149.6,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2026-143259",
+      "CVE-2026-98087"
+     ]
+    },
+    "T6a": {
+     "M1_recall": 0.7037,
+     "M1_ci": [
+      0.6219,
+      0.7742
+     ],
+     "M2_precision": 0.5523,
+     "M2_ci": [
+      0.4777,
+      0.6247
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0908,
+     "M4_ci": [
+      0.0733,
+      0.112
+     ],
+     "M5_unknown": 0.003,
+     "G_M": 135,
+     "G_P": 713,
+     "G_N": 135,
+     "auto_units": 983,
+     "wall_s": 31.08,
+     "peak_rss_mb": 57.9,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2026-100032",
+      "CVE-2026-100035",
+      "CVE-2026-100042",
+      "CVE-2026-100061",
+      "CVE-2026-138814",
+      "CVE-2026-138836",
+      "CVE-2026-138861",
+      "CVE-2026-138920",
+      "CVE-2026-138972",
+      "CVE-2026-138988"
+     ]
+    },
+    "T6afull": null,
+    "T6b": null,
+    "T6bfull": null,
+    "T7": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9723,
+      1.0
+     ],
+     "M2_precision": 0.9854,
+     "M2_ci": [
+      0.9483,
+      0.996
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 1,
+     "M4_false_affected": 0.0024,
+     "M4_ci": [
+      0.0006,
+      0.0086
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 135,
+     "G_P": 713,
+     "G_N": 135,
+     "auto_units": 983,
+     "wall_s": 6.02,
+     "peak_rss_mb": 15.3,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2026-143259",
+      "CVE-2026-98087"
+     ]
+    },
+    "T8": {
+     "M1_recall": 0.3333,
+     "M1_ci": [
+      0.2594,
+      0.4165
+     ],
+     "M2_precision": 0.2795,
+     "M2_ci": [
+      0.2159,
+      0.3533
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.1368,
+     "M4_ci": [
+      0.1153,
+      0.1616
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 135,
+     "G_P": 713,
+     "G_N": 135,
+     "auto_units": 983,
+     "wall_s": 1.0,
+     "peak_rss_mb": 629.8,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-53153",
+      "CVE-2024-53176",
+      "CVE-2024-53194",
+      "CVE-2024-53682",
+      "CVE-2024-56535",
+      "CVE-2024-56545",
+      "CVE-2024-56639",
+      "CVE-2024-56678",
+      "CVE-2024-56698",
+      "CVE-2024-56704"
+     ]
+    },
+    "T9": {
+     "M1_recall": 0.0519,
+     "M1_ci": [
+      0.0253,
+      0.1032
+     ],
+     "M2_precision": 0.875,
+     "M2_ci": [
+      0.5291,
+      0.9776
+     ],
+     "M3_false_N": 8,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0012,
+     "M4_ci": [
+      0.0002,
+      0.0066
+     ],
+     "M5_unknown": 0.219,
+     "G_M": 135,
+     "G_P": 713,
+     "G_N": 135,
+     "auto_units": 983,
+     "wall_s": 0.5,
+     "peak_rss_mb": 1.7,
+     "examples_false_N": [
+      "CVE-2026-139542",
+      "CVE-2026-139654",
+      "CVE-2026-143501",
+      "CVE-2026-143540",
+      "CVE-2026-143679",
+      "CVE-2026-90040",
+      "CVE-2026-98119",
+      "CVE-2026-99863"
+     ],
+     "examples_false_affected": [
+      "CVE-2026-143606"
+     ]
+    }
+   }
+  },
+  "sfpga-5.10": {
+   "units": 1000,
+   "oracle_fix_status": {
+    "missing": 996,
+    "content-only": 4
+   },
+   "auto_labels": {
+    "M": 149,
+    "N": 847,
+    "pending": 4
+   },
+   "systems": {
+    "PW": null,
+    "T1": {
+     "M1_recall": 0.0067,
+     "M1_ci": [
+      0.0012,
+      0.037
+     ],
+     "M2_precision": 1.0,
+     "M2_ci": [
+      0.2065,
+      1.0
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0045
+     ],
+     "M5_unknown": 0.998,
+     "G_M": 149,
+     "G_P": 0,
+     "G_N": 847,
+     "auto_units": 996,
+     "wall_s": 10.13,
+     "peak_rss_mb": 4704.5,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T2": {
+     "M1_recall": 0.0268,
+     "M1_ci": [
+      0.0105,
+      0.067
+     ],
+     "M2_precision": 0.4,
+     "M2_ci": [
+      0.1682,
+      0.6873
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0071,
+     "M4_ci": [
+      0.0033,
+      0.0154
+     ],
+     "M5_unknown": 0.99,
+     "G_M": 149,
+     "G_P": 0,
+     "G_N": 847,
+     "auto_units": 996,
+     "wall_s": 103.83,
+     "peak_rss_mb": 100.4,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26689",
+      "CVE-2024-26697",
+      "CVE-2024-26698",
+      "CVE-2024-26707",
+      "CVE-2024-26779",
+      "CVE-2024-26788"
+     ]
+    },
+    "T2full": {
+     "M1_recall": 0.0268,
+     "M1_ci": [
+      0.0105,
+      0.067
+     ],
+     "M2_precision": 0.4,
+     "M2_ci": [
+      0.1682,
+      0.6873
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0071,
+     "M4_ci": [
+      0.0033,
+      0.0154
+     ],
+     "M5_unknown": 0.99,
+     "G_M": 149,
+     "G_P": 0,
+     "G_N": 847,
+     "auto_units": 996,
+     "wall_s": 100.84,
+     "peak_rss_mb": 100.3,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26689",
+      "CVE-2024-26697",
+      "CVE-2024-26698",
+      "CVE-2024-26707",
+      "CVE-2024-26779",
+      "CVE-2024-26788"
+     ]
+    },
+    "T3": {
+     "M1_recall": 0.0201,
+     "M1_ci": [
+      0.0069,
+      0.0575
+     ],
+     "M2_precision": 0.75,
+     "M2_ci": [
+      0.3006,
+      0.9544
+     ],
+     "M3_false_N": 75,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0012,
+     "M4_ci": [
+      0.0002,
+      0.0067
+     ],
+     "M5_unknown": 0.432,
+     "G_M": 149,
+     "G_P": 0,
+     "G_N": 847,
+     "auto_units": 996,
+     "wall_s": 17.55,
+     "peak_rss_mb": 53.3,
+     "examples_false_N": [
+      "CVE-2024-26635",
+      "CVE-2024-26805",
+      "CVE-2024-26852",
+      "CVE-2024-26862",
+      "CVE-2024-27047",
+      "CVE-2024-27417",
+      "CVE-2024-35809",
+      "CVE-2024-35973",
+      "CVE-2024-36938",
+      "CVE-2024-38596"
+     ],
+     "examples_false_affected": [
+      "CVE-2026-89652"
+     ]
+    },
+    "T5a": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9749,
+      1.0
+     ],
+     "M2_precision": 1.0,
+     "M2_ci": [
+      0.9749,
+      1.0
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0045
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 149,
+     "G_P": 0,
+     "G_N": 847,
+     "auto_units": 996,
+     "wall_s": 5.01,
+     "peak_rss_mb": 68.1,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T5b": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9749,
+      1.0
+     ],
+     "M2_precision": 1.0,
+     "M2_ci": [
+      0.9749,
+      1.0
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0045
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 149,
+     "G_P": 0,
+     "G_N": 847,
+     "auto_units": 996,
+     "wall_s": 6.52,
+     "peak_rss_mb": 149.5,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T6a": null,
+    "T6afull": null,
+    "T6b": null,
+    "T6bfull": null,
+    "T7": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9749,
+      1.0
+     ],
+     "M2_precision": 1.0,
+     "M2_ci": [
+      0.9749,
+      1.0
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0045
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 149,
+     "G_P": 0,
+     "G_N": 847,
+     "auto_units": 996,
+     "wall_s": 2.51,
+     "peak_rss_mb": 14.1,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T8": {
+     "M1_recall": 0.7584,
+     "M1_ci": [
+      0.6837,
+      0.8201
+     ],
+     "M2_precision": 0.1462,
+     "M2_ci": [
+      0.123,
+      0.1728
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.7792,
+     "M4_ci": [
+      0.7501,
+      0.8059
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 149,
+     "G_P": 0,
+     "G_N": 847,
+     "auto_units": 996,
+     "wall_s": 1.51,
+     "peak_rss_mb": 579.0,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26656",
+      "CVE-2024-26672",
+      "CVE-2024-26689",
+      "CVE-2024-26697",
+      "CVE-2024-26739",
+      "CVE-2024-26756",
+      "CVE-2024-26779",
+      "CVE-2024-26788",
+      "CVE-2024-26814",
+      "CVE-2024-26876"
+     ]
+    },
+    "T9": {
+     "M1_recall": 0.0872,
+     "M1_ci": [
+      0.0517,
+      0.1435
+     ],
+     "M2_precision": 0.4643,
+     "M2_ci": [
+      0.2953,
+      0.6419
+     ],
+     "M3_false_N": 20,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0177,
+     "M4_ci": [
+      0.0108,
+      0.029
+     ],
+     "M5_unknown": 0.709,
+     "G_M": 149,
+     "G_P": 0,
+     "G_N": 847,
+     "auto_units": 996,
+     "wall_s": 0.5,
+     "peak_rss_mb": 1.7,
+     "examples_false_N": [
+      "CVE-2024-26958",
+      "CVE-2024-36938",
+      "CVE-2024-50135",
+      "CVE-2024-57883",
+      "CVE-2025-21806",
+      "CVE-2025-21926",
+      "CVE-2025-38040",
+      "CVE-2025-38234",
+      "CVE-2025-39953",
+      "CVE-2026-138978"
+     ],
+     "examples_false_affected": [
+      "CVE-2024-47691",
+      "CVE-2024-49900",
+      "CVE-2025-21646",
+      "CVE-2025-21948",
+      "CVE-2025-38042",
+      "CVE-2025-38677",
+      "CVE-2025-68787",
+      "CVE-2026-142951",
+      "CVE-2026-143472",
+      "CVE-2026-23011"
+     ]
+    }
+   }
+  },
+  "imx-6.1": {
+   "units": 1000,
+   "oracle_fix_status": {
+    "missing": 995,
+    "present": 3,
+    "content-only": 2
+   },
+   "auto_labels": {
+    "M": 316,
+    "N": 679,
+    "P": 3,
+    "pending": 2
+   },
+   "systems": {
+    "PW": null,
+    "T1": {
+     "M1_recall": 0.0032,
+     "M1_ci": [
+      0.0006,
+      0.0177
+     ],
+     "M2_precision": 1.0,
+     "M2_ci": [
+      0.2065,
+      1.0
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0056
+     ],
+     "M5_unknown": 0.998,
+     "G_M": 316,
+     "G_P": 3,
+     "G_N": 679,
+     "auto_units": 998,
+     "wall_s": 9.58,
+     "peak_rss_mb": 3676.5,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T2": {
+     "M1_recall": 0.0222,
+     "M1_ci": [
+      0.0108,
+      0.045
+     ],
+     "M2_precision": 0.5833,
+     "M2_ci": [
+      0.3195,
+      0.8067
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0073,
+     "M4_ci": [
+      0.0031,
+      0.017
+     ],
+     "M5_unknown": 0.988,
+     "G_M": 316,
+     "G_P": 3,
+     "G_N": 679,
+     "auto_units": 998,
+     "wall_s": 48.66,
+     "peak_rss_mb": 98.2,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26602",
+      "CVE-2024-26620",
+      "CVE-2024-26645",
+      "CVE-2024-26654",
+      "CVE-2024-26769"
+     ]
+    },
+    "T2full": {
+     "M1_recall": 0.0222,
+     "M1_ci": [
+      0.0108,
+      0.045
+     ],
+     "M2_precision": 0.5833,
+     "M2_ci": [
+      0.3195,
+      0.8067
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0073,
+     "M4_ci": [
+      0.0031,
+      0.017
+     ],
+     "M5_unknown": 0.988,
+     "G_M": 316,
+     "G_P": 3,
+     "G_N": 679,
+     "auto_units": 998,
+     "wall_s": 57.73,
+     "peak_rss_mb": 98.9,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26602",
+      "CVE-2024-26620",
+      "CVE-2024-26645",
+      "CVE-2024-26654",
+      "CVE-2024-26769"
+     ]
+    },
+    "T3": {
+     "M1_recall": 0.019,
+     "M1_ci": [
+      0.0087,
+      0.0408
+     ],
+     "M2_precision": 0.4286,
+     "M2_ci": [
+      0.2138,
+      0.6741
+     ],
+     "M3_false_N": 146,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0117,
+     "M4_ci": [
+      0.006,
+      0.023
+     ],
+     "M5_unknown": 0.452,
+     "G_M": 316,
+     "G_P": 3,
+     "G_N": 679,
+     "auto_units": 998,
+     "wall_s": 18.05,
+     "peak_rss_mb": 55.3,
+     "examples_false_N": [
+      "CVE-2024-26627",
+      "CVE-2024-26764",
+      "CVE-2024-26852",
+      "CVE-2024-26868",
+      "CVE-2024-26934",
+      "CVE-2024-27012",
+      "CVE-2024-27062",
+      "CVE-2024-27413",
+      "CVE-2024-35835",
+      "CVE-2024-35849"
+     ],
+     "examples_false_affected": [
+      "CVE-2024-38621",
+      "CVE-2024-43831",
+      "CVE-2026-138911",
+      "CVE-2026-138993",
+      "CVE-2026-142859",
+      "CVE-2026-31573",
+      "CVE-2026-43246",
+      "CVE-2026-89724"
+     ]
+    },
+    "T5a": {
+     "M1_recall": 0.9968,
+     "M1_ci": [
+      0.9823,
+      0.9994
+     ],
+     "M2_precision": 0.9844,
+     "M2_ci": [
+      0.964,
+      0.9933
+     ],
+     "M3_false_N": 1,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0073,
+     "M4_ci": [
+      0.0031,
+      0.017
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 316,
+     "G_P": 3,
+     "G_N": 679,
+     "auto_units": 998,
+     "wall_s": 5.02,
+     "peak_rss_mb": 69.2,
+     "examples_false_N": [
+      "CVE-2026-139568"
+     ],
+     "examples_false_affected": [
+      "CVE-2024-26602",
+      "CVE-2024-56583",
+      "CVE-2025-38234",
+      "CVE-2026-43499",
+      "CVE-2026-64348"
+     ]
+    },
+    "T5b": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.988,
+      1.0
+     ],
+     "M2_precision": 0.9844,
+     "M2_ci": [
+      0.9641,
+      0.9933
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0073,
+     "M4_ci": [
+      0.0031,
+      0.017
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 316,
+     "G_P": 3,
+     "G_N": 679,
+     "auto_units": 998,
+     "wall_s": 6.52,
+     "peak_rss_mb": 128.0,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26602",
+      "CVE-2024-56583",
+      "CVE-2025-38234",
+      "CVE-2026-43499",
+      "CVE-2026-64348"
+     ]
+    },
+    "T6a": null,
+    "T6afull": null,
+    "T6b": null,
+    "T6bfull": null,
+    "T7": {
+     "M1_recall": 0.9905,
+     "M1_ci": [
+      0.9725,
+      0.9968
+     ],
+     "M2_precision": 0.9843,
+     "M2_ci": [
+      0.9637,
+      0.9933
+     ],
+     "M3_false_N": 1,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0073,
+     "M4_ci": [
+      0.0031,
+      0.017
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 316,
+     "G_P": 3,
+     "G_N": 679,
+     "auto_units": 998,
+     "wall_s": 3.01,
+     "peak_rss_mb": 15.1,
+     "examples_false_N": [
+      "CVE-2026-139568"
+     ],
+     "examples_false_affected": [
+      "CVE-2024-26602",
+      "CVE-2024-56583",
+      "CVE-2025-38234",
+      "CVE-2026-43499",
+      "CVE-2026-64348"
+     ]
+    },
+    "T8": {
+     "M1_recall": 0.2278,
+     "M1_ci": [
+      0.185,
+      0.2772
+     ],
+     "M2_precision": 0.426,
+     "M2_ci": [
+      0.3539,
+      0.5014
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.1422,
+     "M4_ci": [
+      0.118,
+      0.1705
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 316,
+     "G_P": 3,
+     "G_N": 679,
+     "auto_units": 998,
+     "wall_s": 1.0,
+     "peak_rss_mb": 582.5,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26602",
+      "CVE-2024-26620",
+      "CVE-2024-26645",
+      "CVE-2024-26654",
+      "CVE-2024-26769",
+      "CVE-2024-26836",
+      "CVE-2024-26838",
+      "CVE-2024-26840",
+      "CVE-2024-26913",
+      "CVE-2024-26936"
+     ]
+    },
+    "T9": {
+     "M1_recall": 0.0665,
+     "M1_ci": [
+      0.0439,
+      0.0995
+     ],
+     "M2_precision": 0.7778,
+     "M2_ci": [
+      0.5924,
+      0.8939
+     ],
+     "M3_false_N": 33,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0088,
+     "M4_ci": [
+      0.004,
+      0.0191
+     ],
+     "M5_unknown": 0.693,
+     "G_M": 316,
+     "G_P": 3,
+     "G_N": 679,
+     "auto_units": 998,
+     "wall_s": 0.5,
+     "peak_rss_mb": 1.7,
+     "examples_false_N": [
+      "CVE-2024-26868",
+      "CVE-2024-35849",
+      "CVE-2024-35959",
+      "CVE-2024-35961",
+      "CVE-2024-41031",
+      "CVE-2024-42317",
+      "CVE-2024-56787",
+      "CVE-2024-57896",
+      "CVE-2024-58098",
+      "CVE-2025-22070"
+     ],
+     "examples_false_affected": [
+      "CVE-2025-23132",
+      "CVE-2026-143198",
+      "CVE-2026-143472",
+      "CVE-2026-89496",
+      "CVE-2026-89927",
+      "CVE-2026-99297"
+     ]
+    }
+   }
+  },
+  "imx-5.10": {
+   "units": 1000,
+   "oracle_fix_status": {
+    "missing": 996,
+    "content-only": 4
+   },
+   "auto_labels": {
+    "N": 703,
+    "M": 293,
+    "pending": 4
+   },
+   "systems": {
+    "PW": null,
+    "T1": {
+     "M1_recall": 0.0034,
+     "M1_ci": [
+      0.0006,
+      0.0191
+     ],
+     "M2_precision": 1.0,
+     "M2_ci": [
+      0.2065,
+      1.0
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0054
+     ],
+     "M5_unknown": 0.998,
+     "G_M": 293,
+     "G_P": 0,
+     "G_N": 703,
+     "auto_units": 996,
+     "wall_s": 10.11,
+     "peak_rss_mb": 3972.7,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T2": {
+     "M1_recall": 0.0102,
+     "M1_ci": [
+      0.0035,
+      0.0297
+     ],
+     "M2_precision": 0.375,
+     "M2_ci": [
+      0.1368,
+      0.6943
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0071,
+     "M4_ci": [
+      0.003,
+      0.0165
+     ],
+     "M5_unknown": 0.992,
+     "G_M": 293,
+     "G_P": 0,
+     "G_N": 703,
+     "auto_units": 996,
+     "wall_s": 112.96,
+     "peak_rss_mb": 96.5,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26593",
+      "CVE-2024-26615",
+      "CVE-2024-26663",
+      "CVE-2024-26778",
+      "CVE-2024-26782"
+     ]
+    },
+    "T2full": {
+     "M1_recall": 0.0102,
+     "M1_ci": [
+      0.0035,
+      0.0297
+     ],
+     "M2_precision": 0.375,
+     "M2_ci": [
+      0.1368,
+      0.6943
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0071,
+     "M4_ci": [
+      0.003,
+      0.0165
+     ],
+     "M5_unknown": 0.992,
+     "G_M": 293,
+     "G_P": 0,
+     "G_N": 703,
+     "auto_units": 996,
+     "wall_s": 109.39,
+     "peak_rss_mb": 95.9,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26593",
+      "CVE-2024-26615",
+      "CVE-2024-26663",
+      "CVE-2024-26778",
+      "CVE-2024-26782"
+     ]
+    },
+    "T3": {
+     "M1_recall": 0.0273,
+     "M1_ci": [
+      0.0139,
+      0.0529
+     ],
+     "M2_precision": 0.381,
+     "M2_ci": [
+      0.2075,
+      0.5912
+     ],
+     "M3_false_N": 146,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0185,
+     "M4_ci": [
+      0.0108,
+      0.0314
+     ],
+     "M5_unknown": 0.449,
+     "G_M": 293,
+     "G_P": 0,
+     "G_N": 703,
+     "auto_units": 996,
+     "wall_s": 17.05,
+     "peak_rss_mb": 54.0,
+     "examples_false_N": [
+      "CVE-2024-26597",
+      "CVE-2024-26801",
+      "CVE-2024-26862",
+      "CVE-2024-26988",
+      "CVE-2024-27389",
+      "CVE-2024-35833",
+      "CVE-2024-36905",
+      "CVE-2024-36968",
+      "CVE-2024-39301",
+      "CVE-2024-40927"
+     ],
+     "examples_false_affected": [
+      "CVE-2024-27076",
+      "CVE-2024-42313",
+      "CVE-2024-47692",
+      "CVE-2025-23159",
+      "CVE-2025-39949",
+      "CVE-2025-39995",
+      "CVE-2025-68808",
+      "CVE-2026-138905",
+      "CVE-2026-139067",
+      "CVE-2026-142797"
+     ]
+    },
+    "T5a": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9871,
+      1.0
+     ],
+     "M2_precision": 1.0,
+     "M2_ci": [
+      0.9871,
+      1.0
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0054
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 293,
+     "G_P": 0,
+     "G_N": 703,
+     "auto_units": 996,
+     "wall_s": 5.52,
+     "peak_rss_mb": 69.6,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T5b": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9871,
+      1.0
+     ],
+     "M2_precision": 1.0,
+     "M2_ci": [
+      0.9871,
+      1.0
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0054
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 293,
+     "G_P": 0,
+     "G_N": 703,
+     "auto_units": 996,
+     "wall_s": 6.52,
+     "peak_rss_mb": 122.0,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T6a": null,
+    "T6afull": null,
+    "T6b": null,
+    "T6bfull": null,
+    "T7": {
+     "M1_recall": 1.0,
+     "M1_ci": [
+      0.9871,
+      1.0
+     ],
+     "M2_precision": 1.0,
+     "M2_ci": [
+      0.9871,
+      1.0
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0,
+     "M4_ci": [
+      0.0,
+      0.0054
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 293,
+     "G_P": 0,
+     "G_N": 703,
+     "auto_units": 996,
+     "wall_s": 3.01,
+     "peak_rss_mb": 14.9,
+     "examples_false_N": [],
+     "examples_false_affected": []
+    },
+    "T8": {
+     "M1_recall": 0.4403,
+     "M1_ci": [
+      0.3846,
+      0.4975
+     ],
+     "M2_precision": 0.3496,
+     "M2_ci": [
+      0.3027,
+      0.3996
+     ],
+     "M3_false_N": 0,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.3414,
+     "M4_ci": [
+      0.3073,
+      0.3772
+     ],
+     "M5_unknown": 0.0,
+     "G_M": 293,
+     "G_P": 0,
+     "G_N": 703,
+     "auto_units": 996,
+     "wall_s": 1.0,
+     "peak_rss_mb": 612.1,
+     "examples_false_N": [],
+     "examples_false_affected": [
+      "CVE-2024-26585",
+      "CVE-2024-26615",
+      "CVE-2024-26656",
+      "CVE-2024-26663",
+      "CVE-2024-26668",
+      "CVE-2024-26778",
+      "CVE-2024-26813",
+      "CVE-2024-26845",
+      "CVE-2024-27401",
+      "CVE-2024-35799"
+     ]
+    },
+    "T9": {
+     "M1_recall": 0.0683,
+     "M1_ci": [
+      0.0446,
+      0.1031
+     ],
+     "M2_precision": 0.6061,
+     "M2_ci": [
+      0.4368,
+      0.7532
+     ],
+     "M3_false_N": 37,
+     "M3b_N_on_P": 0,
+     "M4_false_affected": 0.0185,
+     "M4_ci": [
+      0.0108,
+      0.0314
+     ],
+     "M5_unknown": 0.724,
+     "G_M": 293,
+     "G_P": 0,
+     "G_N": 703,
+     "auto_units": 996,
+     "wall_s": 0.5,
+     "peak_rss_mb": 1.7,
+     "examples_false_N": [
+      "CVE-2024-26958",
+      "CVE-2024-26988",
+      "CVE-2024-27389",
+      "CVE-2024-36905",
+      "CVE-2024-40995",
+      "CVE-2024-41041",
+      "CVE-2024-42114",
+      "CVE-2024-43853",
+      "CVE-2024-47679",
+      "CVE-2024-50046"
+     ],
+     "examples_false_affected": [
+      "CVE-2024-38567",
+      "CVE-2024-50234",
+      "CVE-2025-21862",
+      "CVE-2025-21948",
+      "CVE-2025-37739",
+      "CVE-2025-38677",
+      "CVE-2025-68206",
+      "CVE-2026-23095",
+      "CVE-2026-43456",
+      "CVE-2026-64098"
+     ]
+    }
+   }
+  }
+ }
+}

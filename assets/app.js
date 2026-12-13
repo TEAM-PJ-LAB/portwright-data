@@ -46,6 +46,12 @@ const T = {
     eb_title: "Finding which CVEs affect a vendor kernel (E-B)",
     eb_running: "Running: 7 vendor kernel trees × 1000 CVEs. The other tools are scanned; Portwright's scan runs next. Results appear here when scoring finishes.",
     load_err: "Could not load data: ",
+    eb_prelim: "Preliminary: only the units the git-based oracle decides by itself are scored; the rest wait for labelling. Held-out trees: {trees}.",
+    eb_about: "Each tool gets a vendor kernel tree and 1000 sampled CVEs and must say, for each, whether the tree is affected (fix missing), fixed, or not affected. A missed affected CVE (false \"not affected\") is the expensive failure.",
+    eb_cap_recall: "Recall: affected CVEs found (%)", eb_cap_fa: "False \"affected\" (%)",
+    eb_th_sys: "Tool", eb_th_rec: "Recall ↑", eb_th_prec: "Precision ↑", eb_th_fn: "Missed as \"not affected\" ↓", eb_th_fa: "False affected ↓", eb_th_unk: "Unknown ↓",
+    eb_pw_pending: "Portwright: scan running",
+    eb_notrun: "not run on every tree",
   },
   ko: {
     nav_overview: "전체 성능", nav_wrong: "오답 분석", nav_tasks: "전체 과제", nav_eb: "탐지 실험 (E-B)", nav_vs: "vs {x}",
@@ -85,6 +91,12 @@ const T = {
     eb_title: "벤더 커널에 해당되는 CVE 찾기 (E-B)",
     eb_running: "진행 중: 벤더 커널 7개 × CVE 1000개. 다른 도구들의 스캔은 끝났고, 다음은 Portwright 스캔이에요. 채점이 끝나면 여기에 결과가 나와요.",
     load_err: "데이터를 불러오지 못했어요: ",
+    eb_prelim: "예비 결과: git 기반 오라클이 스스로 판정한 항목만 채점했고, 나머지는 라벨 작업을 기다려요. 본 적 없는 커널: {trees}.",
+    eb_about: "각 도구는 벤더 커널 하나와 CVE 1000개를 받아, CVE마다 그 커널이 영향을 받는지(수정 누락), 이미 고쳐졌는지, 해당 없는지 답해야 해요. 영향을 받는 CVE를 \"해당 없음\"으로 놓치는 것이 가장 비싼 실패예요.",
+    eb_cap_recall: "재현율: 영향받는 CVE를 찾은 비율 (%)", eb_cap_fa: "잘못된 \"영향 있음\" (%)",
+    eb_th_sys: "도구", eb_th_rec: "재현율 ↑", eb_th_prec: "정밀도 ↑", eb_th_fn: "\"해당 없음\"으로 놓침 ↓", eb_th_fa: "잘못된 영향 있음 ↓", eb_th_unk: "모름 ↓",
+    eb_pw_pending: "Portwright: 스캔 진행 중",
+    eb_notrun: "모든 커널에서 돌리지 못함",
   },
 };
 
@@ -95,7 +107,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const pct = (a, b) => (b ? (100 * a / b).toFixed(1) + " %" : "–");
 const pval = (p) => (p < 0.001 ? p.toExponential(0) : p.toFixed(3));
 const sysName = (k) => t("sys_" + k);
-const sysColor = (k) => SYS.find((s) => s.key === k).color;
+const sysColor = (k) => (SYS.find((s) => s.key === k) || {}).color;
 
 async function load(name) {
   const r = await fetch("data/" + name, { cache: "no-store" });
@@ -115,7 +127,8 @@ function tip(el, html) {
 // Horizontal bars. groups: [{label, bars: [{sys, v, text, tipHtml}]}]; one bar per group = simple chart.
 function hbars(host, groups, max) {
   const ns = "http://www.w3.org/2000/svg";
-  const W = 420, barH = 18, gap = 2, groupGap = 14, left = 150, right = 56;
+  const longest = Math.max(...groups.map((g) => [...g.label].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? 12 : 6.6), 0)));
+  const left = Math.max(110, Math.min(260, Math.ceil(longest) + 16)), W = left + 290, barH = 18, gap = 2, groupGap = 14, right = 56;
   const nb = groups[0].bars.length;
   const gh = nb * barH + (nb - 1) * gap;
   const H = groups.length * gh + (groups.length - 1) * groupGap + 8;
@@ -136,12 +149,12 @@ function hbars(host, groups, max) {
       const y = y0 + bi * (barH + gap), w = x(b.v);
       if (w > 0) {
         const r = Math.min(4, w);
-        mk("path", { d: `M${left},${y} h${w - r} a${r},${r} 0 0 1 ${r},${r} v${barH - 2 * r} a${r},${r} 0 0 1 ${-r},${r} h${-(w - r)} z`, fill: sysColor(b.sys) });
+        mk("path", { d: `M${left},${y} h${w - r} a${r},${r} 0 0 1 ${r},${r} v${barH - 2 * r} a${r},${r} 0 0 1 ${-r},${r} h${-(w - r)} z`, fill: b.color || sysColor(b.sys) });
       }
       mk("text", { x: left + w + 6, y: y + barH / 2 + 4, class: "val" }, b.text ?? b.v);
       const hit = mk("rect", { x: left, y: y - 1, width: W - left, height: barH + 2, fill: "transparent" });
       tip(hit, b.tipHtml);
-      aria.push(`${g.label} ${sysName(b.sys)}: ${b.text ?? b.v}`);
+      aria.push(`${g.label} ${b.sys === "_" ? "" : sysName(b.sys)}: ${b.text ?? b.v}`);
     });
   });
   mk("line", { x1: left, x2: left, y1: 0, y2: H, stroke: "var(--axis)", "stroke-width": 1 });
@@ -246,8 +259,37 @@ function render() {
   fset.value = sv; fout.value = ov;
   renderTasks();
 
-  const eb = meta.experiments.eb;
-  $("ebnote").textContent = eb.status === "done" ? (lang === "ko" ? eb.note_ko || eb.note : eb.note) : t("eb_running");
+  renderEB();
+}
+
+function renderEB() {
+  const eb = D.eb;
+  if (!eb) { $("ebnote").textContent = t("eb_running"); $("ebbody").innerHTML = ""; return; }
+  const P = eb.pooled.held_out, names = eb.names;
+  $("ebnote").innerHTML = esc(t("eb_about")) + "<br>" + esc(t("eb_prelim", { trees: P.trees.join(", ") })) +
+    (P.systems.PW ? "" : "<br><b>" + esc(t("eb_pw_pending")) + "</b>");
+  const ran = Object.keys(P.systems).filter((k) => P.systems[k]);
+  const col = (k) => (k === "PW" ? "var(--series-1)" : "var(--neutral)");
+  const pc = (v) => (v == null ? "–" : (100 * v).toFixed(1));
+  const ci = (c) => (Array.isArray(c) ? ` (95 % CI ${pc(c[0])}–${pc(c[1])})` : "");
+  const mkTip = (k) => { const m = P.systems[k];
+    return `<b>${esc(names[k])}</b><br>${esc(t("eb_th_rec"))} ${pc(m.M1_recall)}${ci(m.M1_ci)}<br>${esc(t("eb_th_prec"))} ${pc(m.M2_precision)}${ci(m.M2_ci)}<br>${esc(t("eb_th_fa"))} ${pc(m.M4_false_affected)}`; };
+  const order = ran.slice().sort((a, b) => (a === "PW" ? -1 : b === "PW" ? 1 : (P.systems[b].M1_recall ?? 0) - (P.systems[a].M1_recall ?? 0)));
+  const bars = (host, f) => hbars2(host, order.map((k) => ({ label: names[k], color: col(k), v: (P.systems[k][f] ?? 0) * 100, text: pc(P.systems[k][f]), tipHtml: mkTip(k) })), 100);
+  $("ebbody").innerHTML = `<div class="charts"><figure class="chart"><figcaption>${esc(t("eb_cap_recall"))}</figcaption><div id="eb-rec"></div></figure>
+    <figure class="chart"><figcaption>${esc(t("eb_cap_fa"))}</figcaption><div id="eb-fa"></div></figure></div>
+    <div class="scroll-x"><table class="summary"><tr><th>${esc(t("eb_th_sys"))}</th><th class="n">${esc(t("eb_th_rec"))}</th><th class="n">${esc(t("eb_th_prec"))}</th>
+    <th class="n">${esc(t("eb_th_fn"))}</th><th class="n">${esc(t("eb_th_fa"))}</th><th class="n">${esc(t("eb_th_unk"))}</th></tr>` +
+    Object.keys(P.systems).map((k) => { const m = P.systems[k];
+      if (!m) return `<tr><td>${esc(names[k])}</td><td colspan="5" class="muted">${esc(k === "PW" ? t("eb_pw_pending") : t("eb_notrun"))}</td></tr>`;
+      return `<tr${k === "PW" ? ' class="hl"' : ""}><td>${esc(names[k])}</td><td class="n">${pc(m.M1_recall)}</td><td class="n">${pc(m.M2_precision)}</td><td class="n">${m.M3_false_N}</td><td class="n">${pc(m.M4_false_affected)}</td><td class="n">${pc(m.M5_unknown)}</td></tr>`; }).join("") + `</table></div>`;
+  bars($("eb-rec"), "M1_recall");
+  bars($("eb-fa"), "M4_false_affected");
+}
+
+// single-series bars with per-row colour (one highlighted entity, the rest neutral)
+function hbars2(host, rows, max) {
+  hbars(host, rows.map((r) => ({ label: r.label, bars: [{ sys: "_", v: r.v, text: r.text, tipHtml: r.tipHtml, color: r.color }] })), max);
 }
 
 function renderTasks() {
@@ -277,6 +319,6 @@ function binom2(k, n) {
 document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("pw-lang", lang); render(); }));
 for (const id of ["f-set", "f-out", "f-q"]) document.getElementById(id).addEventListener("input", () => D && renderTasks());
 
-Promise.all([load("ea-summary.json"), ...SETS.map((k) => load(`ea-${k}.json`)), load("meta.json")])
-  .then(([summary, s2, s5, s3, meta]) => { D = { summary, tasks: { s2, s5, s3 }, meta }; render(); })
+Promise.all([load("ea-summary.json"), ...SETS.map((k) => load(`ea-${k}.json`)), load("meta.json"), load("eb-summary.json").catch(() => null)])
+  .then(([summary, s2, s5, s3, meta, eb]) => { D = { summary, tasks: { s2, s5, s3 }, meta, eb }; render(); })
   .catch((e) => { document.querySelector("header").insertAdjacentHTML("beforeend", `<p class="bad">${esc(t("load_err") + e.message)}</p>`); });
