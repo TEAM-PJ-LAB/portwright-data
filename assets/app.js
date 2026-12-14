@@ -50,6 +50,7 @@ const T = {
     eb_about: "Each tool gets a vendor kernel tree and 1000 sampled CVEs and must say, for each, whether the tree is affected (fix missing), fixed, or not affected. A missed affected CVE (false \"not affected\") is the expensive failure.",
     eb_cap_recall: "Recall: affected CVEs found (%)", eb_cap_fa: "False \"affected\" (%)",
     eb_th_sys: "Tool", eb_th_rec: "Recall ↑", eb_th_prec: "Precision ↑", eb_th_fn: "Missed as \"not affected\" ↓", eb_th_fa: "False affected ↓", eb_th_unk: "Unknown ↓",
+    eb_pw_why: "Portwright loses this experiment. Of its 1,714 false \"affected\" calls (of 3,935 units whose fix is present or that are not affected), 1,506 are CVEs its own VEX calls not_affected (code the defconfig does not compile): the scan still ports the fix, the port verifies, and the registered mapping counts a verified port as \"affected\". On rpi-6.12, 287 fixes could not be placed in a stale stable clone, which lowers recall. Both are engine/setup gaps, worked on with development data only; this run is not re-run.",
     eb_pw_pending: "Portwright: scan running",
     eb_notrun: "not run on every tree",
   },
@@ -95,6 +96,7 @@ const T = {
     eb_about: "각 도구는 벤더 커널 하나와 CVE 1000개를 받아, CVE마다 그 커널이 영향을 받는지(수정 누락), 이미 고쳐졌는지, 해당 없는지 답해야 해요. 영향을 받는 CVE를 \"해당 없음\"으로 놓치는 것이 가장 비싼 실패예요.",
     eb_cap_recall: "재현율: 영향받는 CVE를 찾은 비율 (%)", eb_cap_fa: "잘못된 \"영향 있음\" (%)",
     eb_th_sys: "도구", eb_th_rec: "재현율 ↑", eb_th_prec: "정밀도 ↑", eb_th_fn: "\"해당 없음\"으로 놓침 ↓", eb_th_fa: "잘못된 영향 있음 ↓", eb_th_unk: "모름 ↓",
+    eb_pw_why: "이 실험에서는 Portwright가 졌어요. \"영향 있음\" 오탐 1,714건(수정이 이미 있거나 영향 없는 3,935건 중) 가운데 1,506건은 Portwright 자신의 VEX가 not_affected라고 적은 CVE예요(defconfig가 컴파일하지 않는 코드). 스캔이 그래도 수정을 포팅하고 검증까지 통과하는데, 사전 등록한 규칙은 검증된 포팅을 \"영향 있음\"으로 세요. rpi-6.12에서는 stable 클론이 오래돼 수정 287건을 찾지 못해 재현율이 낮아요. 둘 다 엔진/설정의 빈틈이고 개발 데이터에서만 고치며, 이 실험은 다시 돌리지 않아요.",
     eb_pw_pending: "Portwright: 스캔 진행 중",
     eb_notrun: "모든 커널에서 돌리지 못함",
   },
@@ -267,7 +269,7 @@ function renderEB() {
   if (!eb) { $("ebnote").textContent = t("eb_running"); $("ebbody").innerHTML = ""; return; }
   const P = eb.pooled.held_out, names = eb.names;
   $("ebnote").innerHTML = esc(t("eb_about")) + "<br>" + esc(t("eb_prelim", { trees: P.trees.join(", ") })) +
-    (P.systems.PW ? "" : "<br><b>" + esc(t("eb_pw_pending")) + "</b>");
+    (P.systems.PW ? "<br><b>" + esc(t("eb_pw_why")) + "</b>" : "<br><b>" + esc(t("eb_pw_pending")) + "</b>");
   const ran = Object.keys(P.systems).filter((k) => P.systems[k]);
   const col = (k) => (k === "PW" ? "var(--series-1)" : "var(--neutral)");
   const pc = (v) => (v == null ? "–" : (100 * v).toFixed(1));

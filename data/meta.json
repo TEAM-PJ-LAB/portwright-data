@@ -1,9 +1,19 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "engine_at_run": "73eebb0 (pre 0.101.2)",
  "engine_now": "0.102.2",
  "experiments": {
-  "ea": {"status": "done", "sets": ["s2", "s5", "s3"]},
-  "eb": {"status": "running", "note": "7 vendor trees x 1000 CVEs; oracle step on the last tree, Portwright scan next"}
+  "ea": {
+   "status": "done",
+   "sets": [
+    "s2",
+    "s5",
+    "s3"
+   ]
+  },
+  "eb": {
+   "status": "done (auto-scored)",
+   "note": "7 vendor trees x 1000 CVEs; finished 2026-12-14; auto-scored units only, AI labelling + human spot-check pending"
+  }
  }
 }
