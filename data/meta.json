@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-20",
  "engine_at_run": "73eebb0 (pre 0.101.2)",
- "engine_now": "0.102.2",
+ "engine_now": "0.105.0",
  "experiments": {
   "ea": {
    "status": "done",
@@ -14,6 +14,14 @@
   "eb": {
    "status": "done (auto-scored)",
    "note": "7 vendor trees x 1000 CVEs; finished 2026-12-14; auto-scored units only, AI labelling + human spot-check pending"
+  },
+  "eb_sdk": {
+   "status": "done (auto-scored)",
+   "note": "6 router SDK kernels x 1000 CVEs (run sdk1-20261215, engine 0.103.0); finished 2026-12-16; corrected oracle (D5, D6) rescored 2026-12-18; auto-scored units only, AI labelling + human spot-check pending"
+  },
+  "eb_eol": {
+   "status": "registered",
+   "note": "5 EOL vendor kernels (4.9/4.14) from SoC vendors never used in development x 1000 CVEs (run eol1, engine 0.105.0); registered 2026-12-18 before any tool read the trees; dry run 2026-12-20"
   }
  }
 }

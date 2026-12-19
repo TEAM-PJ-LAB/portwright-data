@@ -50,9 +50,13 @@ const T = {
     eb_about: "Each tool gets a vendor kernel tree and 1000 sampled CVEs and must say, for each, whether the tree is affected (fix missing), fixed, or not affected. A missed affected CVE (false \"not affected\") is the expensive failure.",
     eb_cap_recall: "Recall: affected CVEs found (%)", eb_cap_fa: "False \"affected\" (%)",
     eb_th_sys: "Tool", eb_th_rec: "Recall ↑", eb_th_prec: "Precision ↑", eb_th_fn: "Missed as \"not affected\" ↓", eb_th_fa: "False affected ↓", eb_th_unk: "Unknown ↓",
-    eb_pw_why: "Portwright loses this experiment. Of its 1,714 false \"affected\" calls (of 3,935 units whose fix is present or that are not affected), 1,506 are CVEs its own VEX calls not_affected (code the defconfig does not compile): the scan still ports the fix, the port verifies, and the registered mapping counts a verified port as \"affected\". On rpi-6.12, 287 fixes could not be placed in a stale stable clone, which lowers recall. Both are engine/setup gaps, worked on with development data only; this run is not re-run.",
+    eb_pw_why: "Portwright loses this experiment. Of its 1,714 false \"affected\" calls (of 3,935 units whose fix is present or that are not affected), 1,506 are CVEs its own VEX calls not_affected (code the defconfig does not compile): the scan still ports the fix, the port verifies, and the registered mapping counts a verified port as \"affected\". On rpi-6.12, 287 fixes could not be placed in a stale stable clone, which lowers recall. Both are engine/setup gaps, worked on with development data only; this run is not re-run. A later oracle correction (D6, renamed files) moves Portwright and the version-based tools by at most 0.5 point; the table shows the first scoring.",
     eb_pw_pending: "Portwright: scan running",
     eb_notrun: "not run on every tree",
+    nav_ebs: "Router SDKs (E-B)",
+    ebs_title: "Finding which CVEs affect a router SDK kernel (E-B, SDK set)",
+    ebs_about: "The same test on 6 router SDK kernels (4.4 to 5.15, arm64/arm/mips) from vendor GPL releases, 1000 CVEs each. Portwright's answer is its tree-status.json (engine 0.103.0, registered before the run). The table uses the corrected oracle (D5: the Makefile version is the base of a one-commit tree; D6: files renamed since the series release count under their old paths). Tool outputs are unchanged; every tool was rescored.",
+    ebs_pw_why: "Portwright loses this experiment: it called 339 missing fixes \"not affected\" (sbom-cve-check: 36). Every one is on a 4.4 or 4.19 tree. Cause (found afterwards on development trees that are in no test set): before 5.3 the kernel's top Makefile lists its directories as vmlinux-dirs, and the engine read only the newer name build-dirs, so it answered \"not compiled\" for every file. On the 5.4 and 5.15 trees it had no such miss. One tree's scan failed at its first build (a vendor -Werror), so all its CVEs count as unknown. Engine 0.105.0 fixes both; this run is not re-run. The fixed engine is tested on a new held-out set of 5 EOL vendor kernels (4.9/4.14), registered before any tool read them.",
   },
   ko: {
     nav_overview: "전체 성능", nav_wrong: "오답 분석", nav_tasks: "전체 과제", nav_eb: "탐지 실험 (E-B)", nav_vs: "vs {x}",
@@ -96,7 +100,11 @@ const T = {
     eb_about: "각 도구는 벤더 커널 하나와 CVE 1000개를 받아, CVE마다 그 커널이 영향을 받는지(수정 누락), 이미 고쳐졌는지, 해당 없는지 답해야 해요. 영향을 받는 CVE를 \"해당 없음\"으로 놓치는 것이 가장 비싼 실패예요.",
     eb_cap_recall: "재현율: 영향받는 CVE를 찾은 비율 (%)", eb_cap_fa: "잘못된 \"영향 있음\" (%)",
     eb_th_sys: "도구", eb_th_rec: "재현율 ↑", eb_th_prec: "정밀도 ↑", eb_th_fn: "\"해당 없음\"으로 놓침 ↓", eb_th_fa: "잘못된 영향 있음 ↓", eb_th_unk: "모름 ↓",
-    eb_pw_why: "이 실험에서는 Portwright가 졌어요. \"영향 있음\" 오탐 1,714건(수정이 이미 있거나 영향 없는 3,935건 중) 가운데 1,506건은 Portwright 자신의 VEX가 not_affected라고 적은 CVE예요(defconfig가 컴파일하지 않는 코드). 스캔이 그래도 수정을 포팅하고 검증까지 통과하는데, 사전 등록한 규칙은 검증된 포팅을 \"영향 있음\"으로 세요. rpi-6.12에서는 stable 클론이 오래돼 수정 287건을 찾지 못해 재현율이 낮아요. 둘 다 엔진/설정의 빈틈이고 개발 데이터에서만 고치며, 이 실험은 다시 돌리지 않아요.",
+    eb_pw_why: "이 실험에서는 Portwright가 졌어요. \"영향 있음\" 오탐 1,714건(수정이 이미 있거나 영향 없는 3,935건 중) 가운데 1,506건은 Portwright 자신의 VEX가 not_affected라고 적은 CVE예요(defconfig가 컴파일하지 않는 코드). 스캔이 그래도 수정을 포팅하고 검증까지 통과하는데, 사전 등록한 규칙은 검증된 포팅을 \"영향 있음\"으로 세요. rpi-6.12에서는 stable 클론이 오래돼 수정 287건을 찾지 못해 재현율이 낮아요. 둘 다 엔진/설정의 빈틈이고 개발 데이터에서만 고치며, 이 실험은 다시 돌리지 않아요. 나중에 고친 정답 판정(D6, 이름이 바뀐 파일)으로는 Portwright와 버전 기반 도구의 점수가 최대 0.5점 움직여요. 표는 처음 채점한 값이에요.",
+    nav_ebs: "라우터 SDK (E-B)",
+    ebs_title: "라우터 SDK 커널에 해당되는 CVE 찾기 (E-B, SDK 세트)",
+    ebs_about: "같은 시험을 벤더 GPL 배포본에서 가져온 라우터 SDK 커널 6개(4.4~5.15, arm64/arm/mips)에 CVE 1000개씩으로 했어요. Portwright의 답은 tree-status.json이에요(엔진 0.103.0, 실험 전에 등록). 표는 고친 정답 판정기로 매긴 점수예요(D5: 커밋이 하나뿐인 트리는 Makefile 버전을 기준으로 삼음, D6: 시리즈 릴리스 뒤 이름이 바뀐 파일은 옛 경로로 셈). 도구 출력은 그대로이고 모든 도구를 다시 채점했어요.",
+    ebs_pw_why: "이 실험에서는 Portwright가 졌어요. 수정이 빠진 CVE 339개를 \"영향 없음\"으로 놓쳤어요(sbom-cve-check는 36개). 모두 4.4나 4.19 트리예요. 원인은 나중에 시험 세트에 없는 개발용 트리에서 찾았어요. 5.3 이전 커널의 최상위 Makefile은 디렉터리 목록을 vmlinux-dirs라고 부르는데, 엔진은 새 이름 build-dirs만 읽어서 모든 파일을 \"컴파일 안 됨\"으로 답했어요. 5.4·5.15 트리에서는 이런 누락이 없었어요. 한 트리는 첫 빌드에서 스캔이 실패해서(벤더의 -Werror) 그 트리의 CVE는 모두 \"모름\"으로 셌어요. 엔진 0.105.0이 둘 다 고쳤지만 이 실험은 다시 돌리지 않아요. 고친 엔진은 아무 도구도 읽기 전에 등록한 새 held-out 세트(EOL 벤더 커널 5개, 4.9/4.14)에서 시험해요.",
     eb_pw_pending: "Portwright: 스캔 진행 중",
     eb_notrun: "모든 커널에서 돌리지 못함",
   },
@@ -265,11 +273,17 @@ function render() {
 }
 
 function renderEB() {
-  const eb = D.eb;
-  if (!eb) { $("ebnote").textContent = t("eb_running"); $("ebbody").innerHTML = ""; return; }
+  renderEBRun(D.eb, "eb", "eb_about", "eb_pw_why");
+  if (D.ebs) renderEBRun(D.ebs, "ebs", "ebs_about", "ebs_pw_why");
+  $("ebs").hidden = !D.ebs;
+  $("nav-ebs").hidden = !D.ebs;
+}
+
+function renderEBRun(eb, id, aboutKey, whyKey) {
+  if (!eb) { $(id + "note").textContent = t("eb_running"); $(id + "body").innerHTML = ""; return; }
   const P = eb.pooled.held_out, names = eb.names;
-  $("ebnote").innerHTML = esc(t("eb_about")) + "<br>" + esc(t("eb_prelim", { trees: P.trees.join(", ") })) +
-    (P.systems.PW ? "<br><b>" + esc(t("eb_pw_why")) + "</b>" : "<br><b>" + esc(t("eb_pw_pending")) + "</b>");
+  $(id + "note").innerHTML = esc(t(aboutKey)) + "<br>" + esc(t("eb_prelim", { trees: P.trees.join(", ") })) +
+    (P.systems.PW ? "<br><b>" + esc(t(whyKey)) + "</b>" : "<br><b>" + esc(t("eb_pw_pending")) + "</b>");
   const ran = Object.keys(P.systems).filter((k) => P.systems[k]);
   const col = (k) => (k === "PW" ? "var(--series-1)" : "var(--neutral)");
   const pc = (v) => (v == null ? "–" : (100 * v).toFixed(1));
@@ -278,15 +292,15 @@ function renderEB() {
     return `<b>${esc(names[k])}</b><br>${esc(t("eb_th_rec"))} ${pc(m.M1_recall)}${ci(m.M1_ci)}<br>${esc(t("eb_th_prec"))} ${pc(m.M2_precision)}${ci(m.M2_ci)}<br>${esc(t("eb_th_fa"))} ${pc(m.M4_false_affected)}`; };
   const order = ran.slice().sort((a, b) => (a === "PW" ? -1 : b === "PW" ? 1 : (P.systems[b].M1_recall ?? 0) - (P.systems[a].M1_recall ?? 0)));
   const bars = (host, f) => hbars2(host, order.map((k) => ({ label: names[k], color: col(k), v: (P.systems[k][f] ?? 0) * 100, text: pc(P.systems[k][f]), tipHtml: mkTip(k) })), 100);
-  $("ebbody").innerHTML = `<div class="charts"><figure class="chart"><figcaption>${esc(t("eb_cap_recall"))}</figcaption><div id="eb-rec"></div></figure>
-    <figure class="chart"><figcaption>${esc(t("eb_cap_fa"))}</figcaption><div id="eb-fa"></div></figure></div>
+  $(id + "body").innerHTML = `<div class="charts"><figure class="chart"><figcaption>${esc(t("eb_cap_recall"))}</figcaption><div id="${id}-rec"></div></figure>
+    <figure class="chart"><figcaption>${esc(t("eb_cap_fa"))}</figcaption><div id="${id}-fa"></div></figure></div>
     <div class="scroll-x"><table class="summary"><tr><th>${esc(t("eb_th_sys"))}</th><th class="n">${esc(t("eb_th_rec"))}</th><th class="n">${esc(t("eb_th_prec"))}</th>
     <th class="n">${esc(t("eb_th_fn"))}</th><th class="n">${esc(t("eb_th_fa"))}</th><th class="n">${esc(t("eb_th_unk"))}</th></tr>` +
     Object.keys(P.systems).map((k) => { const m = P.systems[k];
       if (!m) return `<tr><td>${esc(names[k])}</td><td colspan="5" class="muted">${esc(k === "PW" ? t("eb_pw_pending") : t("eb_notrun"))}</td></tr>`;
       return `<tr${k === "PW" ? ' class="hl"' : ""}><td>${esc(names[k])}</td><td class="n">${pc(m.M1_recall)}</td><td class="n">${pc(m.M2_precision)}</td><td class="n">${m.M3_false_N}</td><td class="n">${pc(m.M4_false_affected)}</td><td class="n">${pc(m.M5_unknown)}</td></tr>`; }).join("") + `</table></div>`;
-  bars($("eb-rec"), "M1_recall");
-  bars($("eb-fa"), "M4_false_affected");
+  bars($(id + "-rec"), "M1_recall");
+  bars($(id + "-fa"), "M4_false_affected");
 }
 
 // single-series bars with per-row colour (one highlighted entity, the rest neutral)
@@ -321,6 +335,6 @@ function binom2(k, n) {
 document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("pw-lang", lang); render(); }));
 for (const id of ["f-set", "f-out", "f-q"]) document.getElementById(id).addEventListener("input", () => D && renderTasks());
 
-Promise.all([load("ea-summary.json"), ...SETS.map((k) => load(`ea-${k}.json`)), load("meta.json"), load("eb-summary.json").catch(() => null)])
-  .then(([summary, s2, s5, s3, meta, eb]) => { D = { summary, tasks: { s2, s5, s3 }, meta, eb }; render(); })
+Promise.all([load("ea-summary.json"), ...SETS.map((k) => load(`ea-${k}.json`)), load("meta.json"), load("eb-summary.json").catch(() => null), load("eb-sdk-summary.json").catch(() => null)])
+  .then(([summary, s2, s5, s3, meta, eb, ebs]) => { D = { summary, tasks: { s2, s5, s3 }, meta, eb, ebs }; render(); })
   .catch((e) => { document.querySelector("header").insertAdjacentHTML("beforeend", `<p class="bad">${esc(t("load_err") + e.message)}</p>`); });
