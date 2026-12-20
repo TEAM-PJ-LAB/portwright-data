@@ -17,11 +17,11 @@
   },
   "eb_sdk": {
    "status": "done (auto-scored)",
-   "note": "6 router SDK kernels x 1000 CVEs (run sdk1-20261215, engine 0.103.0); finished 2026-12-16; corrected oracle (D5, D6) rescored 2026-12-18; auto-scored units only, AI labelling + human spot-check pending"
+   "note": "6 router SDK kernels x 1000 CVEs (run sdk1-20261215, engine 0.103.0); finished 2026-12-16; corrected oracle (D5, D6) rescored 2026-12-18; CIP report_affected rerun after a harness fix to its branch cache (D7) 2026-12-20; auto-scored units only, AI labelling + human spot-check pending"
   },
   "eb_eol": {
-   "status": "registered",
-   "note": "5 EOL vendor kernels (4.9/4.14) from SoC vendors never used in development x 1000 CVEs (run eol1, engine 0.105.0); registered 2026-12-18 before any tool read the trees; dry run 2026-12-20"
+   "status": "running",
+   "note": "5 EOL vendor kernels (4.9/4.14) from SoC vendors never used in development x 1000 CVEs (run eol1, engine 0.105.0); registered 2026-12-18 before any tool read the trees; dry run passed 2026-12-20 (one harness fix, amendment 2); main run started 2026-12-20"
   }
  }
 }
