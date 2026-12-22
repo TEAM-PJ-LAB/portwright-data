@@ -53,6 +53,10 @@ const T = {
     eb_pw_why: "Portwright loses this experiment. Of its 1,714 false \"affected\" calls (of 3,935 units whose fix is present or that are not affected), 1,506 are CVEs its own VEX calls not_affected (code the defconfig does not compile): the scan still ports the fix, the port verifies, and the registered mapping counts a verified port as \"affected\". On rpi-6.12, 287 fixes could not be placed in a stale stable clone, which lowers recall. Both are engine/setup gaps, worked on with development data only; this run is not re-run. A later oracle correction (D6, renamed files) moves Portwright and the version-based tools by at most 0.5 point; the table shows the first scoring.",
     eb_pw_pending: "Portwright: scan running",
     eb_notrun: "not run on every tree",
+    nav_ebe: "EOL kernels (E-B)",
+    ebe_title: "Finding which CVEs affect an end-of-life vendor kernel (E-B, EOL set)",
+    ebe_about: "The same test on 5 end-of-life vendor kernels (4.9/4.14: Amlogic, Allwinner, Samsung Exynos, Marvell, NVIDIA Tegra) from SoC vendors never used in development, 1000 CVEs each. Registered before any tool read the trees; Portwright engine 0.105.0 pinned, --no-llm, answer tree-status.json.",
+    ebe_pw_why: "Portwright misses the fewest fixes: 0 missing fixes called \"not affected\" (sbom-cve-check 66, Yocto and Grondig 69), with the highest recall (99.9 %). So it is safer than six tools, as registered; not than the four whose count is also 0. It loses precision, false affected and unknown to sbom-cve-check, Yocto and Grondig. Most of its false affected come from two trees where its own kernel configuration step failed (mkdir: Not a directory), so it could not tell which files are compiled and every unfixed CVE became affected (97.9 % and 98.7 % false affected there; 0.1-1.3 % on the other three). Recorded as found, not fixed on these trees and not re-run.",
     nav_ebs: "Router SDKs (E-B)",
     ebs_title: "Finding which CVEs affect a router SDK kernel (E-B, SDK set)",
     ebs_about: "The same test on 6 router SDK kernels (4.4 to 5.15, arm64/arm/mips) from vendor GPL releases, 1000 CVEs each. Portwright's answer is its tree-status.json (engine 0.103.0, registered before the run). The table uses the corrected oracle (D5: the Makefile version is the base of a one-commit tree; D6: files renamed since the series release count under their old paths). Tool outputs are unchanged; every tool was rescored. D7: CIP report_affected had failed on every tree because our setup (its branch list) lacked the older series; that one tool was rerun after the fix and its rows rescored (no ranking change).",
@@ -101,6 +105,10 @@ const T = {
     eb_cap_recall: "재현율: 영향받는 CVE를 찾은 비율 (%)", eb_cap_fa: "잘못된 \"영향 있음\" (%)",
     eb_th_sys: "도구", eb_th_rec: "재현율 ↑", eb_th_prec: "정밀도 ↑", eb_th_fn: "\"해당 없음\"으로 놓침 ↓", eb_th_fa: "잘못된 영향 있음 ↓", eb_th_unk: "모름 ↓",
     eb_pw_why: "이 실험에서는 Portwright가 졌어요. \"영향 있음\" 오탐 1,714건(수정이 이미 있거나 영향 없는 3,935건 중) 가운데 1,506건은 Portwright 자신의 VEX가 not_affected라고 적은 CVE예요(defconfig가 컴파일하지 않는 코드). 스캔이 그래도 수정을 포팅하고 검증까지 통과하는데, 사전 등록한 규칙은 검증된 포팅을 \"영향 있음\"으로 세요. rpi-6.12에서는 stable 클론이 오래돼 수정 287건을 찾지 못해 재현율이 낮아요. 둘 다 엔진/설정의 빈틈이고 개발 데이터에서만 고치며, 이 실험은 다시 돌리지 않아요. 나중에 고친 정답 판정(D6, 이름이 바뀐 파일)으로는 Portwright와 버전 기반 도구의 점수가 최대 0.5점 움직여요. 표는 처음 채점한 값이에요.",
+    nav_ebe: "EOL 커널 (E-B)",
+    ebe_title: "지원이 끝난 벤더 커널에 해당되는 CVE 찾기 (E-B, EOL 세트)",
+    ebe_about: "같은 시험을 개발에 한 번도 쓰지 않은 SoC 벤더의 지원 종료 커널 5개(4.9/4.14: Amlogic, Allwinner, 삼성 Exynos, Marvell, NVIDIA Tegra)에 CVE 1000개씩으로 했어요. 아무 도구도 트리를 읽기 전에 등록했고, Portwright는 엔진 0.105.0 고정, --no-llm, 답은 tree-status.json이에요.",
+    ebe_pw_why: "Portwright가 빠진 수정을 가장 적게 놓쳤어요. 수정이 빠졌는데 \"영향 없음\"이라고 한 CVE가 0개예요(sbom-cve-check 66개, Yocto·Grondig 69개). 재현율도 가장 높아요(99.9 %). 그래서 등록한 기준대로 도구 6개보다 안전해요. 이 수가 똑같이 0인 도구 4개보다는 아니에요. 정밀도, 잘못된 영향 있음, 모름에서는 sbom-cve-check·Yocto·Grondig에 졌어요. 잘못된 영향 있음은 대부분 두 트리에서 나왔는데, 그 트리에서 Portwright 자신의 커널 설정 단계가 실패해서(mkdir: Not a directory) 어떤 파일이 컴파일되는지 몰랐고, 수정이 없는 CVE가 모두 영향 있음이 됐어요(그 두 트리 97.9 %, 98.7 %; 나머지 세 트리 0.1~1.3 %). 발견한 대로 기록했고, 이 트리에서는 고치지도 다시 돌리지도 않아요.",
     nav_ebs: "라우터 SDK (E-B)",
     ebs_title: "라우터 SDK 커널에 해당되는 CVE 찾기 (E-B, SDK 세트)",
     ebs_about: "같은 시험을 벤더 GPL 배포본에서 가져온 라우터 SDK 커널 6개(4.4~5.15, arm64/arm/mips)에 CVE 1000개씩으로 했어요. Portwright의 답은 tree-status.json이에요(엔진 0.103.0, 실험 전에 등록). 표는 고친 정답 판정기로 매긴 점수예요(D5: 커밋이 하나뿐인 트리는 Makefile 버전을 기준으로 삼음, D6: 시리즈 릴리스 뒤 이름이 바뀐 파일은 옛 경로로 셈). 도구 출력은 그대로이고 모든 도구를 다시 채점했어요. D7: CIP report_affected는 우리 쪽 설정(브랜치 목록)에 옛 시리즈가 빠져서 모든 트리에서 실패했어요. 설정을 고친 뒤 이 도구만 다시 돌려 다시 채점했어요(순위 변화 없음).",
@@ -277,6 +285,9 @@ function renderEB() {
   if (D.ebs) renderEBRun(D.ebs, "ebs", "ebs_about", "ebs_pw_why");
   $("ebs").hidden = !D.ebs;
   $("nav-ebs").hidden = !D.ebs;
+  if (D.ebe) renderEBRun(D.ebe, "ebe", "ebe_about", "ebe_pw_why");
+  $("ebe").hidden = !D.ebe;
+  $("nav-ebe").hidden = !D.ebe;
 }
 
 function renderEBRun(eb, id, aboutKey, whyKey) {
@@ -335,6 +346,6 @@ function binom2(k, n) {
 document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("pw-lang", lang); render(); }));
 for (const id of ["f-set", "f-out", "f-q"]) document.getElementById(id).addEventListener("input", () => D && renderTasks());
 
-Promise.all([load("ea-summary.json"), ...SETS.map((k) => load(`ea-${k}.json`)), load("meta.json"), load("eb-summary.json").catch(() => null), load("eb-sdk-summary.json").catch(() => null)])
-  .then(([summary, s2, s5, s3, meta, eb, ebs]) => { D = { summary, tasks: { s2, s5, s3 }, meta, eb, ebs }; render(); })
+Promise.all([load("ea-summary.json"), ...SETS.map((k) => load(`ea-${k}.json`)), load("meta.json"), load("eb-summary.json").catch(() => null), load("eb-sdk-summary.json").catch(() => null), load("eb-eol-summary.json").catch(() => null)])
+  .then(([summary, s2, s5, s3, meta, eb, ebs, ebe]) => { D = { summary, tasks: { s2, s5, s3 }, meta, eb, ebs, ebe }; render(); })
   .catch((e) => { document.querySelector("header").insertAdjacentHTML("beforeend", `<p class="bad">${esc(t("load_err") + e.message)}</p>`); });

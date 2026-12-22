@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-22",
  "engine_at_run": "73eebb0 (pre 0.101.2)",
  "engine_now": "0.105.0",
  "experiments": {
@@ -20,8 +20,8 @@
    "note": "6 router SDK kernels x 1000 CVEs (run sdk1-20261215, engine 0.103.0); finished 2026-12-16; corrected oracle (D5, D6) rescored 2026-12-18; CIP report_affected rerun after a harness fix to its branch cache (D7) 2026-12-20; auto-scored units only, AI labelling + human spot-check pending"
   },
   "eb_eol": {
-   "status": "running",
-   "note": "5 EOL vendor kernels (4.9/4.14) from SoC vendors never used in development x 1000 CVEs (run eol1, engine 0.105.0); registered 2026-12-18 before any tool read the trees; dry run passed 2026-12-20 (one harness fix, amendment 2); main run started 2026-12-20"
+   "status": "done (auto-scored)",
+   "note": "5 EOL vendor kernels (4.9/4.14) from SoC vendors never used in development x 1000 CVEs (run eol1-20261220, engine 0.105.0); registered 2026-12-18; finished 2026-12-22; deviation 6: the engine's kernel configuration step failed on E-AM49 and E-MV414 (not re-run); auto-scored units only, AI labelling + human spot-check pending"
   }
  }
 }
