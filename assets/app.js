@@ -54,6 +54,10 @@ const T = {
     eb_pw_pending: "Portwright: scan running",
     eb_notrun: "not run on every tree",
     nav_ebe: "EOL kernels (E-B)",
+    nav_eb2: "EOL kernels 2 (E-B)",
+    eb2_title: "Finding which CVEs affect an end-of-life vendor kernel (E-B, second EOL set)",
+    eb2_about: "The same test on 6 more end-of-life vendor kernels (4.19 to 5.10: Intel x86 IoT, ASPEED BMC, Phytium, Ampere Altra, HiSilicon IP camera, Nuvoton) from SoC vendors never used in development, 1000 CVEs each. Registered on 2026-12-23 before any tool read the trees; Portwright engine 0.107.0 pinned (the precision fix made on development data after the first EOL set), --no-llm, answer tree-status.json.",
+    eb2_pw_why: "The precision fix worked but did not win. Portwright's precision rose to 97.5 % (first EOL set: 55.0 %) and unknown is 2.9 %. It loses narrowly to sbom-cve-check, Yocto and Grondig (precision 99.9 %, unknown 0 %). It called 26 missing fixes \"not affected\", against 53 to 55 for those three, but not 0, so the registered hypothesis (no worse than every tool) is not supported, and neither is \"better than engine 0.105.0\" (24 on the same trees). It beats vex-kernel-checker and LICC on every metric and CIP kernel-cve-triage on precision. The 26 misses are analysed on development trees only; this set is not re-run.",
     ebe_title: "Finding which CVEs affect an end-of-life vendor kernel (E-B, EOL set)",
     ebe_about: "The same test on 5 end-of-life vendor kernels (4.9/4.14: Amlogic, Allwinner, Samsung Exynos, Marvell, NVIDIA Tegra) from SoC vendors never used in development, 1000 CVEs each. Registered before any tool read the trees; Portwright engine 0.105.0 pinned, --no-llm, answer tree-status.json.",
     ebe_pw_why: "Portwright misses the fewest fixes: 0 missing fixes called \"not affected\" (sbom-cve-check 66, Yocto and Grondig 69), with the highest recall (99.9 %). So it is safer than six tools, as registered; not than the four whose count is also 0. It loses precision, false affected and unknown to sbom-cve-check, Yocto and Grondig. Most of its false affected come from two trees where its own kernel build preparation failed in its git worktree (one vendor Makefile creates .git/hooks, which fails where .git is a file; on the other the old kernel's host dtc does not link with GCC 13), so it could not tell which files are compiled and every unfixed CVE became affected (97.9 % and 98.7 % false affected there; 0.1-1.3 % on the other three). Recorded as found, not fixed on these trees and not re-run.",
@@ -106,6 +110,10 @@ const T = {
     eb_th_sys: "도구", eb_th_rec: "재현율 ↑", eb_th_prec: "정밀도 ↑", eb_th_fn: "\"해당 없음\"으로 놓침 ↓", eb_th_fa: "잘못된 영향 있음 ↓", eb_th_unk: "모름 ↓",
     eb_pw_why: "이 실험에서는 Portwright가 졌어요. \"영향 있음\" 오탐 1,714건(수정이 이미 있거나 영향 없는 3,935건 중) 가운데 1,506건은 Portwright 자신의 VEX가 not_affected라고 적은 CVE예요(defconfig가 컴파일하지 않는 코드). 스캔이 그래도 수정을 포팅하고 검증까지 통과하는데, 사전 등록한 규칙은 검증된 포팅을 \"영향 있음\"으로 세요. rpi-6.12에서는 stable 클론이 오래돼 수정 287건을 찾지 못해 재현율이 낮아요. 둘 다 엔진/설정의 빈틈이고 개발 데이터에서만 고치며, 이 실험은 다시 돌리지 않아요. 나중에 고친 정답 판정(D6, 이름이 바뀐 파일)으로는 Portwright와 버전 기반 도구의 점수가 최대 0.5점 움직여요. 표는 처음 채점한 값이에요.",
     nav_ebe: "EOL 커널 (E-B)",
+    nav_eb2: "EOL 커널 2 (E-B)",
+    eb2_title: "지원이 끝난 벤더 커널에 해당되는 CVE 찾기 (E-B, 두 번째 EOL 세트)",
+    eb2_about: "같은 시험을 개발에 한 번도 쓰지 않은 SoC 벤더의 지원 종료 커널 6개(4.19~5.10: Intel x86 IoT, ASPEED BMC, Phytium, Ampere Altra, HiSilicon IP camera, Nuvoton)에 CVE 1000개씩으로 했어요. 2026-12-23, 아무 도구도 트리를 읽기 전에 등록했고, Portwright는 엔진 0.107.0 고정(첫 EOL 세트 뒤 개발 데이터에서 고친 정밀도 수정), --no-llm, 답은 tree-status.json이에요.",
+    eb2_pw_why: "정밀도 수정은 효과가 있었지만 이기지는 못했어요. 정밀도가 97.5 %로 올랐고(첫 EOL 세트 55.0 %) 모름은 2.9 %예요. sbom-cve-check·Yocto·Grondig(정밀도 99.9 %, 모름 0 %)에 근소하게 졌어요. 수정이 빠졌는데 \"영향 없음\"이라고 한 CVE는 26개로 그 세 도구(53~55개)의 절반이지만 0은 아니라서, 등록한 가설(모든 도구보다 나쁘지 않음)은 성립하지 않았고, \"엔진 0.105.0보다 낫다\"도 성립하지 않았어요(같은 트리에서 24개). vex-kernel-checker와 LICC보다는 모든 지표에서, CIP kernel-cve-triage보다는 정밀도에서 나아요. 26개는 개발용 트리에서만 분석하고 이 세트는 다시 돌리지 않아요.",
     ebe_title: "지원이 끝난 벤더 커널에 해당되는 CVE 찾기 (E-B, EOL 세트)",
     ebe_about: "같은 시험을 개발에 한 번도 쓰지 않은 SoC 벤더의 지원 종료 커널 5개(4.9/4.14: Amlogic, Allwinner, 삼성 Exynos, Marvell, NVIDIA Tegra)에 CVE 1000개씩으로 했어요. 아무 도구도 트리를 읽기 전에 등록했고, Portwright는 엔진 0.105.0 고정, --no-llm, 답은 tree-status.json이에요.",
     ebe_pw_why: "Portwright가 빠진 수정을 가장 적게 놓쳤어요. 수정이 빠졌는데 \"영향 없음\"이라고 한 CVE가 0개예요(sbom-cve-check 66개, Yocto·Grondig 69개). 재현율도 가장 높아요(99.9 %). 그래서 등록한 기준대로 도구 6개보다 안전해요. 이 수가 똑같이 0인 도구 4개보다는 아니에요. 정밀도, 잘못된 영향 있음, 모름에서는 sbom-cve-check·Yocto·Grondig에 졌어요. 잘못된 영향 있음은 대부분 두 트리에서 나왔는데, 그 트리에서 Portwright 자신의 커널 빌드 준비가 git worktree 안에서 실패해서(한 트리는 벤더 Makefile이 .git/hooks를 만들려다 .git이 파일이라 실패, 다른 트리는 오래된 커널의 호스트 dtc가 GCC 13에서 링크 안 됨) 어떤 파일이 컴파일되는지 몰랐고, 수정이 없는 CVE가 모두 영향 있음이 됐어요(그 두 트리 97.9 %, 98.7 %; 나머지 세 트리 0.1~1.3 %). 발견한 대로 기록했고, 이 트리에서는 고치지도 다시 돌리지도 않아요.",
@@ -288,6 +296,9 @@ function renderEB() {
   if (D.ebe) renderEBRun(D.ebe, "ebe", "ebe_about", "ebe_pw_why");
   $("ebe").hidden = !D.ebe;
   $("nav-ebe").hidden = !D.ebe;
+  if (D.eb2) renderEBRun(D.eb2, "eb2", "eb2_about", "eb2_pw_why");
+  $("eb2").hidden = !D.eb2;
+  $("nav-eb2").hidden = !D.eb2;
 }
 
 function renderEBRun(eb, id, aboutKey, whyKey) {
@@ -346,6 +357,6 @@ function binom2(k, n) {
 document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("pw-lang", lang); render(); }));
 for (const id of ["f-set", "f-out", "f-q"]) document.getElementById(id).addEventListener("input", () => D && renderTasks());
 
-Promise.all([load("ea-summary.json"), ...SETS.map((k) => load(`ea-${k}.json`)), load("meta.json"), load("eb-summary.json").catch(() => null), load("eb-sdk-summary.json").catch(() => null), load("eb-eol-summary.json").catch(() => null)])
-  .then(([summary, s2, s5, s3, meta, eb, ebs, ebe]) => { D = { summary, tasks: { s2, s5, s3 }, meta, eb, ebs, ebe }; render(); })
+Promise.all([load("ea-summary.json"), ...SETS.map((k) => load(`ea-${k}.json`)), load("meta.json"), load("eb-summary.json").catch(() => null), load("eb-sdk-summary.json").catch(() => null), load("eb-eol-summary.json").catch(() => null), load("eb-eol2-summary.json").catch(() => null)])
+  .then(([summary, s2, s5, s3, meta, eb, ebs, ebe, eb2]) => { D = { summary, tasks: { s2, s5, s3 }, meta, eb, ebs, ebe, eb2 }; render(); })
   .catch((e) => { document.querySelector("header").insertAdjacentHTML("beforeend", `<p class="bad">${esc(t("load_err") + e.message)}</p>`); });
