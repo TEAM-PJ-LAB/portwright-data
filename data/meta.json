@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-25",
  "engine_at_run": "73eebb0 (pre 0.101.2)",
- "engine_now": "0.105.0",
+ "engine_now": "0.107.0",
  "experiments": {
   "ea": {
    "status": "done",
