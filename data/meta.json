@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-25",
  "engine_at_run": "73eebb0 (pre 0.101.2)",
  "engine_now": "0.105.0",
  "experiments": {
@@ -9,7 +9,8 @@
     "s2",
     "s5",
     "s3"
-   ]
+   ],
+   "note": "free rows B0/B2n/B7 on S2, S5, S3; added 2026-12-25: FixMorph (B6) on S2 and S5, paid rows A2 (S2) and A3 (S3 paid sample: B2m, B4, B3, B1); paid row C1 (S5) running, A1 (S1) next"
   },
   "eb": {
    "status": "done (auto-scored)",

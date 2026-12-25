@@ -13,6 +13,8 @@
     "C": 33,
     "E": 33,
     "F": 5,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 1.1,
     "wall_median": 0.53,
     "wall_p90": 2.38,
@@ -53,6 +55,8 @@
     "C": 47,
     "E": 48,
     "F": 0,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 16.0,
     "wall_median": 14.3,
     "wall_p90": 24.8,
@@ -70,6 +74,8 @@
     "C": 23,
     "E": 11,
     "F": 48,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 84.0,
     "wall_median": 55.39,
     "wall_p90": 150.56,
@@ -99,6 +105,216 @@
       4.742842403537839e-15
      ]
     }
+   },
+   "b6": {
+    "name": "FixMorph",
+    "tasks": 100,
+    "judged": 100,
+    "errors": 0,
+    "claims": 25,
+    "W": 11,
+    "C": 14,
+    "E": 4,
+    "F": 2,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
+    "wall_mean": 1321.8,
+    "wall_median": 937.77,
+    "wall_p90": 3181.78,
+    "wall_p95": 3450.89,
+    "wall_max": 4073.88,
+    "score": 0.03,
+    "vs_portwright": {
+     "paired": 100,
+     "correct_only_pw_only_other_p": [
+      36,
+      3,
+      3.608874976634979e-08
+     ],
+     "wrong_only_pw_only_other_p": [
+      3,
+      10,
+      0.09228515625
+     ],
+     "exact_only_pw_only_other_p": [
+      44,
+      0,
+      1.1368683772161603e-13
+     ],
+     "score_pw_better_worse_p": [
+      41,
+      6,
+      1.7716986633331544e-07
+     ]
+    }
+   },
+   "b2m": {
+    "name": "Portwright (model on)",
+    "tasks": 100,
+    "judged": 100,
+    "errors": 0,
+    "claims": 56,
+    "W": 4,
+    "C": 52,
+    "E": 71,
+    "F": 0,
+    "usd_per_task": 0.0039,
+    "usd": 0.3876,
+    "wall_mean": 29.4,
+    "wall_median": 21.6,
+    "wall_p90": 64.8,
+    "wall_p95": 76.5,
+    "wall_max": 119.2,
+    "score": 0.48,
+    "vs_portwright": {
+     "paired": 100,
+     "correct_only_pw_only_other_p": [
+      0,
+      5,
+      0.0625
+     ],
+     "wrong_only_pw_only_other_p": [
+      0,
+      0,
+      1.0
+     ],
+     "exact_only_pw_only_other_p": [
+      0,
+      23,
+      2.384185791015625e-07
+     ],
+     "score_pw_better_worse_p": [
+      0,
+      5,
+      0.0625
+     ]
+    }
+   },
+   "b4": {
+    "name": "General coding agent (Claude)",
+    "tasks": 100,
+    "judged": 100,
+    "errors": 0,
+    "claims": 95,
+    "W": 23,
+    "C": 72,
+    "E": 65,
+    "F": 0,
+    "usd_per_task": 0.0621,
+    "usd": 6.208,
+    "wall_mean": 24.7,
+    "wall_median": 20.32,
+    "wall_p90": 45.91,
+    "wall_p95": 52.5,
+    "wall_max": 73.34,
+    "score": 0.49,
+    "vs_portwright": {
+     "paired": 100,
+     "correct_only_pw_only_other_p": [
+      3,
+      28,
+      4.649162292480469e-06
+     ],
+     "wrong_only_pw_only_other_p": [
+      1,
+      20,
+      2.09808349609375e-05
+     ],
+     "exact_only_pw_only_other_p": [
+      7,
+      24,
+      0.003326892852783203
+     ],
+     "score_pw_better_worse_p": [
+      22,
+      28,
+      0.47988766169832786
+     ]
+    }
+   },
+   "b3": {
+    "name": "Plain prompting",
+    "tasks": 100,
+    "judged": 100,
+    "errors": 0,
+    "claims": 71,
+    "W": 22,
+    "C": 49,
+    "E": 48,
+    "F": 3,
+    "usd_per_task": 0.033,
+    "usd": 3.3023,
+    "wall_mean": 7.7,
+    "wall_median": 6.36,
+    "wall_p90": 14.36,
+    "wall_p95": 16.55,
+    "wall_max": 28.03,
+    "score": 0.27,
+    "vs_portwright": {
+     "paired": 100,
+     "correct_only_pw_only_other_p": [
+      16,
+      18,
+      0.8641662404406816
+     ],
+     "wrong_only_pw_only_other_p": [
+      3,
+      21,
+      0.0002771615982055664
+     ],
+     "exact_only_pw_only_other_p": [
+      17,
+      17,
+      1.0
+     ],
+     "score_pw_better_worse_p": [
+      33,
+      20,
+      0.09837064844049181
+     ]
+    }
+   },
+   "b1": {
+    "name": "PortGPT",
+    "tasks": 100,
+    "judged": 100,
+    "errors": 0,
+    "claims": 98,
+    "W": 27,
+    "C": 71,
+    "E": 69,
+    "F": 3,
+    "usd_per_task": 0.0772,
+    "usd": 7.7238,
+    "wall_mean": 78.9,
+    "wall_median": 60.289,
+    "wall_p90": 166.429,
+    "wall_p95": 187.938,
+    "wall_max": 347.239,
+    "score": 0.44,
+    "vs_portwright": {
+     "paired": 100,
+     "correct_only_pw_only_other_p": [
+      4,
+      28,
+      1.9301194697618484e-05
+     ],
+     "wrong_only_pw_only_other_p": [
+      1,
+      24,
+      1.5497207641601562e-06
+     ],
+     "exact_only_pw_only_other_p": [
+      4,
+      25,
+      0.00010371580719947815
+     ],
+     "score_pw_better_worse_p": [
+      25,
+      28,
+      0.7838463022094988
+     ]
+    }
    }
   }
  },
@@ -116,6 +332,8 @@
     "C": 16,
     "E": 16,
     "F": 4,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 0.8,
     "wall_median": 0.58,
     "wall_p90": 1.44,
@@ -156,6 +374,8 @@
     "C": 49,
     "E": 46,
     "F": 0,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 33.4,
     "wall_median": 27.5,
     "wall_p90": 51.6,
@@ -173,6 +393,8 @@
     "C": 22,
     "E": 9,
     "F": 72,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 83.2,
     "wall_median": 45.59,
     "wall_p90": 163.76,
@@ -202,6 +424,48 @@
       1.7877527700122907e-16
      ]
     }
+   },
+   "b6": {
+    "name": "FixMorph",
+    "tasks": 150,
+    "judged": 150,
+    "errors": 0,
+    "claims": 7,
+    "W": 3,
+    "C": 4,
+    "E": 3,
+    "F": 0,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
+    "wall_mean": 828.8,
+    "wall_median": 484.62,
+    "wall_p90": 2064.27,
+    "wall_p95": 2950.33,
+    "wall_max": 3996.6,
+    "score": 0.007,
+    "vs_portwright": {
+     "paired": 150,
+     "correct_only_pw_only_other_p": [
+      45,
+      0,
+      5.684341886080802e-14
+     ],
+     "wrong_only_pw_only_other_p": [
+      8,
+      3,
+      0.2265625
+     ],
+     "exact_only_pw_only_other_p": [
+      43,
+      0,
+      2.2737367544323206e-13
+     ],
+     "score_pw_better_worse_p": [
+      47,
+      8,
+      8.067609591488889e-08
+     ]
+    }
    }
   }
  },
@@ -219,6 +483,8 @@
     "C": 139,
     "E": 136,
     "F": 38,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 1.4,
     "wall_median": 0.87,
     "wall_p90": 2.64,
@@ -259,6 +525,8 @@
     "C": 146,
     "E": 152,
     "F": 0,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 10.7,
     "wall_median": 8.8,
     "wall_p90": 19.8,
@@ -276,6 +544,8 @@
     "C": 85,
     "E": 41,
     "F": 118,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 42.4,
     "wall_median": 40.24,
     "wall_p90": 68.04,
@@ -322,6 +592,8 @@
     "C": 38,
     "E": 38,
     "F": 10,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 1.0,
     "wall_median": 0.96,
     "wall_p90": 1.79,
@@ -362,6 +634,8 @@
     "C": 37,
     "E": 40,
     "F": 0,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 8.7,
     "wall_median": 7.3,
     "wall_p90": 16.1,
@@ -379,6 +653,8 @@
     "C": 19,
     "E": 10,
     "F": 32,
+    "usd_per_task": 0.0,
+    "usd": 0.0,
     "wall_mean": 45.5,
     "wall_median": 39.58,
     "wall_p90": 78.49,
@@ -406,6 +682,174 @@
       61,
       11,
       1.5488945360571046e-09
+     ]
+    }
+   },
+   "b2m": {
+    "name": "Portwright (model on)",
+    "tasks": 100,
+    "judged": 100,
+    "errors": 0,
+    "claims": 44,
+    "W": 3,
+    "C": 41,
+    "E": 58,
+    "F": 0,
+    "usd_per_task": 0.0016,
+    "usd": 0.1579,
+    "wall_mean": 16.2,
+    "wall_median": 12.1,
+    "wall_p90": 36.4,
+    "wall_p95": 44.4,
+    "wall_max": 70.6,
+    "score": 0.38,
+    "vs_portwright": {
+     "paired": 100,
+     "correct_only_pw_only_other_p": [
+      0,
+      4,
+      0.125
+     ],
+     "wrong_only_pw_only_other_p": [
+      0,
+      0,
+      1.0
+     ],
+     "exact_only_pw_only_other_p": [
+      0,
+      18,
+      7.62939453125e-06
+     ],
+     "score_pw_better_worse_p": [
+      0,
+      4,
+      0.125
+     ]
+    }
+   },
+   "b4": {
+    "name": "General coding agent (Claude)",
+    "tasks": 100,
+    "judged": 100,
+    "errors": 0,
+    "claims": 98,
+    "W": 26,
+    "C": 72,
+    "E": 72,
+    "F": 2,
+    "usd_per_task": 0.0379,
+    "usd": 3.7924,
+    "wall_mean": 15.7,
+    "wall_median": 13.96,
+    "wall_p90": 22.74,
+    "wall_p95": 26.07,
+    "wall_max": 51.79,
+    "score": 0.46,
+    "vs_portwright": {
+     "paired": 100,
+     "correct_only_pw_only_other_p": [
+      0,
+      35,
+      5.820766091346741e-11
+     ],
+     "wrong_only_pw_only_other_p": [
+      2,
+      25,
+      5.647540092468262e-06
+     ],
+     "exact_only_pw_only_other_p": [
+      1,
+      33,
+      4.0745362639427185e-09
+     ],
+     "score_pw_better_worse_p": [
+      25,
+      35,
+      0.2450608330229457
+     ]
+    }
+   },
+   "b3": {
+    "name": "Plain prompting",
+    "tasks": 100,
+    "judged": 100,
+    "errors": 0,
+    "claims": 33,
+    "W": 16,
+    "C": 17,
+    "E": 16,
+    "F": 6,
+    "usd_per_task": 0.0141,
+    "usd": 1.4069,
+    "wall_mean": 4.2,
+    "wall_median": 3.22,
+    "wall_p90": 6.57,
+    "wall_p95": 8.12,
+    "wall_max": 13.39,
+    "score": 0.01,
+    "vs_portwright": {
+     "paired": 100,
+     "correct_only_pw_only_other_p": [
+      36,
+      16,
+      0.0077874363057435225
+     ],
+     "wrong_only_pw_only_other_p": [
+      2,
+      15,
+      0.002349853515625
+     ],
+     "exact_only_pw_only_other_p": [
+      38,
+      14,
+      0.001195120320007348
+     ],
+     "score_pw_better_worse_p": [
+      51,
+      16,
+      2.1689238760717064e-05
+     ]
+    }
+   },
+   "b1": {
+    "name": "PortGPT",
+    "tasks": 100,
+    "judged": 100,
+    "errors": 0,
+    "claims": 99,
+    "W": 26,
+    "C": 73,
+    "E": 71,
+    "F": 3,
+    "usd_per_task": 0.022,
+    "usd": 2.2001,
+    "wall_mean": 53.0,
+    "wall_median": 48.048,
+    "wall_p90": 82.791,
+    "wall_p95": 88.343,
+    "wall_max": 204.941,
+    "score": 0.47,
+    "vs_portwright": {
+     "paired": 100,
+     "correct_only_pw_only_other_p": [
+      0,
+      36,
+      2.9103830456733704e-11
+     ],
+     "wrong_only_pw_only_other_p": [
+      2,
+      25,
+      5.647540092468262e-06
+     ],
+     "exact_only_pw_only_other_p": [
+      0,
+      31,
+      9.313225746154785e-10
+     ],
+     "score_pw_better_worse_p": [
+      25,
+      36,
+      0.20003136851310316
      ]
     }
    }

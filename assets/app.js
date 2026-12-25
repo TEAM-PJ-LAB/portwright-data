@@ -4,6 +4,15 @@ const SYS = [ // fixed order = fixed colour slot
   { key: "b0", color: "var(--series-2)" },
   { key: "b7", color: "var(--series-3)" },
 ];
+// systems scored on some sets only (paid rows, FixMorph): shown where the set has them, not pooled
+const SYS_X = [
+  { key: "b2m", color: "var(--series-4)" },
+  { key: "b4", color: "var(--series-5)" },
+  { key: "b1", color: "var(--series-6)" },
+  { key: "b3", color: "var(--series-7)" },
+  { key: "b6", color: "var(--series-8)" },
+];
+const SYS_ALL = SYS.concat(SYS_X);
 const SETS = ["s2", "s5", "s3"];
 const PICK = ["s2", "s5", "s3", "s3paid"];
 
@@ -13,6 +22,9 @@ const T = {
     intro: "Measured results of <b>Portwright</b>, a tool that ports upstream Linux CVE fixes onto vendor kernels, against open-source tools on held-out tasks. Every number here is computed from the files in <a href=\"https://github.com/TEAM-PJ-LAB/portwright-data/tree/main/data\"><code>data/</code></a>.",
     meta: "Updated {d}. The runs used engine {a}; the current engine is {n}.",
     sys_b2n: "Portwright (no LLM)", sys_b0: "git am -3", sys_b7: "TSBPort",
+    sys_b2m: "Portwright (model on)", sys_b4: "General coding agent (Claude)", sys_b3: "Plain prompting", sys_b1: "PortGPT", sys_b6: "FixMorph",
+    th_usd: "$ / task",
+    ov_paid_note: "Portwright with the model on and the LLM-based tools (B4, B3, B1) were run on S2 and the S3 paid sample; FixMorph (B6) on S2 and S5. They appear in the set they ran on; the tiles above and the comparison sections below pool only the three free tools that ran on every set. B4, B3 and B1 times are indicative only: other capped jobs ran beside them. FixMorph times are not claimed either (it overlapped other jobs). S3 has no registered decision: its paid row is descriptive.",
     set_s2: "S2 · FixMorph/TSBPort mix (100)", set_s5: "S5 · CIP backports 4.4/4.19 (150)", set_s3: "S3 · FixMorph (350)", set_s3paid: "S3 paid sample (100)",
     set_short_s2: "S2", set_short_s5: "S5", set_short_s3: "S3", set_short_s3paid: "S3 (100)",
     ov_title: "Overall performance: porting a fix (E-A)",
@@ -34,8 +46,8 @@ const T = {
     th_dwrong: "Wrong claims only by (PW / {x}), p", th_dcorrect: "Correct only by (PW / {x}), p", th_sign: "Score better / worse for PW, p",
     cmp_test: "Paired on the same tasks. Discordant pairs: tasks where only one of the two tools has the outcome; exact McNemar / sign test, two-sided.",
     ny_title: "Not compared yet",
-    ny_fixmorph: "<b>FixMorph</b> (B6): not run yet. Our rule is to run it only with ≥ 14 GB of free memory on the test machine, and that has not been met.",
-    ny_llm: "<b>Portwright with an LLM</b> and the LLM-based baselines: the paid runs are prepared and start once the account token is set.",
+    ny_fixmorph: "<b>FixMorph</b> (B6): scored on S2 and S5 (in the set tables above); not part of the pooled comparison.",
+    ny_llm: "<b>Portwright with the model on</b> and the LLM-based tools (B4, B3, B1): paid rows A3 (S3 paid sample) and A2 (S2) are done and shown above; C1 (S5) is running and A1 (S1) is next.",
     ny_eb: "<b>Detection tools</b> (E-B, which CVEs affect a vendor kernel): all scans are done and auto-scored (below); AI labelling and a human spot-check of the pending units are not done yet.",
     wr_title: "Portwright's wrong claims, read by hand",
     wr_note: "The registered judge numbers above stand. After scoring, each Portwright wrong claim was read by hand. A real one is fixed in a later engine version on separate development data only; the sets above are never re-run with the fixed engine.",
@@ -71,6 +83,9 @@ const T = {
     intro: "<b>Portwright</b>는 리눅스 업스트림의 CVE 수정을 벤더 커널로 옮겨 주는 도구예요. 이 페이지는 엔진이 한 번도 본 적 없는 과제에서 Portwright와 오픈소스 도구들을 비교한 측정 결과예요. 모든 숫자는 <a href=\"https://github.com/TEAM-PJ-LAB/portwright-data/tree/main/data\"><code>data/</code></a> 폴더의 파일로 계산돼요.",
     meta: "갱신 {d}. 실험에 쓴 엔진 {a}, 현재 엔진 {n}.",
     sys_b2n: "Portwright (LLM 없음)", sys_b0: "git am -3", sys_b7: "TSBPort",
+    sys_b2m: "Portwright (모델 사용)", sys_b4: "범용 코딩 에이전트(Claude)", sys_b3: "단순 프롬프트", sys_b1: "PortGPT", sys_b6: "FixMorph",
+    th_usd: "과제당 $",
+    ov_paid_note: "모델을 켠 Portwright와 LLM 기반 도구(B4, B3, B1)는 S2와 S3 유료 표본에서, FixMorph(B6)는 S2와 S5에서 돌렸어요. 돌린 세트에서만 보여요. 위 타일과 아래 비교 섹션은 모든 세트에서 돈 무료 도구 세 개만 합산해요. B4·B3·B1의 시간은 참고용이에요: 제한을 건 다른 작업이 옆에서 같이 돌았어요. FixMorph 시간도 다른 작업과 겹쳐 돌아서 주장하지 않아요. S3에는 사전 등록한 판정 기준이 없어서 S3 유료 결과는 서술용이에요.",
     set_s2: "S2 · FixMorph/TSBPort 혼합 (100)", set_s5: "S5 · CIP 백포트 4.4/4.19 (150)", set_s3: "S3 · FixMorph (350)", set_s3paid: "S3 유료 표본 (100)",
     set_short_s2: "S2", set_short_s5: "S5", set_short_s3: "S3", set_short_s3paid: "S3 (100)",
     ov_title: "전체 성능: 수정 옮기기 (E-A)",
@@ -92,8 +107,8 @@ const T = {
     th_dwrong: "한쪽만 오답 (PW / {x}), p", th_dcorrect: "한쪽만 정답 (PW / {x}), p", th_sign: "PW 점수 우세 / 열세, p",
     cmp_test: "같은 과제끼리 짝지어 비교해요. 한쪽 도구에만 그 결과가 나온 과제 수를 세고, 정확 McNemar 검정과 부호 검정(양측)으로 p값을 구해요.",
     ny_title: "아직 비교하지 않은 것",
-    ny_fixmorph: "<b>FixMorph</b> (B6): 아직 돌리지 않았어요. 시험 장비에 빈 메모리가 14 GB 이상일 때만 돌린다는 규칙이 있는데, 아직 그 조건을 채우지 못했어요.",
-    ny_llm: "<b>LLM을 켠 Portwright</b>와 LLM 기반 비교 도구: 유료 실험은 준비돼 있고, 계정 토큰을 설정하면 시작해요.",
+    ny_fixmorph: "<b>FixMorph</b> (B6): S2와 S5에서 채점했어요(위 세트별 표). 합산 비교에는 넣지 않았어요.",
+    ny_llm: "<b>모델을 켠 Portwright</b>와 LLM 기반 도구(B4, B3, B1): 유료 실험 A3(S3 유료 표본)과 A2(S2)는 끝나서 위에 나와요. C1(S5)은 진행 중이고, 다음은 A1(S1)이에요.",
     ny_eb: "<b>탐지 도구</b> (E-B, 벤더 커널에 어떤 CVE가 해당되는지): 모든 스캔과 자동 채점은 끝났어요(아래). 보류된 항목의 AI 라벨링과 사람 표본 확인은 아직이에요.",
     wr_title: "Portwright 오답, 하나씩 직접 읽은 결과",
     wr_note: "위의 판정기 수치는 그대로 둬요. 채점이 끝난 뒤 Portwright의 오답을 하나씩 사람이 읽었어요. 진짜 오답은 별도의 개발 데이터에서만 고쳐 이후 엔진 버전에 반영했고, 위의 시험 세트는 고친 엔진으로 다시 돌리지 않아요.",
@@ -133,7 +148,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const pct = (a, b) => (b ? (100 * a / b).toFixed(1) + " %" : "–");
 const pval = (p) => (p < 0.001 ? p.toExponential(0) : p.toFixed(3));
 const sysName = (k) => t("sys_" + k);
-const sysColor = (k) => (SYS.find((s) => s.key === k) || {}).color;
+const sysColor = (k) => (SYS_ALL.find((s) => s.key === k) || {}).color;
 
 async function load(name) {
   const r = await fetch("data/" + name, { cache: "no-store" });
@@ -217,21 +232,21 @@ function render() {
     [`${fixed} / ${real}`, t("tile_fixed")],
   ];
   $("headline").innerHTML = tiles.map(([v, k]) => `<div class="tile"><div class="v">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join("");
-  $("legend").innerHTML = SYS.map((s) => `<span><i style="background:${s.color}"></i>${esc(sysName(s.key))}</span>`).join("");
-
   // overview set picker
   $("setpick").innerHTML = PICK.map((k) => `<button type="button" role="radio" data-set="${k}" aria-checked="${k === curSet}">${esc(t("set_" + k))}</button>`).join("");
   $("setpick").querySelectorAll("button").forEach((b) => (b.onclick = () => { curSet = b.dataset.set; render(); }));
   const sys = summary[curSet].systems;
+  const shown = SYS_ALL.filter((s) => sys[s.key]);
+  $("legend").innerHTML = shown.map((s) => `<span><i style="background:${s.color}"></i>${esc(sysName(s.key))}</span>`).join("");
   const tipFor = (k) => { const x = sys[k]; return `<b>${esc(sysName(k))}</b><br>` + t("tip_tool", { c: x.claims, t: x.tasks, ok: x.C, w: x.W, s: x.score }); };
-  const max = Math.max(...SYS.map((s) => Math.max(sys[s.key].C, sys[s.key].W)));
-  hbars($("c-correct"), SYS.map((s) => ({ label: sysName(s.key), bars: [{ sys: s.key, v: sys[s.key].C, tipHtml: tipFor(s.key) }] })), max);
-  hbars($("c-wrong"), SYS.map((s) => ({ label: sysName(s.key), bars: [{ sys: s.key, v: sys[s.key].W, tipHtml: tipFor(s.key) }] })), max);
-  const H = ["tool", "tasks", "claims", "correct", "wrong", "wrate", "exact", "fail", "med", "score"];
+  const max = Math.max(...shown.map((s) => Math.max(sys[s.key].C, sys[s.key].W)));
+  hbars($("c-correct"), shown.map((s) => ({ label: sysName(s.key), bars: [{ sys: s.key, v: sys[s.key].C, tipHtml: tipFor(s.key) }] })), max);
+  hbars($("c-wrong"), shown.map((s) => ({ label: sysName(s.key), bars: [{ sys: s.key, v: sys[s.key].W, tipHtml: tipFor(s.key) }] })), max);
+  const H = ["tool", "tasks", "claims", "correct", "wrong", "wrate", "exact", "fail", "med", "usd", "score"];
   $("sumtable").innerHTML = `<tr>${H.map((h, i) => `<th${i ? ' class="n"' : ""}>${esc(t("th_" + h))}</th>`).join("")}</tr>` +
-    SYS.map((s) => { const x = sys[s.key];
+    shown.map((s) => { const x = sys[s.key];
       return `<tr><td>${esc(sysName(s.key))}</td><td class="n">${x.tasks}</td><td class="n">${x.claims}</td><td class="n">${x.C}</td><td class="n">${x.W}</td>
-      <td class="n">${pct(x.W, x.claims)}</td><td class="n">${x.E}</td><td class="n">${x.F}</td><td class="n">${x.wall_median}</td><td class="n">${x.score > 0 ? "+" : ""}${x.score}</td></tr>`; }).join("");
+      <td class="n">${pct(x.W, x.claims)}</td><td class="n">${x.E}</td><td class="n">${x.F}</td><td class="n">${x.wall_median}</td><td class="n">${x.usd_per_task ? "$" + x.usd_per_task : "0"}</td><td class="n">${x.score > 0 ? "+" : ""}${x.score}</td></tr>`; }).join("");
 
   // one section per compared tool
   const others = SYS.filter((s) => s.key !== "b2n");
@@ -341,9 +356,10 @@ function renderTasks() {
   }
   const cell = (r) => (r ? `<span class="${r.outcome === "correct" ? "ok" : r.outcome === "wrong" ? "bad" : "muted"}">${esc(t("out_" + r.outcome))}</span>` : "–");
   $("f-count").textContent = t("tk_count", { n: rows.length });
-  $("tasktable").innerHTML = `<tr><th>${esc(t("th_set"))}</th><th>${esc(t("th_task"))}</th><th>CVE</th>` + SYS.map((x) => `<th>${esc(sysName(x.key))}</th>`).join("") + `</tr>` +
+  const cols = SYS_ALL.filter((y) => rows.some(([, x]) => x[y.key]));
+  $("tasktable").innerHTML = `<tr><th>${esc(t("th_set"))}</th><th>${esc(t("th_task"))}</th><th>CVE</th>` + cols.map((x) => `<th>${esc(sysName(x.key))}</th>`).join("") + `</tr>` +
     rows.map(([k, x]) => `<tr><td>${k.toUpperCase()}</td><td><code>${esc(x.id)}</code></td><td>${esc(x.cve || "")}</td>` +
-      SYS.map((y) => `<td>${cell(x[y.key])}</td>`).join("") + `</tr>`).join("");
+      cols.map((y) => `<td>${cell(x[y.key])}</td>`).join("") + `</tr>`).join("");
 }
 
 // exact two-sided binomial test at p = 1/2: 2 * P(X <= min(k, n - k)), as compare_systems.binom_two_sided
