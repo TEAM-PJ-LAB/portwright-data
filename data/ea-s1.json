@@ -1,0 +1,1538 @@
+[
+{
+"id": "linux-6.6-mchp/CVE-2024-43888/bbaa66642165",
+"cve": "CVE-2024-43888",
+"tree": "linux-6.6-mchp",
+"upstream": "bbaa66642165",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 42.9
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 5.3
+},
+"b2m": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 120.7
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 22.1
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 11.9
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 114.7
+}
+},
+{
+"id": "linux-6.6-mchp/CVE-2026-143480/bfbe12182d99",
+"cve": "CVE-2026-143480",
+"tree": "linux-6.6-mchp",
+"upstream": "bfbe12182d99",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 111.5
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 120.0
+},
+"b2m": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 104.4
+},
+"b4": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 11.2
+},
+"b3": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 5.0
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 84.2
+}
+},
+{
+"id": "linux-6.6-mchp/CVE-2026-143617/1397eaf02948",
+"cve": "CVE-2026-143617",
+"tree": "linux-6.6-mchp",
+"upstream": "1397eaf02948",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 31.2
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 40.6
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 11.7
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 13.5
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 7.2
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 50.8
+}
+},
+{
+"id": "linux-6.6-mchp/CVE-2026-143680/ba5cffbc2b11",
+"cve": "CVE-2026-143680",
+"tree": "linux-6.6-mchp",
+"upstream": "ba5cffbc2b11",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.8
+},
+"b2n": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 23.3
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 121.1
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 14.9
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 13.1
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 5.4
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 138.5
+}
+},
+{
+"id": "linux-6.6-mchp/CVE-2026-143684/0bf982d428a8",
+"cve": "CVE-2026-143684",
+"tree": "linux-6.6-mchp",
+"upstream": "0bf982d428a8",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.9
+},
+"b2n": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 37.4
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 491.5
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 36.0
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 49.1
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 7.4
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 128.8
+}
+},
+{
+"id": "linux-6.6-mchp/CVE-2026-143685/66e95cf1b206",
+"cve": "CVE-2026-143685",
+"tree": "linux-6.6-mchp",
+"upstream": "66e95cf1b206",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.1
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 11.0
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 418.5
+},
+"b2m": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 10.5
+},
+"b4": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 12.8
+},
+"b3": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 6.7
+},
+"b1": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 52.6
+}
+},
+{
+"id": "linux-6.6-mchp/CVE-2026-143746/f8f9bba14f0c",
+"cve": "CVE-2026-143746",
+"tree": "linux-6.6-mchp",
+"upstream": "f8f9bba14f0c",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.1
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 93.2
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 159.1
+},
+"b2m": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 97.6
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 33.3
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 10.2
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 61.3
+}
+},
+{
+"id": "linux-6.6-mchp/CVE-2026-145919/4a25e753d003",
+"cve": "CVE-2026-145919",
+"tree": "linux-6.6-mchp",
+"upstream": "4a25e753d003",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.2
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 35.0
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 415.8
+},
+"b2m": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 108.7
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 52.6
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 20.9
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 251.5
+}
+},
+{
+"id": "v6.1-stm32mp/CVE-2026-138864/f84476d9bb31",
+"cve": "CVE-2026-138864",
+"tree": "v6.1-stm32mp",
+"upstream": "f84476d9bb31",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 13.0
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 2.1
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 71.7
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 24.9
+},
+"b3": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 4.2
+},
+"b1": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 131.4
+}
+},
+{
+"id": "v6.1-stm32mp/CVE-2026-143480/06fa1f0ae34a",
+"cve": "CVE-2026-143480",
+"tree": "v6.1-stm32mp",
+"upstream": "06fa1f0ae34a",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 5.6
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 117.4
+},
+"b2m": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 3.3
+},
+"b4": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 9.5
+},
+"b3": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 5.5
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 78.3
+}
+},
+{
+"id": "v6.1-stm32mp/CVE-2026-143617/d9d789269285",
+"cve": "CVE-2026-143617",
+"tree": "v6.1-stm32mp",
+"upstream": "d9d789269285",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 10.6
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 38.1
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 6.2
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 13.1
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 6.7
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 67.3
+}
+},
+{
+"id": "v6.1-stm32mp/CVE-2026-143678/0e4d42997eea",
+"cve": "CVE-2026-143678",
+"tree": "v6.1-stm32mp",
+"upstream": "0e4d42997eea",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 6.0
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 41.7
+},
+"b2m": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 8.7
+},
+"b4": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 10.9
+},
+"b3": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 4.4
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 98.9
+}
+},
+{
+"id": "v6.1-stm32mp/CVE-2026-143680/41d90fbc9b4e",
+"cve": "CVE-2026-143680",
+"tree": "v6.1-stm32mp",
+"upstream": "41d90fbc9b4e",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 9.9
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 115.0
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 8.7
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 13.9
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 5.0
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 103.9
+}
+},
+{
+"id": "v6.1-stm32mp/CVE-2026-143685/568e15846196",
+"cve": "CVE-2026-143685",
+"tree": "v6.1-stm32mp",
+"upstream": "568e15846196",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 6.4
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 393.8
+},
+"b2m": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 5.8
+},
+"b4": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 11.7
+},
+"b3": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 6.8
+},
+"b1": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 108.7
+}
+},
+{
+"id": "v6.1-stm32mp/CVE-2026-143737/e6aa15a26111",
+"cve": "CVE-2026-143737",
+"tree": "v6.1-stm32mp",
+"upstream": "e6aa15a26111",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.8
+},
+"b2n": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 13.8
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 125.6
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 10.2
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 16.4
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 5.6
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 83.4
+}
+},
+{
+"id": "v6.1-stm32mp/CVE-2026-143769/d7968fb54194",
+"cve": "CVE-2026-143769",
+"tree": "v6.1-stm32mp",
+"upstream": "d7968fb54194",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.3
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 36.1
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 727.1
+},
+"b2m": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 120.7
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 134.3
+},
+"b3": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 47.7
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 368.3
+}
+},
+{
+"id": "v6.1-stm32mp/CVE-2026-143779/ef473d98b1c0",
+"cve": "CVE-2026-143779",
+"tree": "v6.1-stm32mp",
+"upstream": "ef473d98b1c0",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.3
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 13.3
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 61.8
+},
+"b2m": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 103.7
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 19.7
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 5.4
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 99.3
+}
+},
+{
+"id": "v6.1-stm32mp/CVE-2026-143781/64dcedf5e762",
+"cve": "CVE-2026-143781",
+"tree": "v6.1-stm32mp",
+"upstream": "64dcedf5e762",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.2
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 2.5
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 107.5
+},
+"b2m": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 109.1
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 16.5
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 7.7
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 64.4
+}
+},
+{
+"id": "v6.1-stm32mp/CVE-2026-145919/d3dd64866630",
+"cve": "CVE-2026-145919",
+"tree": "v6.1-stm32mp",
+"upstream": "d3dd64866630",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.3
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 13.7
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 432.4
+},
+"b2m": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 77.3
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 61.6
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 20.9
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 295.5
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2024-43888/bbaa66642165",
+"cve": "CVE-2024-43888",
+"tree": "v6.6-stm32mp",
+"upstream": "bbaa66642165",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.9
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 38.5
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 4.1
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 107.0
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 18.9
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 13.2
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 155.4
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2024-50079/2219ef285c93",
+"cve": "CVE-2024-50079",
+"tree": "v6.6-stm32mp",
+"upstream": "2219ef285c93",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.8
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 35.1
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.4
+},
+"b2m": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 49.7
+},
+"b4": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 10.5
+},
+"b3": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 4.3
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 72.2
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2026-138864/cadf76775576",
+"cve": "CVE-2026-138864",
+"tree": "v6.6-stm32mp",
+"upstream": "cadf76775576",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 32.0
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 2.0
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 78.5
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 23.6
+},
+"b3": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 4.7
+},
+"b1": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 132.2
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2026-143480/bfbe12182d99",
+"cve": "CVE-2026-143480",
+"tree": "v6.6-stm32mp",
+"upstream": "bfbe12182d99",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 117.7
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 114.9
+},
+"b2m": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 107.0
+},
+"b4": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 9.4
+},
+"b3": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 5.7
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 74.6
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2026-143522/24c33bbd11c6",
+"cve": "CVE-2026-143522",
+"tree": "v6.6-stm32mp",
+"upstream": "24c33bbd11c6",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.8
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 11.7
+},
+"b7": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 165.6
+},
+"b2m": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 8.9
+},
+"b4": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 65.1
+},
+"b3": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 8.7
+},
+"b1": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 87.1
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2026-143604/ac9bf7f0a618",
+"cve": "CVE-2026-143604",
+"tree": "v6.6-stm32mp",
+"upstream": "ac9bf7f0a618",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 2.5
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 92.3
+},
+"b7": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 42.2
+},
+"b2m": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 76.2
+},
+"b4": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 35.6
+},
+"b3": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 5.0
+},
+"b1": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 68.3
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2026-143617/1397eaf02948",
+"cve": "CVE-2026-143617",
+"tree": "v6.6-stm32mp",
+"upstream": "1397eaf02948",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 4.3
+},
+"b2n": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 11.5
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 38.5
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 10.6
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 17.1
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 6.6
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 67.9
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2026-143685/66e95cf1b206",
+"cve": "CVE-2026-143685",
+"tree": "v6.6-stm32mp",
+"upstream": "66e95cf1b206",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 1.3
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 11.1
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 405.9
+},
+"b2m": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 8.4
+},
+"b4": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 11.4
+},
+"b3": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 7.7
+},
+"b1": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 117.2
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2026-143691/d788f4201562",
+"cve": "CVE-2026-143691",
+"tree": "v6.6-stm32mp",
+"upstream": "d788f4201562",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 17.5
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 67.3
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 19.4
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 13.0
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 4.5
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 73.1
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2026-143737/cb92c7b7fac3",
+"cve": "CVE-2026-143737",
+"tree": "v6.6-stm32mp",
+"upstream": "cb92c7b7fac3",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 22.0
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 118.1
+},
+"b2m": {
+"outcome": "correct",
+"exact": false,
+"build": "pass",
+"seconds": 20.4
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 17.8
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 6.4
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 78.1
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2026-143746/f8f9bba14f0c",
+"cve": "CVE-2026-143746",
+"tree": "v6.6-stm32mp",
+"upstream": "f8f9bba14f0c",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.6
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 92.9
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 156.0
+},
+"b2m": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 78.4
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 31.6
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 10.3
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 72.0
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2026-143777/8cc94f3e103b",
+"cve": "CVE-2026-143777",
+"tree": "v6.6-stm32mp",
+"upstream": "8cc94f3e103b",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 13.4
+},
+"b7": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 293.4
+},
+"b2m": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 7.7
+},
+"b4": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 51.7
+},
+"b3": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 14.2
+},
+"b1": {
+"outcome": "correct",
+"exact": true,
+"build": "pass",
+"seconds": 98.0
+}
+},
+{
+"id": "v6.6-stm32mp/CVE-2026-145919/4a25e753d003",
+"cve": "CVE-2026-145919",
+"tree": "v6.6-stm32mp",
+"upstream": "4a25e753d003",
+"b0": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 0.7
+},
+"b2n": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 32.3
+},
+"b7": {
+"outcome": "no_claim",
+"exact": false,
+"build": "fail",
+"seconds": 416.1
+},
+"b2m": {
+"outcome": "no_claim",
+"exact": false,
+"build": "pass",
+"seconds": 80.9
+},
+"b4": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 44.1
+},
+"b3": {
+"outcome": "wrong",
+"exact": false,
+"build": "fail",
+"seconds": 18.7
+},
+"b1": {
+"outcome": "wrong",
+"exact": false,
+"build": "pass",
+"seconds": 282.8
+}
+}
+]

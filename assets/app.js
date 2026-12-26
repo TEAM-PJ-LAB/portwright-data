@@ -14,7 +14,7 @@ const SYS_X = [
 ];
 const SYS_ALL = SYS.concat(SYS_X);
 const SETS = ["s2", "s5", "s3"];
-const PICK = ["s2", "s5", "s3", "s3paid"];
+const PICK = ["s1", "s2", "s5", "s3", "s3paid"];
 
 const T = {
   en: {
@@ -24,9 +24,9 @@ const T = {
     sys_b2n: "Portwright (no LLM)", sys_b0: "git am -3", sys_b7: "TSBPort",
     sys_b2m: "Portwright (model on)", sys_b4: "General coding agent (Claude)", sys_b3: "Plain prompting", sys_b1: "PortGPT", sys_b6: "FixMorph",
     th_usd: "$ / task",
-    ov_paid_note: "Portwright with the model on and the LLM-based tools (B4, B3, B1) were run on S2, S5 and the S3 paid sample; FixMorph (B6) on S2 and S5. They appear in the set they ran on; the tiles above and the comparison sections below pool only the three free tools that ran on every set. B4, B3 and B1 times are indicative only: other capped jobs ran beside them. FixMorph times are not claimed either (it overlapped other jobs). S3 has no registered decision: its paid row is descriptive.",
-    set_s2: "S2 · FixMorph/TSBPort mix (100)", set_s5: "S5 · CIP backports 4.4/4.19 (150)", set_s3: "S3 · FixMorph (350)", set_s3paid: "S3 paid sample (100)",
-    set_short_s2: "S2", set_short_s5: "S5", set_short_s3: "S3", set_short_s3paid: "S3 (100)",
+    ov_paid_note: "Portwright with the model on and the LLM-based tools (B4, B3, B1) were run on S1, S2, S5 and the S3 paid sample; FixMorph (B6) on S2 and S5. They appear in the set they ran on; the tiles above and the comparison sections below pool only the three free tools that ran on every set, over S2, S5 and S3 (S1 is shown per set, not pooled). B4, B3 and B1 times are indicative only: other capped jobs ran beside them. FixMorph times are not claimed either (it overlapped other jobs). S3 has no registered decision: its paid row is descriptive.",
+    set_s1: "S1 · x9 vendor kernels (32)", set_s2: "S2 · FixMorph/TSBPort mix (100)", set_s5: "S5 · CIP backports 4.4/4.19 (150)", set_s3: "S3 · FixMorph (350)", set_s3paid: "S3 paid sample (100)",
+    set_short_s1: "S1", set_short_s2: "S2", set_short_s5: "S5", set_short_s3: "S3", set_short_s3paid: "S3 (100)",
     ov_title: "Overall performance: porting a fix (E-A)",
     ov_note: "Each task gives a tool an upstream fix and an older kernel; the tool either <b>claims</b> a finished port or says it could not. A claim is <b>correct</b> when it matches the real backport (registered judge), <b>wrong</b> otherwise. A wrong claim is the expensive failure: someone ships a \"fixed\" kernel that is not fixed. Score = (correct − wrong) / tasks.",
     tile_tasks: "held-out porting tasks (S2 + S5 + S3)",
@@ -47,7 +47,7 @@ const T = {
     cmp_test: "Paired on the same tasks. Discordant pairs: tasks where only one of the two tools has the outcome; exact McNemar / sign test, two-sided.",
     ny_title: "Not compared yet",
     ny_fixmorph: "<b>FixMorph</b> (B6): scored on S2 and S5 (in the set tables above); not part of the pooled comparison.",
-    ny_llm: "<b>Portwright with the model on</b> and the LLM-based tools (B4, B3, B1): paid rows A3 (S3 paid sample), A2 (S2) and C1 (S5, with a repeat run: Portwright's correct set identical on all 50 repeated tasks) are done and shown above; A1 (S1) is running.",
+    ny_llm: "<b>Portwright with the model on</b> and the LLM-based tools (B4, B3, B1): paid rows A3 (S3 paid sample), A2 (S2) and C1 (S5, with a repeat run: Portwright's correct set identical on all 50 repeated tasks) and A1 (S1) are done and shown above. On the 32 S1 tasks, Portwright with the model on made 23 correct and 0 wrong claims, against 6 correct / 21 wrong for the Claude agent, 8 / 24 for PortGPT and 5 / 18 for plain prompting; its repeat run gave identical results. On wall time Portwright was slower than the Claude agent and plain prompting, and faster than PortGPT.",
     ny_eb: "<b>Detection tools</b> (E-B, which CVEs affect a vendor kernel): all scans are done and auto-scored (below); AI labelling and a human spot-check of the pending units are not done yet.",
     wr_title: "Portwright's wrong claims, read by hand",
     wr_note: "The registered judge numbers above stand. After scoring, each Portwright wrong claim was read by hand. A real one is fixed in a later engine version on separate development data only; the sets above are never re-run with the fixed engine.",
@@ -85,9 +85,9 @@ const T = {
     sys_b2n: "Portwright (LLM 없음)", sys_b0: "git am -3", sys_b7: "TSBPort",
     sys_b2m: "Portwright (모델 사용)", sys_b4: "범용 코딩 에이전트(Claude)", sys_b3: "단순 프롬프트", sys_b1: "PortGPT", sys_b6: "FixMorph",
     th_usd: "과제당 $",
-    ov_paid_note: "모델을 켠 Portwright와 LLM 기반 도구(B4, B3, B1)는 S2, S5와 S3 유료 표본에서, FixMorph(B6)는 S2와 S5에서 돌렸어요. 돌린 세트에서만 보여요. 위 타일과 아래 비교 섹션은 모든 세트에서 돈 무료 도구 세 개만 합산해요. B4·B3·B1의 시간은 참고용이에요: 제한을 건 다른 작업이 옆에서 같이 돌았어요. FixMorph 시간도 다른 작업과 겹쳐 돌아서 주장하지 않아요. S3에는 사전 등록한 판정 기준이 없어서 S3 유료 결과는 서술용이에요.",
-    set_s2: "S2 · FixMorph/TSBPort 혼합 (100)", set_s5: "S5 · CIP 백포트 4.4/4.19 (150)", set_s3: "S3 · FixMorph (350)", set_s3paid: "S3 유료 표본 (100)",
-    set_short_s2: "S2", set_short_s5: "S5", set_short_s3: "S3", set_short_s3paid: "S3 (100)",
+    ov_paid_note: "모델을 켠 Portwright와 LLM 기반 도구(B4, B3, B1)는 S1, S2, S5와 S3 유료 표본에서, FixMorph(B6)는 S2와 S5에서 돌렸어요. 돌린 세트에서만 보여요. 위 타일과 아래 비교 섹션은 모든 세트에서 돈 무료 도구 세 개만 S2, S5, S3에 걸쳐 합산해요(S1은 세트별로만 보이고 합산하지 않아요). B4·B3·B1의 시간은 참고용이에요: 제한을 건 다른 작업이 옆에서 같이 돌았어요. FixMorph 시간도 다른 작업과 겹쳐 돌아서 주장하지 않아요. S3에는 사전 등록한 판정 기준이 없어서 S3 유료 결과는 서술용이에요.",
+    set_s1: "S1 · x9 벤더 커널 (32)", set_s2: "S2 · FixMorph/TSBPort 혼합 (100)", set_s5: "S5 · CIP 백포트 4.4/4.19 (150)", set_s3: "S3 · FixMorph (350)", set_s3paid: "S3 유료 표본 (100)",
+    set_short_s1: "S1", set_short_s2: "S2", set_short_s5: "S5", set_short_s3: "S3", set_short_s3paid: "S3 (100)",
     ov_title: "전체 성능: 수정 옮기기 (E-A)",
     ov_note: "각 과제는 도구에 업스트림 수정과 오래된 커널을 줘요. 도구는 \"옮기기 성공\"이라고 <b>주장</b>하거나, 못 했다고 답해요. 주장이 실제 백포트와 일치하면(사전 등록한 판정기 기준) <b>정답</b>, 아니면 <b>오답</b>이에요. 오답이 가장 비싼 실패예요: 고쳐지지 않은 커널이 \"고쳐졌다\"며 출시되니까요. 점수 = (정답 − 오답) / 과제 수.",
     tile_tasks: "본 적 없는 이식 과제 (S2 + S5 + S3)",
@@ -108,7 +108,7 @@ const T = {
     cmp_test: "같은 과제끼리 짝지어 비교해요. 한쪽 도구에만 그 결과가 나온 과제 수를 세고, 정확 McNemar 검정과 부호 검정(양측)으로 p값을 구해요.",
     ny_title: "아직 비교하지 않은 것",
     ny_fixmorph: "<b>FixMorph</b> (B6): S2와 S5에서 채점했어요(위 세트별 표). 합산 비교에는 넣지 않았어요.",
-    ny_llm: "<b>모델을 켠 Portwright</b>와 LLM 기반 도구(B4, B3, B1): 유료 실험 A3(S3 유료 표본), A2(S2), C1(S5, 반복 실행 포함: 다시 돌린 50건에서 Portwright가 맞힌 목록이 완전히 같았어요)은 끝나서 위에 나와요. 지금은 A1(S1)이 돌고 있어요.",
+    ny_llm: "<b>모델을 켠 Portwright</b>와 LLM 기반 도구(B4, B3, B1): 유료 실험 A3(S3 유료 표본), A2(S2), C1(S5, 반복 실행 포함: 다시 돌린 50건에서 Portwright가 맞힌 목록이 완전히 같았어요), A1(S1)은 끝나서 위에 나와요. S1의 32건에서 모델을 켠 Portwright는 23건을 맞히고 0건을 틀렸어요. Claude 에이전트는 6건 맞히고 21건 틀렸고, PortGPT는 8 / 24, 일반 프롬프팅은 5 / 18이었어요. 반복 실행 결과도 똑같았어요. 실행 시간은 Claude 에이전트와 일반 프롬프팅보다 느리고 PortGPT보다 빨랐어요.",
     ny_eb: "<b>탐지 도구</b> (E-B, 벤더 커널에 어떤 CVE가 해당되는지): 모든 스캔과 자동 채점은 끝났어요(아래). 보류된 항목의 AI 라벨링과 사람 표본 확인은 아직이에요.",
     wr_title: "Portwright 오답, 하나씩 직접 읽은 결과",
     wr_note: "위의 판정기 수치는 그대로 둬요. 채점이 끝난 뒤 Portwright의 오답을 하나씩 사람이 읽었어요. 진짜 오답은 별도의 개발 데이터에서만 고쳐 이후 엔진 버전에 반영했고, 위의 시험 세트는 고친 엔진으로 다시 돌리지 않아요.",
