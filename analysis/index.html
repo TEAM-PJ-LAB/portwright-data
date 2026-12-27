@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portwright data: loss analysis log</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+main.log{max-width:920px;margin:0 auto;padding:16px}
+main.log table{border-collapse:collapse;margin:10px 0;width:100%}
+main.log th,main.log td{border:1px solid #8884;padding:5px 8px;text-align:left;vertical-align:top}
+main.log td.n,main.log th.n{text-align:right;font-variant-numeric:tabular-nums}
+main.log .en{opacity:.75;font-size:.92em}
+main.log article{margin:28px 0;padding-top:8px;border-top:2px solid #8884}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<nav class="top"><a href="../index.html">← Portwright data</a></nav>
+<main class="log">
+<h1>패배 분석 기록 <span class="en">Loss analysis log</span></h1>
+<p>Portwright가 오픈소스 도구에 진 지표를 건별로 분석한 기록입니다. 승리 주장이 아닙니다. 모든 숫자는 이미 채점이 끝난 실험의 저장된 답을 다시 계산한 것이고, 어떤 도구도 다시 실행하지 않았습니다.</p>
+<p class="en">A record of unit-by-unit analysis of the metrics Portwright lost to open-source tools. Nothing here is a claim of a win. Every number is recomputed from the stored answers of an already scored run; no tool was run again.</p>
+
+<article id="n2">
+<h2>2026-12-28 (2) 상위 탐지 도구 3개의 판정 방식 <span class="en">How the three best detection tools decide</span></h2>
+<p>대상: Yocto improve_kernel_cve_report, sbom-cve-check, Grondig. 실험: eol2 (벤더 커널 6개 × CVE 1,000개 = 6,000건).</p>
+<ul>
+<li>세 도구는 트리의 소스, git 기록, .config를 읽지 않습니다. CVE 기록의 버전 범위와 "기록에 적힌 파일이 빌드 목록에 있는가" 한 가지만 봅니다.</li>
+<li>이 방식을 5단계 규칙으로 직접 구현해 저장된 입력에 적용하니 세 도구의 답이 거의 그대로 재현됐습니다.</li>
+</ul>
+<table>
+<tr><th>비교 대상</th><th class="n">규칙과 같은 답</th><th>차이의 원인</th></tr>
+<tr><td>Yocto</td><td class="n">6,000 / 6,000</td><td>없음</td></tr>
+<tr><td>sbom-cve-check</td><td class="n">5,998 / 6,000</td><td>기록의 파일이 Makefile/Kconfig뿐인 2건</td></tr>
+<tr><td>Grondig</td><td class="n">5,989 / 6,000</td><td>수정 커밋의 릴리스 정보 누락 6건, 재도입 3건, cherry-pick 목록 2건</td></tr>
+</table>
+<ul>
+<li>세 도구가 놓친 위험(거짓 "영향 없음") 53~55건 가운데 52건은 원인이 같습니다. CVE 기록은 현재 메인라인의 파일 경로를 적는데, 오래된 트리에서는 같은 코드가 옛 경로에 있어서 "빌드 안 됨"으로 판정됩니다.</li>
+<li>규칙 계산 시간: 6,000건 전체에 0.39초 (캐시가 데워진 상태, 빌드 목록은 이미 있는 것을 사용).</li>
+</ul>
+<p class="en">The three tools read no source, git history or .config: only the CVE record's version ranges and one test, whether a file named in the record is in the build's file list. A five-step rule written from that description reproduces their stored answers on 6,000 / 5,998 / 5,989 of 6,000 units. 52 of their 53–55 false "not affected" answers share one cause: the record names today's mainline path, and the old tree compiles the same code under an older path. The rule takes 0.39 s for all 6,000 units (warm cache, with the build's file list given).</p>
+</article>
+
+<article id="n1">
+<h2>2026-12-28 (1) eol2: 어디서 졌는가 <span class="en">eol2: where Portwright lost</span></h2>
+<p>공식 결과 (엔진 0.107.0, 자동 채점): 저장된 건별 답으로 14개 시스템의 공식 점수가 전부 그대로 재현됐습니다.</p>
+<table>
+<tr><th>시스템</th><th class="n">재현율 M1</th><th class="n">정밀도 M2</th><th class="n">거짓 "영향 없음" M3</th><th class="n">거짓 "영향 있음" M4</th><th class="n">모름 M5</th></tr>
+<tr><td>Portwright 0.107.0</td><td class="n">93.3 % (1298/1391)</td><td class="n">97.4 % (1298/1332)</td><td class="n">26</td><td class="n">34건</td><td class="n">172건</td></tr>
+<tr><td>sbom-cve-check</td><td class="n">96.2 % (1338/1391)</td><td class="n">99.9 % (1338/1339)</td><td class="n">53</td><td class="n">1건</td><td class="n">0</td></tr>
+<tr><td>Yocto</td><td class="n">96.0 % (1336/1391)</td><td class="n">99.9 %</td><td class="n">55</td><td class="n">1건</td><td class="n">0</td></tr>
+</table>
+<p>Portwright는 재현율, 정밀도, 거짓 "영향 있음", "모름"에서 졌습니다. 거짓 "영향 없음"은 더 적습니다.</p>
+<h3>Portwright가 놓친 93건의 구성</h3>
+<table>
+<tr><th>유형 (엔진이 붙인 분류)</th><th class="n">건수</th></tr>
+<tr><td>시간 초과로 답을 못 냄</td><td class="n">56</td></tr>
+<tr><td>"빌드에 안 들어감"으로 판정 (정답 기록은 "빌드됨")</td><td class="n">22</td></tr>
+<tr><td>"조사 중"으로 남김</td><td class="n">15</td></tr>
+</table>
+<p>이 분류는 엔진이 붙인 이름일 뿐이고, 근본 원인은 건별로 분석하고 있습니다.</p>
+<h3>"영향 없음" 답의 오류율</h3>
+<table>
+<tr><th>도구</th><th class="n">"영향 없음" 답 (6,000건 중)</th><th class="n">그중 틀린 것</th></tr>
+<tr><td>Portwright</td><td class="n">4,362</td><td class="n">26 (0.6 %)</td></tr>
+<tr><td>sbom-cve-check</td><td class="n">4,369</td><td class="n">53 (1.2 %)</td></tr>
+<tr><td>Yocto</td><td class="n">4,371</td><td class="n">55 (1.3 %)</td></tr>
+<tr><td>kernel-cve-tool, CIP report_affected, bitvex</td><td class="n">0</td><td class="n">— ("영향 없음"을 답하지 않음)</td></tr>
+<tr><td>CVEhound</td><td class="n">2</td><td class="n">0</td></tr>
+</table>
+<p class="en">All 14 systems' published scores reproduce from the stored per-unit answers. Portwright lost recall, precision, false "affected" and unknown rate to the top three tools; its false "not affected" count is lower (26 against 53–55). Its 93 missed units are 56 timeouts, 22 judged "not in the build" (the ground truth says built) and 15 left "under investigation"; these are the engine's own categories, and root causes are being analysed unit by unit. Tools with zero false "not affected" give no (or 2) "not affected" answers at all.</p>
+</article>
+</main>
+</div>
+</body>
+</html>
