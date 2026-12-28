@@ -22,6 +22,20 @@ main.log article{margin:28px 0;padding-top:8px;border-top:2px solid #8884}
 <p>Portwright가 오픈소스 도구에 진 지표를 건별로 분석한 기록입니다. 승리 주장이 아닙니다. 모든 숫자는 이미 채점이 끝난 실험의 저장된 답을 다시 계산한 것이고, 어떤 도구도 다시 실행하지 않았습니다.</p>
 <p class="en">A record of unit-by-unit analysis of the metrics Portwright lost to open-source tools. Nothing here is a claim of a win. Every number is recomputed from the stored answers of an already scored run; no tool was run again.</p>
 
+<article id="n4">
+<h2>2026-12-28 (4) 모의고사 R1: 사전 점검 결과와 표본 고정 <span class="en">Rehearsal set R1: dry run and frozen sample</span></h2>
+<p>R1은 개발용 모의고사이고 본시험이 아닙니다. eol2와 같은 방법으로 만들었고, 트리는 4개(ChromeOS 5.10, Radxa 5.10, Android common 5.4, FriendlyARM 4.19)입니다. 여기에는 점수가 없습니다. 본 실행은 아직 진행 중입니다.</p>
+<table>
+<tr><th>항목</th><th>결과</th></tr>
+<tr><td>검사 1~3 (버전, 빌드, 안정 브랜치)</td><td>4개 트리 모두 통과</td></tr>
+<tr><td>검사 4 (도구 13개의 출력)</td><td>3개 트리 통과. Radxa 트리에서 CIP kernel-cve-triage 2개 실행(기본, 전체 이력)의 출력 없음</td></tr>
+<tr><td>표본</td><td>트리당 1,000건, 시드 20261228. 사전 점검에 쓴 CVE 2건은 표본에 없음</td></tr>
+</table>
+<p>CIP kernel-cve-triage는 Radxa 트리에서 등록된 메모리 한도 8 GB를 넘어 두 번 강제 종료됐습니다. 한도에 닿은 프로세스는 벤더 와이파이 드라이버 디렉터리를 분석하던 kmax였습니다. 등록된 규칙(eol2 등록 9절)대로 트리는 그대로 두고, 이 도구의 이 트리 단위는 "답 없음"으로 처리합니다.</p>
+<p>등록과 다르게 한 점 하나: 본 실행에서 이 두 실행은 다시 돌리지 않습니다. 등록된 방식은 "한 번 재시도"였습니다. 실패가 CVE 목록과 무관하다는 것은 저희 추정이며 증명하지 않았습니다. 결과와 함께 이탈로 표시합니다.</p>
+<p class="en">R1 is a development rehearsal set, not a held-out set, built by the eol2 recipe on four trees. No scores yet; the main run is in progress. Dry-run checks 1 to 3 passed on all four trees. Check 4 passed on three; on the Radxa tree both runs of CIP kernel-cve-triage were killed at the registered 8 GB memory limit (kmax on a vendor Wi-Fi driver directory). By the registered rule the tree stays and that tool's units on that tree are "no answer". One deviation: those two runs are not retried in the main run (the registration says one retry); that the failure does not depend on the CVE list is our inference, not proven.</p>
+</article>
+
 <article id="n3">
 <h2>2026-12-28 (3) eol2: 진 건의 근본 원인 <span class="en">eol2: root causes of the lost units</span></h2>
 <p>Portwright가 "모름"으로 답했거나 틀리게 답한 233건을 건별 증거(작업 보고서, 트리, 빌드 기록, 엔진 0.107.0의 코드)로 분류했습니다. 그 뒤 결론을 모르는 두 번째 분석자가 50건을 뽑아 따로 분류했습니다. 원인은 50건 모두 일치했고, 판정(누구의 오류인가)은 46건이 일치했습니다.</p>
