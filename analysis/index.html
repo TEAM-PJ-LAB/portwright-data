@@ -22,6 +22,38 @@ main.log article{margin:28px 0;padding-top:8px;border-top:2px solid #8884}
 <p>Portwright가 오픈소스 도구에 진 지표를 건별로 분석한 기록입니다. 승리 주장이 아닙니다. 모든 숫자는 이미 채점이 끝난 실험의 저장된 답을 다시 계산한 것이고, 어떤 도구도 다시 실행하지 않았습니다.</p>
 <p class="en">A record of unit-by-unit analysis of the metrics Portwright lost to open-source tools. Nothing here is a claim of a win. Every number is recomputed from the stored answers of an already scored run; no tool was run again.</p>
 
+<article id="n5">
+<h2>2026-12-29 (5) 모의고사 R1: 본 실행 자동 채점 결과 <span class="en">Rehearsal set R1: auto-scored result of the main run</span></h2>
+<p>R1은 개발용 모의고사이고 본시험이 아닙니다. 아래는 자동 채점만 한 값이며, 정답 판정기가 스스로 정하지 못한 77건(4,000건 중)은 빠져 있습니다. Portwright는 이 세트에서 졌습니다. 한 트리에서는 답을 하나도 내지 못했습니다.</p>
+<table>
+<tr><th>트리</th><th>시스템</th><th>M1 재현율</th><th>M2 정밀도</th><th>M3 거짓 "영향 없음"</th><th>M4 거짓 "영향 있음"</th><th>M5 답 없음</th><th>시간(초)</th></tr>
+<tr><td rowspan="2">ChromeOS 5.10</td><td>Portwright</td><td>96.0</td><td>98.6</td><td>6</td><td>0.2</td><td>0.2</td><td>10,908</td></tr>
+<tr><td>sbom-cve-check</td><td>98.7</td><td>98.7</td><td>2</td><td>0.2</td><td>0.0</td><td>22</td></tr>
+<tr><td rowspan="2">Radxa 5.10</td><td>Portwright</td><td>100.0</td><td>94.8</td><td>0</td><td>4.5</td><td>0.2</td><td>37,187</td></tr>
+<tr><td>sbom-cve-check</td><td>97.0</td><td>99.8</td><td>13</td><td>0.2</td><td>0.0</td><td>22</td></tr>
+<tr><td rowspan="2">Android common 5.4</td><td>Portwright</td><td>0.0</td><td>–</td><td>0</td><td>0.0</td><td>100.0</td><td>2,269</td></tr>
+<tr><td>sbom-cve-check</td><td>97.6</td><td>99.6</td><td>6</td><td>0.1</td><td>0.0</td><td>22</td></tr>
+<tr><td rowspan="2">FriendlyARM 4.19</td><td>Portwright</td><td>100.0</td><td>99.5</td><td>0</td><td>0.7</td><td>0.0</td><td>11,016</td></tr>
+<tr><td>sbom-cve-check</td><td>97.3</td><td>100.0</td><td>15</td><td>0.0</td><td>0.0</td><td>22</td></tr>
+<tr><td rowspan="4">4개 합계</td><td>Portwright</td><td>81.3</td><td>97.5</td><td>6</td><td>1.1</td><td>25.1</td><td></td></tr>
+<tr><td>sbom-cve-check</td><td>97.4</td><td>99.7</td><td>36</td><td>0.2</td><td>0.0</td><td></td></tr>
+<tr><td>Yocto improve_kernel_cve_report</td><td>97.3</td><td>99.7</td><td>37</td><td>0.2</td><td>0.0</td><td></td></tr>
+<tr><td>Grondig</td><td>97.3</td><td>99.8</td><td>37</td><td>0.1</td><td>0.0</td><td></td></tr>
+</table>
+<p>M1, M2, M4, M5는 백분율이고 M3은 건수입니다. 시간은 벽시계 시간이며, 실행 내내 디스크 대기 지표(PSI io full avg60)가 38~90 %였으므로 정확한 시간 비교로는 쓸 수 없습니다. 그래도 차이는 수백 배입니다.</p>
+<p>Android common 5.4 트리: Portwright의 스캔은 돌았지만 그 뒤 <code>make prepare</code>가 실패해 1,000건 모두 "답 없음"이 됐습니다. 재현해 보니 이 트리의 호스트 도구 objtool이 지금 호스트 컴파일러에서 경고를 오류로 처리해 빌드되지 않습니다(<code>-Werror=use-after-free</code>). 정답 판정용 빌드는 옛 호스트 컴파일러를 지정해 통과했고, Portwright 실행에는 그 지정이 없었습니다. 버전 범위만 읽는 도구들은 빌드가 필요 없어 영향이 없습니다. 이 세트의 본 실행은 다시 돌리지 않습니다.</p>
+<p>나머지 세 트리에서 Portwright가 틀린 39건의 내역(자동 채점 기준):</p>
+<table>
+<tr><th>유형</th><th>건수</th><th>상위 세 도구</th></tr>
+<tr><td>정답 "영향 있음"인데 "영향 없음" (ChromeOS)</td><td>6</td><td>5건은 세 도구 모두 맞음, 1건은 모두 틀림</td></tr>
+<tr><td>정답 "영향 없음"인데 "영향 있음"</td><td>28</td><td>11건은 모두 맞음, 17건은 모두 틀림(대부분 "이미 고쳐짐"으로 답함)</td></tr>
+<tr><td>정답 "이미 고쳐짐"인데 "영향 있음"</td><td>1</td><td>모두 맞음</td></tr>
+<tr><td>정답 "영향 없음"인데 답 없음</td><td>4</td><td>모두 맞음</td></tr>
+</table>
+<p>아직 하지 않은 것: 이 39건을 한 건씩 읽지 않았습니다. 그래서 Portwright의 오류인지 정답 판정의 오류인지 모릅니다. eol2에서 본 원인군(시간 초과, 파일 이름 변경 등)이 R1에서 재현되는지도 아직 판정하지 않았습니다. 겉으로 보이는 손실 방향은 다릅니다. eol2에서는 "답 없음"이 많았고, R1의 세 트리에서는 거짓 "영향 있음"이 많습니다. 탐지 전용 실행의 값은 M2 96.0, M4 1.9로 조금 더 나쁩니다.</p>
+<p class="en">R1 is a development rehearsal set, not a held-out set. Auto-scored values only; 77 of 4,000 units the oracle could not decide are left out. Portwright lost this set. On the Android common 5.4 tree it gave no answer for all 1,000 units: its scan ran, then <code>make prepare</code> failed because the tree's host tool objtool does not build with the current host compiler (<code>-Werror=use-after-free</code>); the oracle build was given an older host compiler and Portwright was not. The main run is not repeated. On the other three trees Portwright has fewer false "not affected" than sbom-cve-check on two trees (0 against 13 and 15) and more on ChromeOS (6 against 2), and more false "affected" (1.1 % pooled against 0.2 %). Wall time is 2,269 to 37,187 s against 22 s; the host was under IO pressure, so times are not exact. The 39 wrong units have not been read one by one yet, so it is not known which are Portwright's errors and which are oracle errors, and whether the eol2 cause classes reproduce on R1 is not decided yet.</p>
+</article>
+
 <article id="n4">
 <h2>2026-12-28 (4) 모의고사 R1: 사전 점검 결과와 표본 고정 <span class="en">Rehearsal set R1: dry run and frozen sample</span></h2>
 <p>R1은 개발용 모의고사이고 본시험이 아닙니다. eol2와 같은 방법으로 만들었고, 트리는 4개(ChromeOS 5.10, Radxa 5.10, Android common 5.4, FriendlyARM 4.19)입니다. 여기에는 점수가 없습니다. 본 실행은 아직 진행 중입니다.</p>
