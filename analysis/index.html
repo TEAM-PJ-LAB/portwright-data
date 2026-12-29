@@ -22,6 +22,14 @@ main.log article{margin:28px 0;padding-top:8px;border-top:2px solid #8884}
 <p>Portwright가 오픈소스 도구에 진 지표를 건별로 분석한 기록입니다. 승리 주장이 아닙니다. 모든 숫자는 이미 채점이 끝난 실험의 저장된 답을 다시 계산한 것이고, 어떤 도구도 다시 실행하지 않았습니다.</p>
 <p class="en">A record of unit-by-unit analysis of the metrics Portwright lost to open-source tools. Nothing here is a claim of a win. Every number is recomputed from the stored answers of an already scored run; no tool was run again.</p>
 
+<article id="n8">
+<h2>2026-12-30 (8) 세 번째 수정과 R1 재측정 시작 <span class="en">Third fix, and the start of the R1 re-measurement</span></h2>
+<p>세 번째 수정(06)은 빌드 준비가 실패하는 트리에서도 CVE마다 답을 내게 합니다. 포팅과 빌드 검증은 하지 않고, 버전 범위·파일 존재·설정 기반의 빌드 대상 판정처럼 빌드가 필요 없는 근거만 씁니다. 독립 검토에서 거짓 "영향 없음"이나 근거 없는 포팅 주장으로 가는 경로는 나오지 않았습니다. 전체 검증은 세 번째 시도에서 통과했습니다(테스트 2,011개, 시나리오 1,051개). 첫 시도는 임시 저장소의 파일 개수 한도가 차서, 두 번째는 기존 테스트 하나가 프로세스 종료 타이밍에 걸려 실패했고, 둘 다 통과로 치지 않았습니다.</p>
+<p>본 재측정 전에 Android common 5.4 트리 하나만 시험으로 스캔했습니다. 등록된 조건(네 트리 동시)이 아니므로 결과로 쓰지 않는 값입니다: 1,000건 모두에 답이 나왔고, 자동 채점으로 M1 100.0, M2 98.1, M3 0, M4 0.7 %(5건), M5 0이었습니다. 같은 트리에서 sbom-cve-check는 97.6, 99.6, 6, 0.1 %, 0입니다. 지난 본 실행에서는 이 트리의 1,000건이 모두 "답 없음"이었습니다.</p>
+<p>세 수정(04, 03, 06)을 넣은 엔진으로 R1 네 트리의 재측정을 12월 30일 04:04에 시작했습니다. 경쟁 도구와 정답 판정은 다시 돌리지 않고 기존 출력을 씁니다. 실행 전에 적어 둔 예측: 답이 있던 세 트리에서 거짓 "영향 있음" 21건이 12건으로, 거짓 "영향 없음" 3건이 0건으로(바로잡은 정답 기준), Android 트리의 "답 없음" 1,000건이 0 근처로. R1은 이 수정들의 원인 분석에 쓴 세트이므로 여기서 나아져도 이긴 것으로 세지 않습니다.</p>
+<p class="en">Fix 06 makes the engine answer every CVE on a tree whose warm-up build fails, from evidence that needs no build; no port is tried and no patch offered. An independent review found no path to a false "not affected" or to a claimed port. The full verify passed on the third attempt (2,011 tests, 1,051 scenarios); the first failed on a full inode table of the temp filesystem and the second on a process race in an existing test, and neither was counted as a pass. A smoke scan of the Android common 5.4 tree alone (not the registered mode, never used as a result) answered all 1,000 units: auto-scored M1 100.0, M2 98.1, M3 0, M4 0.7 % (5 units), against sbom-cve-check's 97.6, 99.6, 6, 0.1 %. The re-measurement of all four trees with the three fixes started on 2026-12-30 04:04; the tools and the oracle are not run again. Predictions written before the run: false "affected" 21 to 12 and false "not affected" 3 to 0 on the three trees that had answers, and "no answer" 1,000 to near 0 on the Android tree. R1 was used to root-cause these fixes, so an improvement here is not counted as a win.</p>
+</article>
+
 <article id="n7">
 <h2>2026-12-30 (7) R1에서 나온 수정 두 개: 검증 통과, 효과는 아직 측정 전 <span class="en">Two fixes from R1: verified, effect not measured yet</span></h2>
 <p>R1의 원인군 가운데 두 개를 고쳤습니다. 둘 다 수정 브랜치에만 커밋했고 본 브랜치에는 합치지 않았습니다. 점수가 실제로 나아지는지는 R1을 다시 돌려야 알 수 있으며, 아직 돌리지 않았습니다.</p>
