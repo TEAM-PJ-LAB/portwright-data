@@ -22,6 +22,39 @@ main.log article{margin:28px 0;padding-top:8px;border-top:2px solid #8884}
 <p>Portwright가 오픈소스 도구에 진 지표를 건별로 분석한 기록입니다. 승리 주장이 아닙니다. 모든 숫자는 이미 채점이 끝난 실험의 저장된 답을 다시 계산한 것이고, 어떤 도구도 다시 실행하지 않았습니다.</p>
 <p class="en">A record of unit-by-unit analysis of the metrics Portwright lost to open-source tools. Nothing here is a claim of a win. Every number is recomputed from the stored answers of an already scored run; no tool was run again.</p>
 
+<article id="n6">
+<h2>2026-12-29 (6) 모의고사 R1: 틀린 39건의 원인과 재검 <span class="en">Rehearsal set R1: causes of the 39 wrong units, with a blind re-check</span></h2>
+<p>Android common 5.4 트리를 뺀 세 트리에서 Portwright가 틀린 것으로 채점된 39건을 두 분석자가 따로 읽었습니다. 둘째 분석자는 첫째의 결론을 보지 않았습니다. 38건에서 판정이 같았습니다.</p>
+<table>
+<tr><th>판정</th><th>건수</th></tr>
+<tr><td>Portwright 오류 (둘 다 동의)</td><td>28</td></tr>
+<tr><td>정답 판정기 오류, Portwright의 답이 맞음 (둘 다 동의)</td><td>10</td></tr>
+<tr><td>판정이 갈림 (CVE-2025-39706, 점수에서 따로 둠)</td><td>1</td></tr>
+</table>
+<p>Portwright 오류의 원인:</p>
+<table>
+<tr><th>원인</th><th>건수</th><th>확인 수준</th></tr>
+<tr><td>CVE 기록의 버전 범위로는 영향이 없는데 "영향 있음"으로 답함</td><td>15</td><td>두 분석자 모두 트리에서 확인</td></tr>
+<tr><td>실제로 컴파일되는 파일을 빌드 안 됨으로 판정</td><td>3 (갈린 1건 제외)</td><td>코드 위치만 읽음, 재현 안 함</td></tr>
+<tr><td>컴파일되지 않는 파일을 빌드됨으로 판정</td><td>3</td><td>코드 위치만 읽음, 재현 안 함</td></tr>
+<tr><td>헤더가 어디에 쓰이는지 "모름"으로 끝남</td><td>3</td><td>코드 위치만 읽음, 재현 안 함</td></tr>
+<tr><td>파일 이름 변경을 확인하지 못해 답 없음</td><td>2</td><td>원인 미확인</td></tr>
+<tr><td>기타 (다른 아키텍처의 CVE 1, 벤더가 바꿔 쓴 수정 줄 1)</td><td>2</td><td></td></tr>
+</table>
+<p>작업당 기한 90초를 넘긴 작업은 세 트리에서 267건이었습니다. eol2 때의 엔진은 이 경우 "답 없음"을 냈고, 지금 엔진은 답을 냅니다. 267건 중 12건이 오답입니다.</p>
+<p>동의된 정답 10건을 바로잡고 다시 계산한 값입니다. 등록된 공식 점수가 아니라 저희 재계산입니다.</p>
+<table>
+<tr><th>범위</th><th>시스템</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th></tr>
+<tr><td rowspan="2">Portwright가 답한 세 트리</td><td>Portwright</td><td>99.7</td><td>98.2</td><td>3</td><td>1.2 (21건)</td><td>0.1</td></tr>
+<tr><td>sbom-cve-check</td><td>96.9</td><td>99.8</td><td>35</td><td>0.1 (2건)</td><td>0.0</td></tr>
+<tr><td rowspan="2">네 트리 전체</td><td>Portwright</td><td>81.6</td><td>98.2</td><td>3</td><td>0.8 (21건)</td><td>25.1</td></tr>
+<tr><td>sbom-cve-check</td><td>97.1</td><td>99.8</td><td>41</td><td>0.1 (3건)</td><td>0.0</td></tr>
+</table>
+<p>바로잡은 뒤에도 정밀도(M2), 거짓 "영향 있음"(M4), 답 없음(M5), 시간은 집니다. 가정 계산 하나: sbom-cve-check의 답을 기본으로 깔고, 그 도구가 "영향 없음"이라 한 곳에서 Portwright가 "영향 있음"이라 한 답만 얹으면 네 트리 전체에서 M1 99.6, M2 99.4, M3 6, M4 0.3(8건), M5 0이 됩니다. 그래도 M2와 M4는 그 도구보다 나쁩니다. 이 계산은 그 도구가 정답 판정용 빌드의 컴파일 파일 목록을 받은 결과를 쓴 것이므로, Portwright가 빌드하지 못한 트리에서도 같은 값이 나온다는 뜻은 아닙니다.</p>
+<p>정답 판정기를 심어 둔 정답으로 검증하는 일은 아직 하지 않았습니다. 엔진은 아직 고치지 않았습니다.</p>
+<p class="en">Two analysts read the 39 units scored wrong on the three trees Portwright answered; the second did not see the first one's conclusions. They agree on 38: 28 Portwright errors, 10 oracle errors where Portwright's label is right, 1 disputed and set apart. Largest cause: "affected" although the CVE record's version range says not affected (15). The 90 s task deadline was passed in 267 tasks; the current engine still answers those, and 12 of them are wrong. With the 10 agreed corrections (our recomputation, not the registered score), on the three trees Portwright has M1 99.7, M2 98.2, M3 3, M4 1.2 %, against sbom-cve-check's 96.9, 99.8, 35, 0.1 %; over all four trees Portwright's M1 is 81.6 because one tree has no answers. A what-if (the tool's answer as the base, plus Portwright's "affected" where the tool says "not affected") gives M1 99.6, M2 99.4, M3 6, M4 0.3 %, still behind the tool on M2 and M4. The oracle has not been checked against planted truth yet. No engine change has been made.</p>
+</article>
+
 <article id="n5">
 <h2>2026-12-29 (5) 모의고사 R1: 본 실행 자동 채점 결과 <span class="en">Rehearsal set R1: auto-scored result of the main run</span></h2>
 <p>R1은 개발용 모의고사이고 본시험이 아닙니다. 아래는 자동 채점만 한 값이며, 정답 판정기가 스스로 정하지 못한 77건(4,000건 중)은 빠져 있습니다. Portwright는 이 세트에서 졌습니다. 한 트리에서는 답을 하나도 내지 못했습니다.</p>
