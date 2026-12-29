@@ -22,6 +22,20 @@ main.log article{margin:28px 0;padding-top:8px;border-top:2px solid #8884}
 <p>Portwright가 오픈소스 도구에 진 지표를 건별로 분석한 기록입니다. 승리 주장이 아닙니다. 모든 숫자는 이미 채점이 끝난 실험의 저장된 답을 다시 계산한 것이고, 어떤 도구도 다시 실행하지 않았습니다.</p>
 <p class="en">A record of unit-by-unit analysis of the metrics Portwright lost to open-source tools. Nothing here is a claim of a win. Every number is recomputed from the stored answers of an already scored run; no tool was run again.</p>
 
+<article id="n7">
+<h2>2026-12-30 (7) R1에서 나온 수정 두 개: 검증 통과, 효과는 아직 측정 전 <span class="en">Two fixes from R1: verified, effect not measured yet</span></h2>
+<p>R1의 원인군 가운데 두 개를 고쳤습니다. 둘 다 수정 브랜치에만 커밋했고 본 브랜치에는 합치지 않았습니다. 점수가 실제로 나아지는지는 R1을 다시 돌려야 알 수 있으며, 아직 돌리지 않았습니다.</p>
+<table>
+<tr><th>수정</th><th>대상</th><th>저장된 결과에 새 코드를 적용한 확인</th></tr>
+<tr><td>04 버전 범위</td><td>CVE 기록상 영향 없는 버전인데 "영향 있음"으로 답한 15건</td><td>보고서 3,001건 중 9건이 "영향 없음"으로 바뀌고, 그 밖의 답은 바뀌지 않음</td></tr>
+<tr><td>03 빌드 대상 누락</td><td>다른 디렉터리의 Makefile이 추가하는 오브젝트를 "빌드 안 됨"으로 본 것</td><td>ChromeOS 5.10 트리에서 오브젝트 377개가 "빌드됨"으로 바뀌고 모두 실제 컴파일 목록에 있음. 다른 세 트리는 변화 없음</td></tr>
+</table>
+<p>수정 04가 15건 중 9건만 고치는 이유: 설계한 규칙이 "수정이 버그를 들여온 커밋의 줄 위에 서 있지 않을 것"을 요구하는데 5건이 여기에 걸리고, 검토 뒤 검사를 엄격하게 하면서 1건이 더 빠졌습니다. 조건을 넓히면 실제로 영향 있는 트리를 "영향 없음"으로 답하는 사례가 생기므로 넓히지 않았습니다.</p>
+<p>두 수정 모두 대상 테스트를 통과한 뒤 독립 검토에서 문제가 나왔습니다. 수정 04에서는 거짓 "영향 없음"으로 이어질 수 있는 경로 다섯 개와 오류 처리 한 개, 수정 03에서는 예전 답이 캐시에서 다시 쓰이는 문제와 새 거짓 "빌드됨" 경로 등 네 개였습니다. 모두 실패하는 테스트를 먼저 쓰고 고쳤습니다. 그 뒤 전체 검증(테스트 1,991개, 시나리오 1,039개)이 실패 없이 통과했습니다.</p>
+<p>알려진 한계: 수정 04의 새 단계는 대상 작업당 중앙값 71초가 걸렸습니다(15건, 캐시 없는 단일 스레드). 시간은 이미 지고 있는 지표입니다. 두 수정이 예측대로 작동해도 세 트리의 거짓 "영향 있음"은 21건에서 12건으로 줄 뿐이고 경쟁 도구는 2건입니다. Android common 5.4 트리의 "답 없음" 1,000건은 다음 수정의 대상입니다.</p>
+<p class="en">Two cause classes of R1 were fixed on a fix branch (not merged). Whether the scores improve is not known until R1 is run again; that has not been done. Applying the new code to the stored results: fix 04 (version range) changes 9 of 3,001 reports to "not affected" and no other answer; it covers 9 of the 15 target units because the designed rule holds back when the fix stands on the introducer's own lines, and it was not widened. Fix 03 (objects added by another directory's Makefile) changes 377 objects on the ChromeOS 5.10 tree to "built", all in the real build's compiled list, and nothing on the other three trees. Both fixes passed their targeted tests and then failed independent review (six findings on 04, four on 03); each finding was closed test-first. The full verify then passed (1,991 tests, 1,039 scenarios). Known limits: the new pass of fix 04 took a median of 71 s per affected task; with both fixes the three trees would still have 12 false "affected" against the tool's 2; the 1,000 "no answer" units of the Android tree are the next fix.</p>
+</article>
+
 <article id="n6">
 <h2>2026-12-29 (6) 모의고사 R1: 틀린 39건의 원인과 재검 <span class="en">Rehearsal set R1: causes of the 39 wrong units, with a blind re-check</span></h2>
 <p>Android common 5.4 트리를 뺀 세 트리에서 Portwright가 틀린 것으로 채점된 39건을 두 분석자가 따로 읽었습니다. 둘째 분석자는 첫째의 결론을 보지 않았습니다. 38건에서 판정이 같았습니다.</p>
