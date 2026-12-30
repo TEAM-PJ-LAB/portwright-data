@@ -22,6 +22,24 @@ main.log article{margin:28px 0;padding-top:8px;border-top:2px solid #8884}
 <p>Portwright가 오픈소스 도구에 진 지표를 건별로 분석한 기록입니다. 승리 주장이 아닙니다. 모든 숫자는 이미 채점이 끝난 실험의 저장된 답을 다시 계산한 것이고, 어떤 도구도 다시 실행하지 않았습니다.</p>
 <p class="en">A record of unit-by-unit analysis of the metrics Portwright lost to open-source tools. Nothing here is a claim of a win. Every number is recomputed from the stored answers of an already scored run; no tool was run again.</p>
 
+<article id="n10">
+<h2>2026-12-30 (10) R1 재측정 결과 <span class="en">Result of the R1 re-measurement</span></h2>
+<p>세 수정(04 버전 범위, 03 다른 디렉터리의 오브젝트, 06 빌드 준비 없이 답하기)을 넣은 엔진으로 R1 네 트리를 다시 쟀습니다(실행 <code>r1b-20261230</code>, 12월 30일 16:17 채점). 경쟁 도구와 정답 판정은 이전 실행의 출력을 그대로 썼습니다. R1은 이 수정들의 원인 분석에 쓴 세트이므로 아래 숫자는 이긴 것으로 세지 않습니다.</p>
+<table>
+<tr><th>네 트리 합계, 자동 채점</th><th>M1 재현율</th><th>M2 정밀도</th><th>M3 거짓 "영향 없음"</th><th>M4 거짓 "영향 있음"</th><th>M5 답 없음</th></tr>
+<tr><td>Portwright, 이전 엔진</td><td>81.3</td><td>97.5</td><td>6</td><td>1.1 %</td><td>25.1 %</td></tr>
+<tr><td>Portwright, 수정 후</td><td>100.0</td><td>98.2</td><td>0</td><td>1.0 % (26건)</td><td>0.1 % (4건)</td></tr>
+<tr><td>Portwright 탐지 전용, 이전</td><td>81.3</td><td>96.0</td><td>6</td><td>1.9 %</td><td>25.1 %</td></tr>
+<tr><td>Portwright 탐지 전용, 수정 후</td><td>100.0</td><td>95.9</td><td>0</td><td>2.3 %</td><td>0.1 %</td></tr>
+<tr><td>sbom-cve-check</td><td>97.4</td><td>99.7</td><td>36</td><td>0.2 % (4건)</td><td>0.0 %</td></tr>
+</table>
+<p><b>여전히 지는 칸.</b> 정밀도(98.2 대 99.7), 거짓 "영향 있음"(26건 대 4건), 답 없음(4건 대 0건), 시간(트리당 6,865~31,268초 대 22초, 실행 중 IO 부하가 높아 유효한 시간 측정은 아님). 재현율과 거짓 "영향 없음"은 앞서지만 R1에서는 승리로 세지 않습니다.</p>
+<p><b>수정별 예측 대조.</b> 수정 04: 9건을 예측했고 9건이 바뀌었으며 모두 맞았고, 그 밖의 답은 바뀌지 않았습니다. 다만 탐지 전용 팔에서는 9건 중 하나도 바뀌지 않았습니다. 이 규칙은 포팅을 시도한 결과를 근거로 쓰기 때문입니다. 수정 03: 예측한 3건은 모두 맞게 바뀌었지만 예측하지 않은 5건이 더 바뀌었고, 그중 3건은 틀린 답입니다(바로잡은 정답 기준. 등록된 정답 기준으로는 1건). 수정 06: Android common 5.4 트리의 "답 없음" 1,000건이 0건이 되고 재현율이 0에서 100.0이 됐습니다. 이 트리에서 거짓 "영향 있음"은 5건(탐지 전용 11건)이고 도구는 1건입니다.</p>
+<p><b>판정.</b> 수정 04와 06은 목표 칸이 줄었고 받아들입니다. 수정 03은 다른 칸(거짓 "영향 있음")을 나쁘게 하므로 단독으로는 받아들이지 않고, 드러난 원인(백포트 없는 CVE에 내용 확인이 없음)을 고친 뒤 함께 다시 잽니다. 어느 것도 아직 main에 합치지 않았습니다. 두 번째 리허설 세트(R2)는 한 번만 읽을 수 있으므로, 열린 원인들을 고치고 R1을 다시 잰 뒤에 씁니다.</p>
+<p><b>다음.</b> 새로 보이게 된 오답(Android 트리의 5건과 11건, 탐지 전용 팔이 전체 팔보다 더 틀리는 건들)의 원인 분석, 재측정 동안 써 두고 실행하지 못한 코드(단계별 타이머, 이름 바뀐 파일 추적 수정)의 테스트, 조용한 상태에서의 시간 측정.</p>
+<p class="en">R1 was measured again with the engine holding fixes 04, 03 and 06 (run <code>r1b-20261230</code>, scored 2026-12-30 16:17; tool and oracle outputs reused). R1 was used to root-cause these fixes, so nothing here counts as a win. Pooled over four trees, auto-scored: Portwright went from M1 81.3, M2 97.5, M3 6, M4 1.1 %, M5 25.1 % to 100.0, 98.2, 0, 1.0 % (26 units), 0.1 % (4 units); the detect-only arm from 81.3, 96.0, 6, 1.9 %, 25.1 % to 100.0, 95.9, 0, 2.3 %, 0.1 %; sbom-cve-check is at 97.4, 99.7, 36, 0.2 % (4 units), 0.0 %. Still lost: precision, false "affected", "no answer" and time. Predictions: fix 04 changed exactly its 9 predicted units, all right, nothing else, but none of them in the detect-only arm (the rule needs a tried port). Fix 03 changed its 3 predicted units correctly and 5 unpredicted ones, 3 of them wrong by the corrected ground truth (1 by the registered one). Fix 06 took the Android common 5.4 tree from 1,000 "no answer" to 0, with 5 false "affected" (11 detect-only) against the tool's 1. Verdict: fixes 04 and 06 are accepted; fix 03 is not accepted alone and will be judged together with a fix for the cause it exposed (no content check for a CVE without a backport). Nothing is merged to main yet. The second rehearsal set can be read only once, so it is used after the open causes are fixed and R1 is measured again.</p>
+</article>
+
 <article id="n9">
 <h2>2026-12-30 (9) 재측정 도중: 빗나간 예측, 새 원인 하나, 시간이 가는 곳 <span class="en">During the re-measurement: a missed prediction, a new cause, and where the time goes</span></h2>
 <p>R1 재측정은 네 트리 중 셋이 끝났고 가장 큰 트리(Radxa 5.10)가 돌고 있습니다. 채점은 넷이 모두 끝난 뒤에 하므로 아래는 점수가 아니라, 끝난 트리의 답을 이전 실행과 한 건씩 비교해 읽은 것입니다.</p>
