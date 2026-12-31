@@ -22,6 +22,20 @@ main.log article{margin:28px 0;padding-top:8px;border-top:2px solid #8884}
 <p>Portwright가 오픈소스 도구에 진 지표를 건별로 분석한 기록입니다. 승리 주장이 아닙니다. 모든 숫자는 이미 채점이 끝난 실험의 저장된 답을 다시 계산한 것이고, 어떤 도구도 다시 실행하지 않았습니다.</p>
 <p class="en">A record of unit-by-unit analysis of the metrics Portwright lost to open-source tools. Nothing here is a claim of a win. Every number is recomputed from the stored answers of an already scored run; no tool was run again.</p>
 
+<article id="n12">
+<h2>2026-12-31 (12) 바닥 답을 옆에 기록한 실행, 네 트리 <span class="en">Shadow floor on four trees</span></h2>
+<p>도구가 하는 방식(기록의 버전 범위와 빌드된 파일 목록)의 답을 Portwright 안에서 계산해 지금 답 옆에 기록만 하는 구현을 R1 네 트리에서 돌렸습니다(탐지 전용, 한 번에 한 트리, 조용한 상태). 엔진의 답은 하나도 바뀌지 않았습니다(이전 실행과 4,000건 모두 같음). R1은 원인 분석에 쓴 세트이므로 아래 숫자는 이긴 것으로 세지 않습니다.</p>
+<table>
+<tr><th>네 트리 합계, 바로잡은 정답</th><th>M1 재현율</th><th>M2 정밀도</th><th>M3 거짓 "영향 없음"</th><th>M4 거짓 "영향 있음"</th></tr>
+<tr><td>Portwright, 지금</td><td>100.00</td><td>98.04</td><td>0</td><td>28</td></tr>
+<tr><td>바닥 답만</td><td>97.00</td><td>99.85</td><td>42</td><td>2</td></tr>
+<tr><td>sbom-cve-check</td><td>97.07</td><td>99.85</td><td>41</td><td>2</td></tr>
+</table>
+<p><b>확인된 것.</b> 바닥 답은 4,000건 중 3,999건에서 도구의 답과 같습니다. 다른 1건은 기록의 파일이 <code>Kconfig</code>뿐인 건으로, 도구의 소스를 읽어 원인을 찾았습니다(도구는 <code>Makefile</code>과 <code>Kconfig</code>를 "컴파일됐는지" 검사에서 뺍니다). 바닥 답 계산은 트리당 0.9~1.2초입니다.</p>
+<p><b>지금 답이 바닥 답과 다른 묶음별 성적</b>(우리가 맞음 / 바닥이 맞음 / 둘 다 틀림): 기록의 파일이 없어 대체 파일로 "영향 있음" 31 / 2 / 0, 자체 증거로 "영향 없음" 55 / 0 / 0, 버전상 도입 전인데 "영향 있음" 0 / 0 / 11, 버전상 수정됐는데 "영향 있음" 0 / 1 / 6, 빌드 판정이 목록과 다름 0 / 4 / 0. 거짓 "영향 있음" 28건의 대부분은 버전의 답을 직접 증거 없이 뒤집은 묶음에서 나옵니다.</p>
+<p><b>다음.</b> 계획을 개정했습니다: 버전이 "수정됨"이나 "해당 없음"이라고 하는 건은 트리 안의 직접 증거(수정 줄이 사라짐, 도입 커밋이 있음)가 있을 때만 "영향 있음"으로 뒤집습니다. 그 전에 바닥 답의 버전 판정 두 곳과 빌드 목록 안전장치를 테스트부터 고치고, 일부러 수정을 되돌리거나 도입 커밋을 넣은 트리(정답이 확실한 시험)로 확인한 뒤 R1에서 다시 잽니다. 시간: 이번 실행은 타이머와 기록을 켠 채 트리당 1,227~9,729초였고, 도구의 22초에는 아직 한참 못 미칩니다.</p>
+<p class="en">The floor answer (record version range plus the given built-file list, the tools' method) was computed inside Portwright in shadow, beside today's answer, on the four R1 trees (detect-only, one tree at a time, quiet host); no engine answer changed (4,000 of 4,000 equal to the previous run). Corrected ground truth, four trees: Portwright today 100.00 / 98.04 / 0 false "not affected" / 28 false "affected"; floor alone 97.00 / 99.85 / 42 / 2; sbom-cve-check 97.07 / 99.85 / 41 / 2. The floor equals the tool's label on 3,999 of 4,000 units; the one difference is a record whose only file is a Kconfig file, explained from the tool's source. Scorecard per departure class (ours right / floor right / both wrong): stand-in file 31 / 2 / 0; own evidence of "not affected" 55 / 0 / 0; version before introduction but "affected" 0 / 0 / 11; fixed by version but "affected" 0 / 1 / 6; own build verdict against the list 0 / 4 / 0. R1 is a development set; nothing here counts as a win. Next: the version answer is overturned to "affected" only on direct evidence in the tree, after the floor's version rules are fixed test-first and planted-truth trees are run.</p>
+</article>
 <article id="n11">
 <h2>2026-12-31 (11) 두 번째 재측정과 조용한 상태의 시간 측정 <span class="en">Second re-measurement, and timing on a quiet host</span></h2>
 <p>수정 두 개를 더 넣은 엔진으로 R1을 다시 쟀습니다(실행 <code>r1c-20261231</code>, 12월 31일 13:11 채점). 수정 10은 이름이 바뀐 파일의 이력을 잘못된 커밋에서 찾던 문제를, 수정 15는 포팅 없이 끝나는 탐지 전용 작업에 "기록의 버전 범위" 증거가 아예 붙지 않던 문제를 고칩니다. R1은 원인 분석에 쓴 세트이므로 아래 숫자는 이긴 것으로 세지 않습니다.</p>
