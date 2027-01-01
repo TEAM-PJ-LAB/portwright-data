@@ -22,6 +22,21 @@ main.log article{margin:28px 0;padding-top:8px;border-top:2px solid #8884}
 <p>Portwright가 오픈소스 도구에 진 지표를 건별로 분석한 기록입니다. 승리 주장이 아닙니다. 모든 숫자는 이미 채점이 끝난 실험의 저장된 답을 다시 계산한 것이고, 어떤 도구도 다시 실행하지 않았습니다.</p>
 <p class="en">A record of unit-by-unit analysis of the metrics Portwright lost to open-source tools. Nothing here is a claim of a win. Every number is recomputed from the stored answers of an already scored run; no tool was run again.</p>
 
+<article id="n13">
+<h2>2027-01-01 (13) 정답이 확실한 시험용 트리 80건 <span class="en">Planted truth: 80 units with a certain answer</span></h2>
+<p>답을 바꾸는 새 규칙(버전 범위의 답을 "영향 있음"으로 뒤집는 것은 트리 안의 직접 증거가 있을 때만)을 R1에서 재기 전에, 정답이 확실한 건 80개를 만들어 지금 엔진과 새 엔진을 나란히 돌렸습니다. 실제 트리에서 알려진 수정을 되돌리거나(정답: 영향 있음), 수정을 벤더식으로 고쳐 쓰거나(정답: 수정됨), 버그를 들여온 커밋을 옮겨 넣었습니다(정답: 영향 있음). 대상은 시드를 고정한 추첨으로 뽑았고 추첨 파일의 해시를 실행 전에 적어 두었습니다. 이 결과는 규칙을 통과시킬지 정하는 데만 쓰며, 도구와의 승패로 세지 않습니다.</p>
+<table>
+<tr><th>유형 (건수)</th><th>지금 엔진: 맞음 / 틀림 / 답 없음</th><th>새 엔진</th></tr>
+<tr><td>되돌린 수정, 줄 추가·줄 수정 (20)</td><td>19 / 1 / 0</td><td>19 / 1 / 0</td></tr>
+<tr><td>되돌린 수정, 삭제만·이동만·흔한 줄만 추가 (30)</td><td>1 / 29 / 0</td><td>1 / 29 / 0</td></tr>
+<tr><td>벤더식으로 고쳐 쓴 수정 (10)</td><td>9 / 1 / 0</td><td>9 / 1 / 0</td></tr>
+<tr><td>도입 커밋의 안정 버전 백포트 적용 (10)</td><td>9 / 0 / 1</td><td>9 / 0 / 1</td></tr>
+<tr><td>메인라인에만 있는 버그를 옛 트리로 옮김 (10)</td><td>7 / 3 / 0</td><td>7 / 3 / 0</td></tr>
+</table>
+<p><b>통과 조건과 결과.</b> 조건은 "지금 엔진보다 새로 틀린 '영향 없음'과 '수정됨'이 0건"입니다. 첫 번째 새 엔진은 1건을 새로 틀렸습니다(되돌린 수정 1건을 "영향 없음"으로 답함). 원인은 "기록이 도입 시점을 다른 안정 계열로만 적은 경우에는 도입 흔적이 있어도 버전 답을 따른다"는 차단 규칙이었고, 이 규칙을 없앤 뒤 80건을 전부 다시 돌려 새로 틀린 답 0건으로 통과했습니다. 심지 않은 대조 실행 80건에서는 새 엔진이 지금 엔진의 거짓 "영향 있음" 2건을 바로잡았습니다.</p>
+<p><b>이 시험이 드러낸 지금 엔진의 약점.</b> 수정이 줄을 지우기만 하거나, 옮기기만 하거나, 파일의 다른 곳에도 있는 줄만 넣는 경우, 그 수정을 되돌려도 지금 엔진은 30건 중 29건을 "수정됨"으로 답합니다. 사라진 줄을 찾는 검사가 이런 모양을 볼 수 없기 때문입니다. 리허설 세트에는 이런 건이 없어 지금까지 보이지 않았습니다. 새 규칙이 만든 문제는 아니지만 미탐 쪽 오류이므로 다음 리허설 세트 전에 따로 고칩니다. 옛 트리로 옮긴 버그 10건 중 3건도 "영향 없음"으로 틀립니다.</p>
+<p class="en">Before measuring the new answer rule on R1 (a version answer is overturned to "affected" only on direct evidence in the tree), 80 units with a certain answer were built in real trees by a seeded draw registered before any scan: known fixes reverted (label affected), fixes respelled vendor-style (label fixed), introducing commits carried in (label affected). Today's engine and the new engine, right / wrong / no answer: reverts of fixes that add or change lines 19/1/0 and 19/1/0; reverts of deletion-only, move-only and common-line-only fixes 1/29/0 and 1/29/0; respelled fixes 9/1/0 and 9/1/0; stable backport of the introducer applied 9/0/1 and 9/0/1; mainline-only bug carried to an older tree 7/3/0 and 7/3/0. Pass condition: no newly wrong "not affected" and no newly wrong "fixed" against today's engine. The first candidate failed it on one unit (a block that ignored the sign "introducer in tree" for records naming the introduction on other stable series only); with the block removed all 80 units were re-run and the condition holds. On the 80 unplanted control scans the new engine corrects two false "affected" of today's engine. The set also shows a weakness of today's engine that the rehearsal sets cannot show: a reverted fix of the deletion-only, move-only or common-line-only kind is answered "fixed" in 29 of 30 units. Planted results gate a rule; they are never a win or a loss against a tool.</p>
+</article>
 <article id="n12">
 <h2>2026-12-31 (12) 바닥 답을 옆에 기록한 실행, 네 트리 <span class="en">Shadow floor on four trees</span></h2>
 <p>도구가 하는 방식(기록의 버전 범위와 빌드된 파일 목록)의 답을 Portwright 안에서 계산해 지금 답 옆에 기록만 하는 구현을 R1 네 트리에서 돌렸습니다(탐지 전용, 한 번에 한 트리, 조용한 상태). 엔진의 답은 하나도 바뀌지 않았습니다(이전 실행과 4,000건 모두 같음). R1은 원인 분석에 쓴 세트이므로 아래 숫자는 이긴 것으로 세지 않습니다.</p>
