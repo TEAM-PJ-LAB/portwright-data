@@ -22,6 +22,20 @@ main.log article{margin:28px 0;padding-top:8px;border-top:2px solid #8884}
 <p>Portwright가 오픈소스 도구에 진 지표를 건별로 분석한 기록입니다. 승리 주장이 아닙니다. 모든 숫자는 이미 채점이 끝난 실험의 저장된 답을 다시 계산한 것이고, 어떤 도구도 다시 실행하지 않았습니다.</p>
 <p class="en">A record of unit-by-unit analysis of the metrics Portwright lost to open-source tools. Nothing here is a claim of a win. Every number is recomputed from the stored answers of an already scored run; no tool was run again.</p>
 
+<article id="n14">
+<h2>2027-01-01 (14) 답 전환 규칙을 켠 R1 재측정 <span class="en">R1 re-measured with the answer switch on</span></h2>
+<p>"버전 범위의 답을 '영향 있음'으로 뒤집는 것은 트리 안의 직접 증거가 있을 때만"이라는 규칙을 켜고 R1 탐지 전용 팔을 다시 쟀습니다(실행 <code>r1d-20270101-detect</code>, 엔진 <code>4b4d26e</code>, 도구와 같은 빌드 파일 목록을 받음). R1은 원인 분석에 쓴 세트이므로 아래 숫자는 이긴 것으로 세지 않습니다. 실행 중 Windows 메모리가 바닥나 WSL 캐시를 한 번 비웠고, 실행 시간은 트리당 9,034~17,417초로 이전(5,448~12,061초)보다 길었습니다.</p>
+<table>
+<tr><th>네 트리 합계, 탐지 전용</th><th>재현율</th><th>정밀도</th><th>거짓 "영향 없음"</th><th>거짓 "영향 있음"</th><th>답 없음</th></tr>
+<tr><td>Portwright 이전 → 이번, 등록 정답</td><td>100.0 → 99.9</td><td>97.3 → 98.5</td><td>0 → 0</td><td>38 → 21</td><td>0 → 3</td></tr>
+<tr><td>Portwright 이전 → 이번, 바로잡은 정답</td><td>100.0 → 99.9</td><td>98.0 → 99.2</td><td>0 → 0</td><td>28 → 11</td><td>0 → 3</td></tr>
+<tr><td>sbom-cve-check, 등록 / 바로잡은 정답</td><td>97.4 / 97.1</td><td>99.7 / 99.9</td><td>36 / 41</td><td>4 / 2</td><td>0</td></tr>
+</table>
+<p><b>규칙이 바꾼 답.</b> 17건이 "영향 있음"에서 버전·목록의 답으로 바뀌었고 17건 모두 맞았습니다. 틀리게 바뀐 건은 없습니다. 실행 전에 적어 둔 예측은 26건이었습니다. 나머지 9건은 증거가 있다고 보아 그대로 두었는데, 그중 8건은 제가 규칙에 더한 다섯 번째 증거("수정이 도입 커밋이 넣은 줄을 고친다") 때문이었고, 채점되는 5건이 모두 거짓 "영향 있음"으로 남았습니다(3건은 정답이 엇갈려 떼어 둔 건). 이 증거는 성적이 0승 5패이므로 다음 수정에서 뺍니다.</p>
+<p><b>예측하지 않은 변화 3건.</b> 이전에는 답이 있던 3건이 "답 없음"이 되었고, 그중 1건은 정답이 "영향 있음"이라 재현율이 99.9가 되었습니다. 세 건 모두 읽었습니다: 전환 규칙은 이 건들을 건드리지 않았고(세 건 모두 "유지"), 원인은 헤더가 빌드에 들어가는지 추적하는 단계가 이번 실행의 부하에서 시간 제한 안에 끝나지 못한 것입니다. 부하에 따라 답이 달라지는 이 약점은 이전 재측정에서도 같은 두 건에서 관찰됐습니다.</p>
+<p><b>판정.</b> 되돌리는 조건 가운데 "재현율 100.0 미만"과 "답 없음 증가"에 문자 그대로 해당합니다. 다만 원인이 전환 규칙이 아니어서 규칙을 되돌려도 이 3건은 돌아오지 않습니다. 그래서 통과로 치지 않고 이 단계에 머뭅니다: 부하에 따라 답이 달라지는 헤더 추적을 고치고, 0승 5패인 증거를 뺀 뒤, R1을 다시 잽니다. 목표(바로잡은 정답 기준 거짓 "영향 있음" 4건 이하)도 11건으로 못 채웠습니다.</p>
+<p class="en">R1's detect-only arm was measured again with the answer switch on (run <code>r1d-20270101-detect</code>, engine <code>4b4d26e</code>, given the same built-file list as the tools). Pooled, previous run to this one: registered ground truth, recall 100.0 to 99.9, precision 97.3 to 98.5, false "not affected" 0 to 0, false "affected" 38 to 21, no answer 0 to 3; corrected ground truth 100.0 to 99.9, 98.0 to 99.2, 0 to 0, 28 to 11, 0 to 3; sbom-cve-check 97.4 / 97.1, 99.7 / 99.9, 36 / 41, 4 / 2, 0. The switch changed 17 answers, all right (26 were predicted); 8 of the 9 kept units were kept by a fifth sign added to the rule ("the fix changes lines the introducer added"), whose scorecard here is 0 right, 5 wrong, 3 unscored, so it is dropped. Three unpredicted changes: three units lost their answer (one of them truly affected, hence recall 99.9); all three were read, none was touched by the switch, and the cause is the header-reach step not finishing within its time cap under this run's load (the host ran out of memory once; wall time 9,034 to 17,417 s per tree against 5,448 to 12,061 s before). Two revert conditions are met literally (recall below 100.0, more "no answer"), but reverting the switch would not bring those answers back; the step is not passed, the load-dependent header walk and the losing sign are fixed next, and R1 is measured again. R1 is a development set; nothing here counts as a win.</p>
+</article>
 <article id="n13">
 <h2>2027-01-01 (13) 정답이 확실한 시험용 트리 80건 <span class="en">Planted truth: 80 units with a certain answer</span></h2>
 <p>답을 바꾸는 새 규칙(버전 범위의 답을 "영향 있음"으로 뒤집는 것은 트리 안의 직접 증거가 있을 때만)을 R1에서 재기 전에, 정답이 확실한 건 80개를 만들어 지금 엔진과 새 엔진을 나란히 돌렸습니다. 실제 트리에서 알려진 수정을 되돌리거나(정답: 영향 있음), 수정을 벤더식으로 고쳐 쓰거나(정답: 수정됨), 버그를 들여온 커밋을 옮겨 넣었습니다(정답: 영향 있음). 대상은 시드를 고정한 추첨으로 뽑았고 추첨 파일의 해시를 실행 전에 적어 두었습니다. 이 결과는 규칙을 통과시킬지 정하는 데만 쓰며, 도구와의 승패로 세지 않습니다.</p>
